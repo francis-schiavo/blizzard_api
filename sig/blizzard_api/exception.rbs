@@ -1,0 +1,9 @@
+module BlizzardApi
+  # API Exception
+  class ApiException < RuntimeError
+    # HTTP status code of the failed request, if any
+    attr_reader code: Integer?
+
+    def initialize: (?String msg, ?Integer? code) -> void
+  end
+end

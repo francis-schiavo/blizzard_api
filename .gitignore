@@ -10,3 +10,4 @@
 .idea
 *.gem
 .directory
+/.gem_rbs_collection/

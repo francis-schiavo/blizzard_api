@@ -1,0 +1,27 @@
+module BlizzardApi
+  module Wow
+    # Generic endpoint for World of Warcraft game data
+    class GenericDataEndpoint < Wow::Request
+      attr_accessor self.endpoint: String
+
+      attr_accessor self.namespace: namespace
+
+      attr_accessor self.ttl: Integer
+
+      # Configures the endpoint path, namespace and cache time for an endpoint class
+      def self.setup: (String endpoint, namespace namespace, Integer ttl) -> void
+
+      # Fetch all possible data for the endpoint
+      def index: (**untyped) -> response
+
+      # Fetch data for the given id
+      def get: ((Integer | String) id, **untyped) -> response
+
+      private
+
+      def endpoint_uri: (?(String | Integer)? variant, ?Symbol scope) -> String
+
+      def default_options: () -> Hash[Symbol, untyped]
+    end
+  end
+end

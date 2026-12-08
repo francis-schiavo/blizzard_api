@@ -1,0 +1,31 @@
+module BlizzardApi
+  # Global configurations
+  module Configuration
+    # Application ID.
+    attr_accessor app_id: String
+
+    # Application secret.
+    attr_accessor app_secret: String
+
+    # Default region.
+    attr_accessor region: String
+
+    # Api response mode :regular or :extended.
+    attr_accessor mode: mode
+
+    # Redis connection string. Caching is disabled when nil.
+    attr_accessor redis_url: String?
+
+    # If set to true and cache is enabled the current access token will be cached and recovered from Redis
+    attr_accessor cache_access_token: bool
+
+    # Yields the configuration module so default values and options can be set.
+    def configure: [T] () { (self) -> T } -> T
+
+    # Initializes some default values for the main module
+    def self.extended: (Configuration base) -> void
+
+    # Whether responses should be cached in Redis
+    def use_cache?: () -> bool
+  end
+end

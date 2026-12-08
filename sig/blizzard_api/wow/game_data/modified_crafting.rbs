@@ -1,0 +1,46 @@
+module BlizzardApi
+  module Wow
+    #
+    # This class allows access to World of Warcraft professions
+    #
+    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    #
+    # You can get an instance of this class using the default region as follows:
+    #   api_instance = BlizzardApi::Wow.modified_crafting
+    class ModifiedCrafting < Wow::GenericDataEndpoint
+      def get: (untyped _id, **untyped _options) -> bot
+
+      #
+      # Fetch modified crafting category index
+      #
+      # @!macro request_options
+      def categories: (**untyped) -> response
+
+      #
+      # Fetch a modified crafting category
+      #
+      # @param id [Integer] Modified crafting category id
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def category: ((Integer | String) id, **untyped) -> response
+
+      #
+      # Fetch modified crafting slot type index
+      #
+      # @!macro request_options
+      def slot_types: (**untyped) -> response
+
+      #
+      # Fetch a modified crafting slot type
+      #
+      # @param id [Integer] Modified crafting slot type id
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def slot_type: ((Integer | String) id, **untyped) -> response
+    end
+  end
+end

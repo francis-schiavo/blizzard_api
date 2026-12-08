@@ -66,13 +66,11 @@ module BlizzardApi
     def create_access_token
       return if BlizzardApi.restore_access_token
 
-      uri = URI.parse("https://#{BlizzardApi.region}.battle.net/oauth/token")
-
-      request = Net::HTTP::Post.new(uri.path)
+      request = Net::HTTP::Post.new('/oauth/token')
       request.basic_auth(BlizzardApi.app_id, BlizzardApi.app_secret)
       request.set_form_data(grant_type: 'client_credentials')
 
-      response = Net::HTTP.start(uri.host, uri.port, use_ssl: true) { it.request(request) }
+      response = Net::HTTP.start("#{BlizzardApi.region}.battle.net", 443, use_ssl: true) { it.request(request) }
       BlizzardApi.save_access_token(JSON.parse(response.body))
     end
 
@@ -136,7 +134,8 @@ module BlizzardApi
     end
 
     def http_connection(url)
-      Net::HTTP.new(url.host, url.port).tap do |http|
+      host = url.host #: String
+      Net::HTTP.new(host, url.port).tap do |http|
         http.use_ssl = true
         http.keep_alive_timeout = 30
       end
@@ -164,14 +163,8 @@ module BlizzardApi
       options[:headers]&.each { |header, content| request[header] = content }
     end
 
-    def save_in_cache(resource_url, data, ttl)
-      BlizzardApi.redis_connection.setex(resource_url, ttl, data) if BlizzardApi.use_cache?
-    end
+    def save_in_cache(resource_url, data, ttl) = BlizzardApi.redis_connection&.setex(resource_url, ttl, data)
 
-    def find_in_cache(resource_url)
-      return unless BlizzardApi.use_cache?
-
-      BlizzardApi.redis_connection.get(resource_url)
-    end
+    def find_in_cache(resource_url) = BlizzardApi.redis_connection&.get(resource_url)
   end
 end

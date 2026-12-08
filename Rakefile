@@ -24,3 +24,9 @@ namespace :test do
 end
 
 task default: :test
+
+desc 'Type check the library with Steep'
+task :steep do
+  sh 'bundle exec rbs collection install --frozen'
+  sh 'bundle exec steep check'
+end

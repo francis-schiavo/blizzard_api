@@ -6,7 +6,10 @@ module BlizzardApi
   #
   # @!attribute [r] body
   #   @return [String] Raw response body
-  ApiResponse = Data.define(:body) do
+  ApiResponse = Data.define(:body)
+
+  # Methods are added by reopening the class (rather than in a Data.define block) so type checkers see them
+  class ApiResponse
     ##
     # Cached responses are always successful
     # @return [Integer]

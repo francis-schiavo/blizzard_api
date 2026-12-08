@@ -1,0 +1,23 @@
+# Blizzard namespace
+module BlizzardApi
+  # Value returned by every endpoint method. Its shape depends on the request mode:
+  # - +:regular+: the response body parsed as JSON with symbolized keys (+nil+ for 304 Not Modified)
+  # - +:extended+: a +[response, parsed_body]+ pair, where +response+ is a Net::HTTPResponse or ApiResponse
+  type response = untyped
+
+  # API response mode
+  type mode = :regular | :extended
+
+  # Blizzard API namespace scope
+  type namespace = :dynamic | :static | :profile
+
+  # HTTP response, either from the API or rebuilt from the cache
+  type http_response = Net::HTTPResponse | ApiResponse
+
+  extend TokenManager
+  extend Configuration
+
+  self.@redis_connection: Redis?
+
+  def self.redis_connection: () -> Redis?
+end

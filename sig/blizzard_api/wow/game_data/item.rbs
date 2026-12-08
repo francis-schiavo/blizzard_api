@@ -1,0 +1,86 @@
+module BlizzardApi
+  module Wow
+    #
+    # This class allows access to World of Warcraft item data
+    #
+    # @see https://develop.battle.net/documentation/world-of-warcraft/game-data-apis
+    #
+    # You can get an instance of this class using the default region as follows:
+    #   api_instance = BlizzardApi::Wow.item
+    class Item < Wow::GenericDataEndpoint
+      include BlizzardApi::Wow::Searchable
+
+      #
+      # This method overrides the inherited default behavior to prevent high server load and fetch time
+      #
+      # @!macro response
+      def index: () -> bot
+
+      #
+      # Return a list of item classes
+      #
+      # @!macro request_options
+      # @option options [Boolean] :classic If set to true, this method will call the classic version
+      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
+      #
+      # @!macro response
+      def classes: (**untyped) -> response
+
+      alias item_classes classes
+
+      #
+      # Return data about an item class
+      #
+      # @param id [Integer] Item class id
+      # @!macro request_options
+      # @option options [Boolean] :classic If set to true, this method will call the classic version
+      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
+      #
+      # @!macro response
+      def item_class: ((Integer | String) id, **untyped) -> response
+
+      #
+      # Return all subclasses of a given class
+      #
+      # @param id [Integer] Item class id
+      # @param subclass_id [Integer] Item subclass id
+      # @!macro request_options
+      # @option options [Boolean] :classic If set to true, this method will call the classic version
+      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
+      #
+      # @!macro response
+      def subclass: ((Integer | String) id, Integer subclass_id, **untyped) -> response
+
+      alias item_subclass subclass
+
+      #
+      # Fetch media for an item using its *id*
+      #
+      # @param id [Integer] Item id
+      #
+      # @!macro request_options
+      # @option options [Boolean] :classic If set to true, this method will call the classic version
+      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
+      #
+      # @!macro response
+      def media: ((Integer | String) id, **untyped) -> response
+
+      #
+      # Return a list of item sets
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def sets: (**untyped) -> response
+
+      #
+      # Return data about an item set
+      #
+      # @param id [Integer] Item set id
+      # @!macro request_options
+      #
+      # @!macro response
+      def set: ((Integer | String) id, **untyped) -> response
+    end
+  end
+end

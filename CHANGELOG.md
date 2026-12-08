@@ -10,6 +10,7 @@ Please view this file on the master branch, otherwise it may be outdated
   (minitest 6, RuboCop 1.x with prism parser).
 * `irb` is now a runtime dependency, as it is no longer a default gem and the binary uses it for its console.
 * Invalid credentials now raise `BlizzardApi::ApiException` with the OAuth error instead of failing later with a 401.
+* Ships RBS type signatures in `sig/`. The library is type checked with Steep in CI.
 
 Fixes:
 
@@ -19,6 +20,7 @@ Fixes:
 * `Wow::MythicRaidLeaderboard#get` ignored caller supplied `namespace`/`ttl` options.
 * `BlizzardApi.use_cache?` no longer memoizes its first answer, so changing `redis_url` later takes effect.
 * README listed the wrong environment variable names for Redis and access token caching.
+* `BlizzardApi.access_token_expired?` raised `NoMethodError` when an access token was set without an expiration date.
 
 **Version 4.2.0**
 

@@ -1,0 +1,206 @@
+module BlizzardApi
+  # World of Warcraft related classes
+  module Wow
+    #
+    # @!macro init_options
+    # @return {Achievement}
+    def self.achievement: (?region: String?, ?mode: mode?, **untyped) -> Achievement
+
+    #
+    # @!macro init_options
+    # @return {Auction}
+    def self.auction: (?region: String?, ?mode: mode?, **untyped) -> Auction
+
+    #
+    # @!macro init_options
+    # @return {AzeriteEssence}
+    def self.azerite_essence: (?region: String?, ?mode: mode?, **untyped) -> AzeriteEssence
+
+    #
+    # @!macro init_options
+    # @return {ConnectedRealm}
+    def self.connected_realm: (?region: String?, ?mode: mode?, **untyped) -> ConnectedRealm
+
+    #
+    # @!macro init_options
+    # @return {Covenant}
+    def self.covenant: (?region: String?, ?mode: mode?, **untyped) -> Covenant
+
+    #
+    # @!macro init_options
+    # @return {Creature}
+    def self.creature: (?region: String?, ?mode: mode?, **untyped) -> Creature
+
+    #
+    # @!macro init_options
+    # @return {GuildCrest}
+    def self.guild_crest: (?region: String?, ?mode: mode?, **untyped) -> GuildCrest
+
+    #
+    # @!macro init_options
+    # @return {Heirloom}
+    def self.heirloom: (?region: String?, ?mode: mode?, **untyped) -> Heirloom
+
+    #
+    # @!macro init_options
+    # @return {Item}
+    def self.item: (?region: String?, ?mode: mode?, **untyped) -> Item
+
+    #
+    # @!macro init_options
+    # @return {Item}
+    def self.item_appearance: (?region: String?, ?mode: mode?, **untyped) -> ItemAppearance
+
+    #
+    # @!macro init_options
+    # @return {Journal}
+    def self.journal: (?region: String?, ?mode: mode?, **untyped) -> Journal
+
+    #
+    # @!macro init_options
+    # @return {Media}
+    def self.media: (?region: String?, ?mode: mode?, **untyped) -> Media
+
+    #
+    # @!macro init_options
+    # @return {ModifiedCrafting}
+    def self.modified_crafting: (?region: String?, ?mode: mode?, **untyped) -> ModifiedCrafting
+
+    #
+    # @!macro init_options
+    # @return {Mount}
+    def self.mount: (?region: String?, ?mode: mode?, **untyped) -> Mount
+
+    #
+    # @!macro init_options
+    # @return {MythicKeystoneAffix}
+    def self.mythic_keystone_affix: (?region: String?, ?mode: mode?, **untyped) -> MythicKeystoneAffix
+
+    #
+    # @!macro init_options
+    # @return {MythicKeystone}
+    def self.mythic_keystone: (?region: String?, ?mode: mode?, **untyped) -> MythicKeystone
+
+    #
+    # @!macro init_options
+    # @return {MythicRaidLeaderboard}
+    def self.mythic_raid_leaderboard: (?region: String?, ?mode: mode?, **untyped) -> MythicRaidLeaderboard
+
+    #
+    # @!macro init_options
+    # @return {MythicKeystoneLeaderboard}
+    def self.mythic_keystone_leaderboard: (?region: String?, ?mode: mode?, **untyped) -> MythicKeystoneLeaderboard
+
+    #
+    # @!macro init_options
+    # @return {Pet}
+    def self.pet: (?region: String?, ?mode: mode?, **untyped) -> Pet
+
+    #
+    # @!macro init_options
+    # @return {PlayableClass}
+    def self.playable_class: (?region: String?, ?mode: mode?, **untyped) -> PlayableClass
+
+    #
+    # @!macro init_options
+    # @return {Race}
+    def self.playable_race: (?region: String?, ?mode: mode?, **untyped) -> PlayableRace
+
+    #
+    # @!macro init_options
+    # @return {PlayableSpecialization}
+    def self.playable_specialization: (?region: String?, ?mode: mode?, **untyped) -> PlayableSpecialization
+
+    #
+    # @!macro init_options
+    # @return {PowerType}
+    def self.power_type: (?region: String?, ?mode: mode?, **untyped) -> PowerType
+
+    #
+    # @!macro init_options
+    # @return {Profession}
+    def self.profession: (?region: String?, ?mode: mode?, **untyped) -> Profession
+
+    #
+    # @!macro init_options
+    # @return {PvpRegion}
+    def self.pvp_region: (?region: String?, ?mode: mode?, **untyped) -> PvpRegion
+
+    #
+    # @!macro init_options
+    # @return {PvpSeason}
+    def self.pvp_season: (?region: String?, ?mode: mode?, **untyped) -> PvpSeason
+
+    #
+    # @!macro init_options
+    # @return {PvpTier}
+    def self.pvp_tier: (?region: String?, ?mode: mode?, **untyped) -> PvpTier
+
+    #
+    # @!macro init_options
+    # @return {Quest}
+    def self.quest: (?region: String?, ?mode: mode?, **untyped) -> Quest
+
+    #
+    # @!macro init_options
+    # @return {Realm}
+    def self.realm: (?region: String?, ?mode: mode?, **untyped) -> Realm
+
+    #
+    # @!macro init_options
+    # @return {Region}
+    def self.region: (?region: String?, ?mode: mode?, **untyped) -> Region
+
+    #
+    # @!macro init_options
+    # @return {Reputation}
+    def self.reputation: (?region: String?, ?mode: mode?, **untyped) -> Reputation
+
+    #
+    # @!macro init_options
+    # @return {Spell}
+    def self.spell: (?region: String?, ?mode: mode?, **untyped) -> Spell
+
+    #
+    # @!macro init_options
+    # @return {Talent}
+    def self.talent: (?region: String?, ?mode: mode?, **untyped) -> Talent
+
+    #
+    # @!macro init_options
+    # @return {TechTalent}
+    def self.tech_talent: (?region: String?, ?mode: mode?, **untyped) -> TechTalent
+
+    #
+    # @!macro init_options
+    # @return {Title}
+    def self.title: (?region: String?, ?mode: mode?, **untyped) -> Title
+
+    #
+    # @!macro init_options
+    # @return {Toy}
+    def self.toy: (?region: String?, ?mode: mode?, **untyped) -> Toy
+
+    #
+    # @!macro init_options
+    # @return {WowToken}
+    def self.wow_token: (?region: String?, ?mode: mode?, **untyped) -> WowToken
+
+    #
+    # @param token [String] A token obtained using the authorization_code flow
+    # @!macro init_options
+    #
+    # @return {Profile}
+    def self.profile: (String token, ?region: String?, ?mode: mode?, **untyped) -> AccountProfile
+
+    #
+    # @!macro init_options
+    # @return {Guild}
+    def self.guild: (?region: String?, ?mode: mode?, **untyped) -> Guild
+
+    #
+    # @!macro init_options
+    # @return {CharacterProfile}
+    def self.character_profile: (?region: String?, ?mode: mode?, **untyped) -> CharacterProfile
+  end
+end

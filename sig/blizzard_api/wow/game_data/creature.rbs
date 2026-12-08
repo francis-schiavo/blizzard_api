@@ -1,0 +1,84 @@
+module BlizzardApi
+  module Wow
+    #
+    # This class allows access to World of Warcraft creatures
+    #
+    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    #
+    # You can get an instance of this class using the default region as follows:
+    #   api_instance = BlizzardApi::Wow.creature
+    class Creature < Wow::GenericDataEndpoint
+      include BlizzardApi::Wow::Searchable
+
+      def index: () -> bot
+
+      #
+      # Fetch all creature families
+      #
+      # @!macro request_options
+      # @option options [Boolean] :classic If set to true, this method will call the classic version
+      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
+      #
+      # @!macro response
+      def families: (**untyped) -> response
+
+      #
+      # Fetch all possible data for one of the items listed by the {#families} using its *id*
+      #
+      # @param id [Integer] Creature family id
+      #
+      # @!macro request_options
+      # @option options [Boolean] :classic If set to true, this method will call the classic version
+      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
+      #
+      # @!macro response
+      def family: ((Integer | String) id, **untyped) -> response
+
+      #
+      # Fetch media for one of the items listed by the {#families} using its *id*
+      #
+      # @param id [Integer] Creature family id
+      #
+      # @!macro request_options
+      # @option options [Boolean] :classic If set to true, this method will call the classic version
+      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
+      #
+      # @!macro response
+      def family_media: ((Integer | String) id, **untyped) -> response
+
+      #
+      # Fetch all creature types
+      #
+      # @!macro request_options
+      # @option options [Boolean] :classic If set to true, this method will call the classic version
+      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
+      #
+      # @!macro response
+      def types: (**untyped) -> response
+
+      #
+      # Fetch all possible data for one of the items listed by the {#types} using its *id*
+      #
+      # @param id [Integer] Creature type id
+      #
+      # @!macro request_options
+      # @option options [Boolean] :classic If set to true, this method will call the classic version
+      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
+      #
+      # @!macro response
+      def type: ((Integer | String) id, **untyped) -> response
+
+      #
+      # Fetch media for one of the items listed by the {#types} using its *id*
+      #
+      # @param id [Integer] Creature type id
+      #
+      # @!macro request_options
+      # @option options [Boolean] :classic If set to true, this method will call the classic version
+      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
+      #
+      # @!macro response
+      def display_media: ((Integer | String) id, **untyped) -> response
+    end
+  end
+end

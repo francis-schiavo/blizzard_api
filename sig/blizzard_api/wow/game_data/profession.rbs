@@ -1,0 +1,53 @@
+module BlizzardApi
+  module Wow
+    #
+    # This class allows access to World of Warcraft professions
+    #
+    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    #
+    # You can get an instance of this class using the default region as follows:
+    #   api_instance = BlizzardApi::Wow.profession
+    class Profession < Wow::GenericDataEndpoint
+      #
+      # Fetch media for a profession using its *id*
+      #
+      # @param id [Integer] Profession id
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def media: ((Integer | String) id, **untyped) -> response
+
+      #
+      # Fetch skill tier for a profession using its *ids*
+      #
+      # @param id [Integer] Profession id
+      # @param tier_id [Integer] Profession skill tier id
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def skill_tier: ((Integer | String) id, Integer tier_id, **untyped) -> response
+
+      #
+      # Fetch data for a recipe using its *ids*
+      #
+      # @param id [Integer] Recipe id
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def recipe: ((Integer | String) id, **untyped) -> response
+
+      #
+      # Fetch media for a recipe using its *ids*
+      #
+      # @param id [Integer] Recipe id
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def recipe_media: ((Integer | String) id, **untyped) -> response
+    end
+  end
+end

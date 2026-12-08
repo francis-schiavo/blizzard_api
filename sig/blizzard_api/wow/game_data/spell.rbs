@@ -1,0 +1,30 @@
+module BlizzardApi
+  module Wow
+    #
+    # This class allows access to World of Warcraft spell data
+    #
+    # @see https://develop.battle.net/documentation/world-of-warcraft/game-data-apis
+    #
+    # You can get an instance of this class using the default region as follows:
+    #   api_instance = BlizzardApi::Wow.spell
+    class Spell < Wow::GenericDataEndpoint
+      include BlizzardApi::Wow::Searchable
+
+      #
+      # This method overrides the inherited default behavior to prevent high server load and fetch time
+      #
+      # @!macro response
+      def index: () -> bot
+
+      #
+      # Fetch media for a spell
+      #
+      # @param id [Integer] Spell id
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def display_media: ((Integer | String) id, **untyped) -> response
+    end
+  end
+end

@@ -22,16 +22,20 @@ module BlizzardApi
     # Returns if the current token has expired
     #
     # @return [Boolean]
-    def access_token_expired? = access_token.nil? || expires_at < Time.now
+    def access_token_expired?
+      expiration = expires_at
+      access_token.nil? || expiration.nil? || expiration < Time.now
+    end
 
     def restore_access_token # rubocop:disable Naming/PredicateMethod -- public API, renaming would break callers
-      return false unless use_cache? && cache_access_token
+      redis = redis_connection
+      return false unless redis && cache_access_token
 
-      token = redis_connection.get(REDIS_TOKEN_KEY)
+      token = redis.get(REDIS_TOKEN_KEY)
       return false if token.nil?
 
       self.access_token = token
-      self.expires_at = Time.now + redis_connection.ttl(REDIS_TOKEN_KEY)
+      self.expires_at = Time.now + redis.ttl(REDIS_TOKEN_KEY)
       true
     end
 
@@ -43,7 +47,7 @@ module BlizzardApi
       else raise ApiException, "Unable to obtain an access token: #{token_data}"
       end
 
-      redis_connection.setex(REDIS_TOKEN_KEY, ttl, token) if use_cache? && cache_access_token
+      redis_connection&.setex(REDIS_TOKEN_KEY, ttl, token) if cache_access_token
     end
   end
 end

@@ -1,0 +1,27 @@
+module BlizzardApi
+  module Diablo
+    # Generic endpoint for Diablo III game data
+    class GenericDataEndpoint < Diablo::Request
+      @endpoint: String
+
+      @ttl: Integer
+
+      def initialize: (?region: String?, ?mode: mode?, **untyped) -> void
+
+      # Fetch all possible data for the endpoint
+      def index: (**untyped) -> response
+
+      # Fetch data for the given id
+      def get: ((Integer | String) id, **untyped) -> response
+
+      # Fetch a leaderboard
+      def leaderboard: ((Integer | String) id, String leaderboard_id, **untyped options) -> response
+
+      private
+
+      def endpoint_setup: () -> void
+
+      def default_options: () -> Hash[Symbol, untyped]
+    end
+  end
+end

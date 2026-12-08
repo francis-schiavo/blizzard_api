@@ -1,0 +1,58 @@
+module BlizzardApi
+  module Wow
+    #
+    # This class allows access to World of Warcraft azerite essences
+    #
+    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    #
+    # You can get an instance of this class using the default region as follows:
+    #   api_instance = BlizzardApi::Wow.azerite_essence
+    class Covenant < Wow::GenericDataEndpoint
+      #
+      # Fetch media for one of the covenants listed by the {#index} using its *id*
+      #
+      # @param id [Integer] Covenant id
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def media: ((Integer | String) id, **untyped) -> response
+
+      #
+      # Fetch all soulbinds
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def soulbinds: (**untyped) -> response
+
+      #
+      # Fetch a soulbind by its id
+      #
+      # @param id Soulbind id
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def soulbind: ((Integer | String) id, **untyped) -> response
+
+      #
+      # Fetch all conduits
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def conduits: (**untyped) -> response
+
+      #
+      # Fetch a conduit by its id
+      #
+      # @param id Conduit id
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def conduit: ((Integer | String) id, **untyped) -> response
+    end
+  end
+end

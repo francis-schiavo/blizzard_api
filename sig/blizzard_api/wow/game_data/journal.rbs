@@ -1,0 +1,85 @@
+module BlizzardApi
+  module Wow
+    #
+    # This class allows access to World of Warcraft journal data
+    #
+    # @see https://develop.battle.net/documentation/world-of-warcraft/game-data-apis
+    #
+    # You can get an instance of this class using the default region as follows:
+    #   api_instance = BlizzardApi::Wow.journal
+    class Journal < Wow::GenericDataEndpoint
+      #
+      # This method overrides the inherited default behavior to prevent high server load and fetch time
+      #
+      # @!macro response
+      def index: () -> bot
+
+      #
+      # This method overrides the inherited default behavior to prevent high server load and fetch time
+      #
+      # @!macro response
+      def get: (untyped _id) -> bot
+
+      #
+      # Return a list of expansion journal entries
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def expansions: (**untyped) -> response
+
+      #
+      # Return data about an expansion journal entry
+      #
+      # @param id [Integer] Journal entry id
+      # @!macro request_options
+      #
+      # @!macro response
+      def expansion: ((Integer | String) id, **untyped) -> response
+
+      #
+      # Return a list of instance journal entries
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def instances: (**untyped) -> response
+
+      #
+      # Return data about an instance journal entry
+      #
+      # @param id [Integer] Journal entry id
+      # @!macro request_options
+      #
+      # @!macro response
+      def instance: ((Integer | String) id, **untyped) -> response
+
+      #
+      # Return a list of encounter journal entries
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def encounters: (**untyped) -> response
+
+      #
+      # Return data about an encounter journal entry
+      #
+      # @param id [Integer] Journal entry id
+      # @!macro request_options
+      #
+      # @!macro response
+      def encounter: ((Integer | String) id, **untyped) -> response
+
+      #
+      # Fetch data base on search criteria
+      #
+      # @param page [Integer] Page o return
+      # @param page_size [Integer] Amount of items per page
+      #
+      # @!macro request_options
+      # @!macro response
+      def encounter_search: (?Integer page, ?Integer page_size, **untyped) ?{ (SearchComposer) -> void } -> response
+    end
+  end
+end

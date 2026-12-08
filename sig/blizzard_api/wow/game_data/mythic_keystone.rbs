@@ -1,0 +1,68 @@
+module BlizzardApi
+  module Wow
+    #
+    # This class allows access to World of Warcraft achievements
+    #
+    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    #
+    # You can get an instance of this class using the default region as follows:
+    #   api_instance = BlizzardApi::Wow.mythic_keystone
+    class MythicKeystone < Wow::GenericDataEndpoint
+      def get: () -> bot
+
+      #
+      # Fetch all mythic keystone dungeons
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def dungeons: (**untyped) -> response
+
+      #
+      # Fetch all possible data for one of the items listed by the {#dungeons} using its *id*
+      #
+      # @param id [Integer] Dungeon id
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def dungeon: ((Integer | String) id, **untyped) -> response
+
+      #
+      # Fetch all mythic keystone periods
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def periods: (**untyped) -> response
+
+      #
+      # Fetch all possible data for one of the items listed by the {#periods} using its *id*
+      #
+      # @param id [Integer] Mythic keystone period id
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def period: ((Integer | String) id, **untyped) -> response
+
+      #
+      # Fetch all mythic keystone seasons
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def seasons: (**untyped) -> response
+
+      #
+      # Fetch all possible data for one of the items listed by the {#seasons} using its *id*
+      #
+      # @param id [Integer] Mythic keystone season id
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def season: ((Integer | String) id, **untyped) -> response
+    end
+  end
+end

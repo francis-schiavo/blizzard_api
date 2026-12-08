@@ -1,0 +1,60 @@
+module BlizzardApi
+  module Wow
+    #
+    # This class allows access to World of Warcraft talent data
+    #
+    # @see https://develop.battle.net/documentation/world-of-warcraft/game-data-apis
+    #
+    # You can get an instance of this class using the default region as follows:
+    #   api_instance = BlizzardApi::Wow.talent
+    class Talent < Wow::GenericDataEndpoint
+      #
+      # Fetch talent trees
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def talent_trees: (**untyped) -> response
+
+      #
+      # Fetch a talent tree
+      #
+      # @param talent_tree_id [Integer] talent tree id
+      #
+      # @param spec_id [Integer] playable specialization id
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def talent_tree: (Integer talent_tree_id, Integer spec_id, **untyped) -> response
+
+      #
+      # Fetch a talent tree node
+      #
+      # @param talent_tree_id [Integer] talent tree id
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def talent_tree_nodes: (Integer talent_tree_id, **untyped) -> response
+
+      #
+      # Fetch pvp talents
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def pvp_talents: (**untyped) -> response
+
+      #
+      # Fetch a pvp talent
+      #
+      # @param id [Integer] Pvp talent id
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def pvp_talent: ((Integer | String) id, **untyped) -> response
+    end
+  end
+end

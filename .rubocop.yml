@@ -21,3 +21,6 @@ Metrics/AbcSize:
 
 Style/EndlessMethod:
   EnforcedStyle: require_single_line
+
+Layout/LeadingCommentSpace:
+  AllowRBSInlineAnnotation: true

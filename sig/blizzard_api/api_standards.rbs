@@ -1,0 +1,24 @@
+module BlizzardApi
+  # Methods ApiStandards relies on, provided by Request
+  interface _ApiStandardsContext
+    def region: () -> String
+  end
+
+  # Default constants and helper functions for the API format
+  module ApiStandards : _ApiStandardsContext
+    # Common endpoints
+    BASE_URLS: Hash[Symbol, String]
+
+    @game: String
+
+    private
+
+    def base_url: (Symbol scope) -> String
+
+    # Returns a valid version namespace
+    def endpoint_version: (Hash[Symbol, untyped] options) -> String
+
+    # Returns a valid namespace string for consuming the api endpoints
+    def endpoint_namespace: (Hash[Symbol, untyped] options) -> String
+  end
+end

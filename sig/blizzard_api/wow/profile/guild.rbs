@@ -1,0 +1,59 @@
+module BlizzardApi
+  module Wow
+    #
+    # This class allows access to World of Warcraft guild data
+    #
+    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    #
+    # You can get an instance of this class using the default region as follows:
+    #   api_instance = BlizzardApi::Wow.guild
+    class Guild < Wow::Request
+      include BlizzardApi::Wow::Slug
+
+      #
+      # Return data about the specified guild
+      #
+      # @param realm [String] The guild realm's slug
+      # @param guild [String] The guild's name
+      # @!macro request_options
+      #
+      # @!macro response
+      def get: (String realm, String guild, **untyped) -> response
+
+      #
+      # Return all guild members for a specified guild
+      #
+      # @param realm [String] The guild realm's slug
+      # @param guild [String] The guild's name
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def roster: (String realm, String guild, **untyped) -> response
+
+      #
+      # Return all guild achievements for a specified guild
+      #
+      # @param realm [String] The guild realm's slug
+      # @param guild [String] The guild's name
+      # @!macro request_options
+      #
+      # @!macro response
+      def achievements: (String realm, String guild, **untyped) -> response
+
+      #
+      # Return guild activity
+      #
+      # @param realm [String] The guild realm's slug
+      # @param guild [String] The guild's name
+      # @!macro request_options
+      #
+      # @!macro response
+      def activity: (String realm, String guild, **untyped) -> response
+
+      private
+
+      def guild_request: (String realm, String guild, ?String? variant, **untyped) -> response
+    end
+  end
+end

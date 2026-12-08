@@ -1,0 +1,16 @@
+module BlizzardApi
+  module Starcraft
+    # Starcraft requests
+    class Request < BlizzardApi::Request
+      # Possible regions for the SC II API (Except China)
+      SC_REGION: Hash[Symbol, Integer]
+
+      def initialize: (?region: String?, ?mode: mode?, **untyped) -> void
+
+      private
+
+      # Helper method to find a region_id by its symbol
+      def resolve_region: (Integer | Symbol region_arg) -> Integer
+    end
+  end
+end

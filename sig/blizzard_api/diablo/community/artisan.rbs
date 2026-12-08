@@ -1,0 +1,31 @@
+module BlizzardApi
+  module Diablo
+    #
+    # This class allows access to Diablo III artisan data
+    #
+    # @see https://develop.battle.net/documentation/api-reference/diablo-3-community-api
+    #
+    # You can get an instance of this class using the default region as follows:
+    #   api_instance = BlizzardApi::Diablo.artisan
+    class Artisan < BlizzardApi::Diablo::Request
+      #
+      # Return data about an artisan by its slug
+      #
+      # @param artisan_slug [String] Artisan slug
+      # @!macro request_options
+      #
+      # @!macro response
+      def get: (String artisan_slug, **untyped) -> response
+
+      #
+      # Return data about an artisan recipe
+      #
+      # @param artisan_slug [String] Artisan slug
+      # @param recipe_slug [String] Recipe slug
+      # @!macro request_options
+      #
+      # @!macro response
+      def recipe: (String artisan_slug, String recipe_slug, **untyped options) -> response
+    end
+  end
+end

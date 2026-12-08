@@ -1,0 +1,28 @@
+module BlizzardApi
+  # Starcraft II related classes
+  module Starcraft
+    #
+    # @!macro init_options
+    # @return {League}
+    def self.league: (?region: String?, ?mode: mode?, **untyped) -> League
+
+    #
+    # @!macro init_options
+    # @return {Profile}
+    def self.profile: (?region: String?, ?mode: mode?, **untyped) -> Profile
+
+    #
+    # @!macro init_options
+    # @return {Ladder}
+    def self.ladder: (?region: String?, ?mode: mode?, **untyped) -> Ladder
+
+    #
+    # @!macro init_options
+    # @return {Account}
+    def self.account: (?region: String?, ?mode: mode?, **untyped) -> Account
+
+    #
+    # @return {Legacy}
+    def self.legacy: (?region: String?, ?mode: mode?, **untyped) -> Legacy
+  end
+end

@@ -1,0 +1,13 @@
+module BlizzardApi
+  module Wow
+    #
+    # World of Warcraft requests
+    class Request < BlizzardApi::Request
+      @game: String
+
+      #
+      # @!macro init_options
+      def initialize: (?region: String?, ?mode: mode?, **untyped) -> void
+    end
+  end
+end
