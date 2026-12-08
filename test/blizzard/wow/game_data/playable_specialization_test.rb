@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class PlayableSpecializationTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.playable_specialization
-      end
+      def setup = @endpoint = BlizzardApi::Wow.playable_specialization
 
       def test_specialization_index
         data = @endpoint.index
@@ -24,7 +22,7 @@ module BlizzardApi
       def test_specialization_media
         data = @endpoint.media 262
 
-        assert_equal 'https://render.worldofwarcraft.com/us/icons/56/spell_nature_lightning.jpg', data.dig(:assets, 0, :value)
+        assert_equal 'https://render.worldofwarcraft.com/us/icons/56/136048.jpg', data.dig(:assets, 0, :value)
       end
     end
   end

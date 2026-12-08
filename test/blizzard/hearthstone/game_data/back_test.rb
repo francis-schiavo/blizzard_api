@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Hearthstone
     class BackTest < Minitest::Test
-      def setup
-        @back = BlizzardApi::Hearthstone.back
-      end
+      def setup = @back = BlizzardApi::Hearthstone.back
 
       def test_back_index
         back_data = @back.search

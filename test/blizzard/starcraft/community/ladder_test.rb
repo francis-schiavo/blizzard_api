@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Starcraft
     class LadderTest < Minitest::Test
-      def setup
-        @ladder = BlizzardApi::Starcraft.ladder
-      end
+      def setup = @ladder = BlizzardApi::Starcraft.ladder
 
       def test_ladder_season
         ladder_data = @ladder.season :US

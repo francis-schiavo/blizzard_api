@@ -7,9 +7,7 @@ require 'test_helper'
 module BlizzardApi
   module Diablo
     class ActTest < Minitest::Test
-      def setup
-        @act = BlizzardApi::Diablo.act
-      end
+      def setup = @act = BlizzardApi::Diablo.act
 
       def test_act_index
         act_data = @act.index

@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class JournalTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.journal
-      end
+      def setup = @endpoint = BlizzardApi::Wow.journal
 
       def test_journal_expansions
         data = @endpoint.expansions

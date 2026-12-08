@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class TechTalentTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.tech_talent
-      end
+      def setup = @endpoint = BlizzardApi::Wow.tech_talent
 
       def test_tech_talent_index
         data = @endpoint.index
@@ -24,7 +22,7 @@ module BlizzardApi
       def test_tech_talent_media
         data = @endpoint.media 863
 
-        assert_equal 'https://render.worldofwarcraft.com/us/icons/56/ability_racial_runningwild.jpg', data.dig(:assets, 0, :value)
+        assert_equal 'https://render.worldofwarcraft.com/us/icons/56/514641.jpg', data.dig(:assets, 0, :value)
       end
 
       def test_tech_talent_tree_index

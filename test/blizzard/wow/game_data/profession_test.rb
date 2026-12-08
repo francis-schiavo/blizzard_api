@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class ProfessionTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.profession
-      end
+      def setup = @endpoint = BlizzardApi::Wow.profession
 
       def test_profession_index
         data = @endpoint.index
@@ -24,7 +22,7 @@ module BlizzardApi
       def test_profession_media
         data = @endpoint.media 164
 
-        assert_equal 'https://render.worldofwarcraft.com/us/icons/56/ui_profession_blacksmithing.jpg', data.dig(:assets, 0, :value)
+        assert_equal 'https://render.worldofwarcraft.com/us/icons/56/4620670.jpg', data.dig(:assets, 0, :value)
       end
 
       def test_profession_tier
@@ -42,7 +40,7 @@ module BlizzardApi
       def test_recipe_media
         data = @endpoint.recipe_media 1631
 
-        assert_equal 'https://render.worldofwarcraft.com/us/icons/56/inv_stone_sharpeningstone_01.jpg', data.dig(:assets, 0, :value)
+        assert_equal 'https://render.worldofwarcraft.com/us/icons/56/135248.jpg', data.dig(:assets, 0, :value)
       end
     end
   end

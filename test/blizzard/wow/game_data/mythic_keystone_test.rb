@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class MythicKeystoneTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.mythic_keystone
-      end
+      def setup = @endpoint = BlizzardApi::Wow.mythic_keystone
 
       def test_mythic_keystone_dungeons
         data = @endpoint.index

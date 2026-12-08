@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class CovenantTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.covenant
-      end
+      def setup = @endpoint = BlizzardApi::Wow.covenant
 
       def test_covenant_index
         data = @endpoint.index

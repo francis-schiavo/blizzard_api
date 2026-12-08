@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class ModifiedCraftingTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.modified_crafting
-      end
+      def setup = @endpoint = BlizzardApi::Wow.modified_crafting
 
       def test_modified_crafting_index
         data = @endpoint.index

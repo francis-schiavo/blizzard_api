@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class TitleTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.title
-      end
+      def setup = @endpoint = BlizzardApi::Wow.title
 
       def test_title_index
         data = @endpoint.index

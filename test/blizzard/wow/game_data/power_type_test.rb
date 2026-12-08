@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class PowerTypeTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.power_type
-      end
+      def setup = @endpoint = BlizzardApi::Wow.power_type
 
       def test_power_type_index
         data = @endpoint.index

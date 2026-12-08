@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Hearthstone
     class MetadataTest < Minitest::Test
-      def setup
-        @metadata = BlizzardApi::Hearthstone.metadata
-      end
+      def setup = @metadata = BlizzardApi::Hearthstone.metadata
 
       def test_metadata_index
         metadata_data = @metadata.search

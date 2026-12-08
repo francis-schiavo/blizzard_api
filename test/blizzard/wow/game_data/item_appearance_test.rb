@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class ItemAppearanceTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.item_appearance
-      end
+      def setup = @endpoint = BlizzardApi::Wow.item_appearance
 
       def test_item_appearance_get
         data = @endpoint.get 321

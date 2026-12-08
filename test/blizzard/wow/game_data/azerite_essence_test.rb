@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class AzeriteEssenceTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.azerite_essence
-      end
+      def setup = @endpoint = BlizzardApi::Wow.azerite_essence
 
       def test_azerite_essence_index
         data = @endpoint.index

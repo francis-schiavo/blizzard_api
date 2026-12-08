@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Starcraft
     class ProfileTest < Minitest::Test
-      def setup
-        @profile = BlizzardApi::Starcraft.profile
-      end
+      def setup = @profile = BlizzardApi::Starcraft.profile
 
       def test_profile_static
         profile_data = @profile.static :US

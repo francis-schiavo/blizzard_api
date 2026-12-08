@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class SpellTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.spell
-      end
+      def setup = @endpoint = BlizzardApi::Wow.spell
 
       def test_spell_get
         data = @endpoint.get 412_733
@@ -18,7 +16,7 @@ module BlizzardApi
       def test_spell_media
         data = @endpoint.display_media 412_733
 
-        assert_equal 'https://render.worldofwarcraft.com/us/icons/56/spell_shaman_stormearthfire.jpg', data.dig(:assets, 0, :value)
+        assert_equal 'https://render.worldofwarcraft.com/us/icons/56/237588.jpg', data.dig(:assets, 0, :value)
       end
 
       def test_spell_search

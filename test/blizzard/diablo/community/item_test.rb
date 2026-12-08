@@ -7,9 +7,7 @@ require 'test_helper'
 module BlizzardApi
   module Diablo
     class ItemTest < Minitest::Test
-      def setup
-        @item = BlizzardApi::Diablo.item
-      end
+      def setup = @item = BlizzardApi::Diablo.item
 
       def test_item_get
         item_data = @item.get 'corrupted-ashbringer-Unique_Sword_2H_104_x1'

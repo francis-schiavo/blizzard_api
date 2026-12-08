@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class ReputationTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.reputation
-      end
+      def setup = @endpoint = BlizzardApi::Wow.reputation
 
       def test_reputation_faction_index
         data = @endpoint.factions

@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class GuildTest < Minitest::Test
-      def setup
-        @guild = BlizzardApi::Wow.guild
-      end
+      def setup = @guild = BlizzardApi::Wow.guild
 
       def test_guild_get
         guild_data = @guild.get 'Azralon', 'Mitocracia'

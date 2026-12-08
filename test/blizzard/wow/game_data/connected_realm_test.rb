@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class ConnectedRealmTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.connected_realm
-      end
+      def setup = @endpoint = BlizzardApi::Wow.connected_realm
 
       def test_connected_realm_index
         data = @endpoint.index

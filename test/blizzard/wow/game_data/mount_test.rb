@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class MountTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.mount
-      end
+      def setup = @endpoint = BlizzardApi::Wow.mount
 
       def test_mount_index
         data = @endpoint.index

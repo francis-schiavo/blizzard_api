@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class TalentTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.talent
-      end
+      def setup = @endpoint = BlizzardApi::Wow.talent
 
       def test_talent_index
         data = @endpoint.index
@@ -18,7 +16,7 @@ module BlizzardApi
       def test_talent_get
         data = @endpoint.get 117_163
 
-        assert_equal 'Best Served Cold', data.dig(:spell, :name, :en_US)
+        assert_equal 'Brace For Impact', data.dig(:spell, :name, :en_US)
       end
 
       def test_talent_tree_index

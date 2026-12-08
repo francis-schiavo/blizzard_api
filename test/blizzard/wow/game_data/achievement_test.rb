@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class AchievementTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.achievement
-      end
+      def setup = @endpoint = BlizzardApi::Wow.achievement
 
       def test_achievement_index
         data = @endpoint.index
@@ -39,7 +37,7 @@ module BlizzardApi
       def test_achievement_media
         data = @endpoint.media 6
 
-        assert_equal 'https://render.worldofwarcraft.com/us/icons/56/achievement_level_10.jpg', data.dig(:assets, 0, :value)
+        assert_equal 'https://render.worldofwarcraft.com/us/icons/56/236562.jpg', data.dig(:assets, 0, :value)
       end
     end
   end

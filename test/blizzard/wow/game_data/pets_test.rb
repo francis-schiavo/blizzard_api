@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class PetTest < Minitest::Test
-      def setup
-        @data = BlizzardApi::Wow.pet
-      end
+      def setup = @data = BlizzardApi::Wow.pet
 
       def test_pet_index
         data = @data.index
@@ -24,7 +22,7 @@ module BlizzardApi
       def test_pet_media
         data = @data.media 39
 
-        assert_equal 'https://render.worldofwarcraft.com/us/icons/56/inv_pet_mechanicalsquirrel.jpg', data.dig(:assets, 0, :value)
+        assert_equal 'https://render.worldofwarcraft.com/us/icons/56/656559.jpg', data.dig(:assets, 0, :value)
       end
 
       def test_pet_ability_index
@@ -42,7 +40,7 @@ module BlizzardApi
       def test_pet_ability_media
         data = @data.ability_media 110
 
-        assert_equal 'https://render.worldofwarcraft.com/us/icons/56/ability_druid_ferociousbite.jpg', data.dig(:assets, 0, :value)
+        assert_equal 'https://render.worldofwarcraft.com/us/icons/56/132127.jpg', data.dig(:assets, 0, :value)
       end
     end
   end

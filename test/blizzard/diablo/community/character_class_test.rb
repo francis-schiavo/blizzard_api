@@ -7,9 +7,7 @@ require 'test_helper'
 module BlizzardApi
   module Diablo
     class CharacterClassTest < Minitest::Test
-      def setup
-        @character = BlizzardApi::Diablo.character
-      end
+      def setup = @character = BlizzardApi::Diablo.character
 
       def test_character_get
         character_data = @character.get 'barbarian'

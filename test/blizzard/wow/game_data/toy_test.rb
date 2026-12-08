@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class ToyTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.toy
-      end
+      def setup = @endpoint = BlizzardApi::Wow.toy
 
       def test_toy_index
         data = @endpoint.index

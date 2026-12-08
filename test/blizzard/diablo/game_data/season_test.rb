@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Diablo
     class SeasonTest < Minitest::Test
-      def setup
-        @season = BlizzardApi::Diablo.season
-      end
+      def setup = @season = BlizzardApi::Diablo.season
 
       def test_season_index
         season_data = @season.index

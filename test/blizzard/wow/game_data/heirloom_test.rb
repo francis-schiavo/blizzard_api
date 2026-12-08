@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class HeirloomTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.heirloom
-      end
+      def setup = @endpoint = BlizzardApi::Wow.heirloom
 
       def test_heirloom_index
         data = @endpoint.index

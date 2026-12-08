@@ -7,9 +7,7 @@ require 'test_helper'
 module BlizzardApi
   module Diablo
     class ArtisanTest < Minitest::Test
-      def setup
-        @artisan = BlizzardApi::Diablo.artisan
-      end
+      def setup = @artisan = BlizzardApi::Diablo.artisan
 
       def test_artisan_get
         artisan_data = @artisan.get 'blacksmith'

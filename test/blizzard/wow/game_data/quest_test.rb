@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class QuestTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.quest
-      end
+      def setup = @endpoint = BlizzardApi::Wow.quest
 
       def test_quest_index
         data = @endpoint.index

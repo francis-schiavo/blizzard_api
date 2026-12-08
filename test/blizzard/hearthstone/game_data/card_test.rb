@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Hearthstone
     class CardTest < Minitest::Test
-      def setup
-        @card = BlizzardApi::Hearthstone.card
-      end
+      def setup = @card = BlizzardApi::Hearthstone.card
 
       def test_card_index
         card_data = @card.search
@@ -28,7 +26,7 @@ module BlizzardApi
 
         card_data = @card.search(**search_options)
 
-        assert_equal 3, card_data[:cardCount]
+        assert_equal 2, card_data[:cardCount]
         assert_equal 53_002, card_data[:cards][0][:id]
       end
     end

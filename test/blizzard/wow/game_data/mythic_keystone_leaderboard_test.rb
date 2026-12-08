@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Wow
     class MythicKeystoneLeaderboardTest < Minitest::Test
-      def setup
-        @endpoint = BlizzardApi::Wow.mythic_keystone_leaderboard
-      end
+      def setup = @endpoint = BlizzardApi::Wow.mythic_keystone_leaderboard
 
       def test_mythic_keystone_dungeons
         data = @endpoint.index 11

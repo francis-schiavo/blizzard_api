@@ -5,9 +5,7 @@ require 'test_helper'
 module BlizzardApi
   module Diablo
     class EraTest < Minitest::Test
-      def setup
-        @era = BlizzardApi::Diablo.era
-      end
+      def setup = @era = BlizzardApi::Diablo.era
 
       def test_era_index
         era_data = @era.index
