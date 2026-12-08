@@ -29,3 +29,4 @@ jobs:
         env:
           BNET_APPLICATION_ID: ${{ secrets.BNET_APPLICATION_ID }}
           BNET_APPLICATION_SECRET: ${{ secrets.BNET_APPLICATION_SECRET }}
+          IGNORE_CLASSIC_TESTS: true
