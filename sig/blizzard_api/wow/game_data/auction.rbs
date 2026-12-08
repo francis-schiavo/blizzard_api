@@ -1,0 +1,33 @@
+module BlizzardApi
+  module Wow
+    #
+    # This class allows access to World of Warcraft auctions
+    #
+    # @see https://develop.battle.net/documentation/world-of-warcraft/game-data-apis
+    #
+    # You can get an instance of this class using the default region as follows:
+    #   api_instance = BlizzardApi::Wow.auction
+    class Auction < Wow::Request
+      #
+      # Return all auction houses for the specified connected realm. Classic only.
+      #
+      # @param connected_realm_id [Integer] A valid connected realm id
+      # @!macro request_options
+      #
+      # @!macro response
+      def index: (Integer connected_realm_id, **untyped options) -> response
+
+      #
+      # Return all active auctions for the specified connected realm
+      #
+      # @param connected_realm_id [Integer] A valid connected realm id
+      # @!macro request_options
+      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
+      #
+      # @!macro response
+      def get: (Integer connected_realm_id, ?Integer? auction_house_id, **untyped) -> response
+
+      def commodities: (**untyped options) -> response
+    end
+  end
+end

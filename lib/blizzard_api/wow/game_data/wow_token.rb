@@ -12,9 +12,7 @@ module BlizzardApi
     class WowToken < GenericDataEndpoint
       setup 'token', :dynamic, CACHE_HOUR
 
-      def get
-        raise BlizzardApi::ApiException, 'This endpoint does not have a get method'
-      end
+      def get = raise BlizzardApi::ApiException, 'This endpoint does not have a get method'
     end
   end
 end

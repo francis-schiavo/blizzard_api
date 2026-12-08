@@ -27,12 +27,10 @@ module BlizzardApi
     #
     # @param [Hash] options A hash containing a valid namespace key
     def endpoint_version(options)
-      if options.key? :classic
-        'classic-'
-      elsif options.key? :classic1x
-        'classic1x-'
-      else
-        ''
+      case options
+      in { classic: } then 'classic-'
+      in { classic1x: } then 'classic1x-'
+      else ''
       end
     end
 
@@ -41,15 +39,10 @@ module BlizzardApi
     #
     # @param [Hash] options A hash containing the namespace key
     def endpoint_namespace(options)
-      version = endpoint_version(options)
-
-      return "dynamic-#{version}#{region}" if options[:namespace].eql? :dynamic
-
-      return "static-#{version}#{region}" if options[:namespace].eql? :static
-
-      return "profile-#{version}#{region}" if options[:namespace].eql? :profile
-
-      raise ArgumentError, 'Invalid namespace scope'
+      case options[:namespace]
+      in :dynamic | :static | :profile => scope then "#{scope}-#{endpoint_version(options)}#{region}"
+      else raise ArgumentError, 'Invalid namespace scope'
+      end
     end
   end
 end

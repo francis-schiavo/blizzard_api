@@ -1,0 +1,21 @@
+module BlizzardApi
+  module Diablo
+    #
+    # This class allows access to Diablo III follower data
+    #
+    # @see https://develop.battle.net/documentation/api-reference/diablo-3-community-api
+    #
+    # You can get an instance of this class using the default region as follows:
+    #   api_instance = BlizzardApi::Diablo.follower
+    class Follower < BlizzardApi::Diablo::Request
+      #
+      # Return information about a follower
+      #
+      # @param follower_slug [String] Follower slug
+      # @!macro request_options
+      #
+      # @!macro response
+      def get: (String follower_slug, **untyped) -> response
+    end
+  end
+end

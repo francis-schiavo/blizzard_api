@@ -20,9 +20,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def get(realm, guild, **options)
-        guild_request(realm, guild, **options)
-      end
+      def get(realm, guild, **) = guild_request(realm, guild, **)
 
       ##
       # Return all guild members for a specified guild
@@ -33,9 +31,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def roster(realm, guild, **options)
-        guild_request realm, guild, 'roster', **options
-      end
+      def roster(realm, guild, **) = guild_request(realm, guild, 'roster', **)
 
       ##
       # Return all guild achievements for a specified guild
@@ -45,9 +41,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def achievements(realm, guild, **options)
-        guild_request realm, guild, 'achievements', **options
-      end
+      def achievements(realm, guild, **) = guild_request(realm, guild, 'achievements', **)
 
       ##
       # Return guild activity
@@ -57,18 +51,16 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def activity(realm, guild, **options)
-        guild_request realm, guild, 'activity', **options
-      end
+      def activity(realm, guild, **) = guild_request(realm, guild, 'activity', **)
 
       private
 
-      def guild_request(realm, guild, variant = nil, **options)
+      def guild_request(realm, guild, variant = nil, **)
         realm = string_to_slug(realm)
         guild = string_to_slug(guild)
         url = "#{base_url(:game_data)}/guild/#{realm}/#{guild}"
         url += "/#{variant}" if variant
-        api_request url, **{ ttl: CACHE_DAY, namespace: :profile }.merge(options)
+        api_request(url, ttl: CACHE_DAY, namespace: :profile, **)
       end
     end
   end

@@ -12,9 +12,7 @@ module BlizzardApi
     class MythicKeystone < Wow::GenericDataEndpoint
       setup 'mythic-keystone', :dynamic, CACHE_TRIMESTER
 
-      def get
-        raise BlizzardApi::ApiException, 'Mythic keystone endpoint does not have a get method'
-      end
+      def get = raise BlizzardApi::ApiException, 'Mythic keystone endpoint does not have a get method'
 
       ##
       # Fetch all mythic keystone dungeons
@@ -22,9 +20,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def dungeons(**options)
-        api_request "#{endpoint_uri}/dungeon/index", **default_options.merge(options)
-      end
+      def dungeons(**) = api_request("#{endpoint_uri}/dungeon/index", **default_options, **)
 
       ##
       # Fetch all possible data for one of the items listed by the {#dungeons} using its *id*
@@ -34,9 +30,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def dungeon(id, **options)
-        api_request "#{endpoint_uri}/dungeon/#{id}", **default_options.merge(options)
-      end
+      def dungeon(id, **) = api_request("#{endpoint_uri}/dungeon/#{id}", **default_options, **)
 
       ##
       # Fetch all mythic keystone periods
@@ -44,9 +38,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def periods(**options)
-        api_request "#{endpoint_uri}/period/index", **default_options.merge(options)
-      end
+      def periods(**) = api_request("#{endpoint_uri}/period/index", **default_options, **)
 
       ##
       # Fetch all possible data for one of the items listed by the {#periods} using its *id*
@@ -56,9 +48,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def period(id, **options)
-        api_request "#{endpoint_uri}/period/#{id}", **default_options.merge(options)
-      end
+      def period(id, **) = api_request("#{endpoint_uri}/period/#{id}", **default_options, **)
 
       ##
       # Fetch all mythic keystone seasons
@@ -66,9 +56,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def seasons(**options)
-        api_request "#{endpoint_uri}/season/index", **default_options.merge(options)
-      end
+      def seasons(**) = api_request("#{endpoint_uri}/season/index", **default_options, **)
 
       ##
       # Fetch all possible data for one of the items listed by the {#seasons} using its *id*
@@ -78,9 +66,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def season(id, **options)
-        api_request "#{endpoint_uri}/season/#{id}", **default_options.merge(options)
-      end
+      def season(id, **) = api_request("#{endpoint_uri}/season/#{id}", **default_options, **)
     end
   end
 end

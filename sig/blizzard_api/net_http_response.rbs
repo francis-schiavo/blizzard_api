@@ -1,0 +1,6 @@
+module Net
+  # Lets real responses be told apart from cached ones (BlizzardApi::ApiResponse) in extended mode
+  class HTTPResponse
+    def cached?: () -> bool
+  end
+end

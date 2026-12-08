@@ -18,7 +18,7 @@ module BlizzardApi
       #
       # @!macro response
       def index(connected_realm_id, **options)
-        opts = { ttl: CACHE_HOUR, namespace: :dynamic }.merge(options)
+        opts = { ttl: CACHE_HOUR, namespace: :dynamic, **options }
         api_request "#{base_url(:game_data)}/connected-realm/#{connected_realm_id}/auctions/index", **opts
       end
 
@@ -30,18 +30,15 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def get(connected_realm_id, auction_house_id = nil, **options)
-        opts = { ttl: CACHE_HOUR, namespace: :dynamic }.merge(options)
+      def get(connected_realm_id, auction_house_id = nil, **)
+        url = "#{base_url(:game_data)}/connected-realm/#{connected_realm_id}/auctions"
+        url += "/#{auction_house_id}" unless auction_house_id.nil?
 
-        unless auction_house_id.nil?
-          return api_request "#{base_url(:game_data)}/connected-realm/#{connected_realm_id}/auctions/#{auction_house_id}", **opts
-        end
-
-        api_request "#{base_url(:game_data)}/connected-realm/#{connected_realm_id}/auctions", **opts
+        api_request(url, ttl: CACHE_HOUR, namespace: :dynamic, **)
       end
 
       def commodities(**options)
-        opts = { ttl: CACHE_HOUR, namespace: :dynamic }.merge(options)
+        opts = { ttl: CACHE_HOUR, namespace: :dynamic, **options }
 
         api_request "#{base_url(:game_data)}/auctions/commodities", **opts
       end

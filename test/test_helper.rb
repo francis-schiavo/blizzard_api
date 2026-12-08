@@ -8,8 +8,8 @@ require 'dotenv'
 Dotenv.load
 
 BlizzardApi.configure do |config|
-  config.app_id = ENV['BNET_APPLICATION_ID']
-  config.app_secret = ENV['BNET_APPLICATION_SECRET']
+  config.app_id = ENV.fetch('BNET_APPLICATION_ID', nil)
+  config.app_secret = ENV.fetch('BNET_APPLICATION_SECRET', nil)
   config.region = 'us'
   config.redis_url = ENV.fetch('REDIS_URL', nil)
   config.cache_access_token = ENV.fetch('CACHE_ACCESS_TOKEN', 'false').eql? 'true'

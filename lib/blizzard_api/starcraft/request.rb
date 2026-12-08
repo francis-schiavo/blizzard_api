@@ -15,8 +15,8 @@ module BlizzardApi
 
       ##
       # @!macro init_options
-      def initialize(**options)
-        super(**options)
+      def initialize(**)
+        super
         @game = 'sc2'
       end
 
@@ -25,11 +25,11 @@ module BlizzardApi
       ##
       # Helper method to find a region_id by its symbol
       def resolve_region(region_arg)
-        return region_arg if region_arg.is_a? Integer
-
-        return SC_REGION[region_arg] if region_arg.is_a? Symbol
-
-        raise ArgumentError, 'Invalid region, please read the documentation'
+        case region_arg
+        in Integer then region_arg
+        in Symbol if SC_REGION.key?(region_arg) then SC_REGION[region_arg]
+        else raise ArgumentError, 'Invalid region, please read the documentation'
+        end
       end
     end
   end

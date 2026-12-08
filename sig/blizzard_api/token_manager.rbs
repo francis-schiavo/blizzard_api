@@ -1,0 +1,30 @@
+module BlizzardApi
+  # Methods TokenManager relies on, provided by Configuration and BlizzardApi
+  interface _TokenCache
+    def use_cache?: () -> bool
+
+    def cache_access_token: () -> bool
+
+    def redis_connection: () -> Redis?
+  end
+
+  # Manages the current token and expiration date
+  module TokenManager : _TokenCache
+    REDIS_TOKEN_KEY: String
+
+    # Current access token.
+    attr_accessor access_token: String?
+
+    # Current access token expiration date.
+    attr_accessor expires_at: Time?
+
+    # Returns if the current token has expired
+    def access_token_expired?: () -> bool
+
+    # Restores the access token from the cache. Returns true if a token was found.
+    def restore_access_token: () -> bool
+
+    # Stores the access token returned by the OAuth endpoint
+    def save_access_token: (Hash[String | Symbol, untyped] token_data) -> void
+  end
+end

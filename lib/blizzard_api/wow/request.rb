@@ -7,8 +7,8 @@ module BlizzardApi
     class Request < BlizzardApi::Request
       ##
       # @!macro init_options
-      def initialize(**options)
-        super(**options)
+      def initialize(**)
+        super
         @game = 'wow'
       end
     end

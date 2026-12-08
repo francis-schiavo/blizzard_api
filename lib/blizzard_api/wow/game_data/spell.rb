@@ -18,9 +18,7 @@ module BlizzardApi
       # This method overrides the inherited default behavior to prevent high server load and fetch time
       #
       # @!macro response
-      def index
-        raise BlizzardApi::ApiException, 'This endpoint does not have an index method'
-      end
+      def index = raise BlizzardApi::ApiException, 'This endpoint does not have an index method'
 
       ##
       # Fetch media for a spell
@@ -30,9 +28,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def display_media(id, **options)
-        api_request "#{base_url(:media)}/spell/#{id}", **default_options.merge(options)
-      end
+      def display_media(id, **) = api_request("#{base_url(:media)}/spell/#{id}", **default_options, **)
     end
   end
 end

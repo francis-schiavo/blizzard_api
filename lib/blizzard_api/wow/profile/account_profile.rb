@@ -7,8 +7,8 @@ module BlizzardApi
     class AccountProfile < Request
       ##
       # @param token [String] A token obtained using the authorization_code flow
-      def initialize(token, **options)
-        super(**options)
+      def initialize(token, **)
+        super(**)
         @token = token
       end
 
@@ -18,9 +18,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def get(**options)
-        api_request base_url(:user_profile).to_s, **default_options.merge(options)
-      end
+      def get(**) = api_request(base_url(:user_profile).to_s, **default_options, **)
 
       ##
       # Returns data for protected characters
@@ -28,8 +26,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def protected_character(realm_id, character_id, **options)
-        api_request "#{base_url(:user_profile)}/protected-character/#{realm_id}-#{character_id}", **default_options.merge(options)
+      def protected_character(realm_id, character_id, **)
+        api_request("#{base_url(:user_profile)}/protected-character/#{realm_id}-#{character_id}", **default_options, **)
       end
 
       ##
@@ -38,9 +36,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def collections(**options)
-        api_request "#{base_url(:user_profile)}/collections", **default_options.merge(options)
-      end
+      def collections(**) = api_request("#{base_url(:user_profile)}/collections", **default_options, **)
       alias collection collections
 
       ##
@@ -49,9 +45,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def mounts(**options)
-        api_request "#{base_url(:user_profile)}/collections/mounts", **default_options.merge(options)
-      end
+      def mounts(**) = api_request("#{base_url(:user_profile)}/collections/mounts", **default_options, **)
 
       ##
       # Returns the toy collection index for the account
@@ -59,9 +53,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def toys(**options)
-        api_request "#{base_url(:user_profile)}/collections/toys", **default_options.merge(options)
-      end
+      def toys(**) = api_request("#{base_url(:user_profile)}/collections/toys", **default_options, **)
 
       ##
       # Returns the heirloom collection index for the account
@@ -69,9 +61,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def heirloom(**options)
-        api_request "#{base_url(:user_profile)}/collections/heirloom", **default_options.merge(options)
-      end
+      def heirloom(**) = api_request("#{base_url(:user_profile)}/collections/heirloom", **default_options, **)
 
       ##
       # Returns the pet collection index for the account
@@ -79,9 +69,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def pets(**options)
-        api_request "#{base_url(:user_profile)}/collections/pets", **default_options.merge(options)
-      end
+      def pets(**) = api_request("#{base_url(:user_profile)}/collections/pets", **default_options, **)
 
       ##
       # Returns the transmogs collection index for the account
@@ -89,20 +77,13 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def transmogs(**options)
-        api_request "#{base_url(:user_profile)}/collections/transmogs", **default_options.merge(options)
-      end
+      def transmogs(**) = api_request("#{base_url(:user_profile)}/collections/transmogs", **default_options, **)
 
       protected
 
-      def default_options
-        { ttl: CACHE_HOUR, namespace: :profile }
-      end
+      def default_options = { ttl: CACHE_HOUR, namespace: :profile }
 
-      def api_request(_uri, **query_string)
-        query_string.merge! access_token: @token
-        super
-      end
+      def api_request(uri, **) = super(uri, **, access_token: @token)
     end
   end
 end

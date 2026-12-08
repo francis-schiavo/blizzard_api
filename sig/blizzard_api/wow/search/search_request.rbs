@@ -1,0 +1,9 @@
+module BlizzardApi
+  module Wow
+    # Added search support to an endpoint
+    module Searchable : GenericDataEndpoint
+      # Fetch data based on search criteria
+      def search: (?Integer page, ?Integer page_size, **untyped) ?{ (SearchComposer) -> void } -> response
+    end
+  end
+end

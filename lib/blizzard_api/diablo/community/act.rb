@@ -16,9 +16,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def index(**options)
-        api_request "#{base_url(:community)}/data/act", **{ ttl: CACHE_TRIMESTER }.merge(options)
-      end
+      def index(**) = api_request("#{base_url(:community)}/data/act", ttl: CACHE_TRIMESTER, **)
 
       ##
       # Return complete information about an act
@@ -27,9 +25,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def get(id, **options)
-        api_request "#{base_url(:community)}/data/act/#{id}", **{ ttl: CACHE_TRIMESTER }.merge(options)
-      end
+      def get(id, **) = api_request("#{base_url(:community)}/data/act/#{id}", ttl: CACHE_TRIMESTER, **)
     end
   end
 end

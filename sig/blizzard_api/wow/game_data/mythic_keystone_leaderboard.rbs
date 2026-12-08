@@ -1,0 +1,38 @@
+module BlizzardApi
+  module Wow
+    #
+    # This class allows access to World of Warcraft mythic raid leaderboard
+    #
+    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    #
+    # You can get an instance of this class using the default region as follows:
+    #   api_instance = BlizzardApi::Wow.mythic_keystone_leaderboard
+    class MythicKeystoneLeaderboard < Wow::Request
+      #
+      # Fetch mythic keystone leaderboards for the specified realm
+      #
+      # @param connected_realm_id [Integer] One of the IDs returned by the {ConnectedRealm#index}
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def index: (Integer connected_realm_id, **untyped options) -> response
+
+      #
+      # Fetch mythic keystone leaderboard for the specified realm, dungeon and period
+      #
+      # @param connected_realm_id [Integer] One of the IDs returned by the {ConnectedRealm#index}
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def get: (Integer connected_realm_id, Integer dungeon_id, Integer period, **untyped options) -> response
+
+      private
+
+      def default_options: (Hash[Symbol, untyped] options) -> Hash[Symbol, untyped]
+
+      def endpoint_uri: (Integer connected_realm_id) -> String
+    end
+  end
+end

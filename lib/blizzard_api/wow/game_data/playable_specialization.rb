@@ -20,46 +20,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def media(id, **options)
-        api_request "#{base_url(:media)}/playable-specialization/#{id}", **default_options.merge(options)
-      end
-
-      private
-
-      def character_data(index_data, options)
-        [].tap do |specs|
-          index_data[:character_specializations].each do |spec|
-            spec_id = %r{playable-specialization/([0-9]+)}.match(spec[:key].to_s)[1]
-            spec_data = get spec_id, **options
-            spec_data[:icon] = resolve_icon(spec_data[:media][:key][:href])
-            cleanup spec_data
-            specs.push spec_data
-          end
-        end
-      end
-
-      def pet_data(index_data, options)
-        [].tap do |specs|
-          index_data[:pet_specializations].each do |spec|
-            spec_id = %r{playable-specialization/([0-9]+)}.match(spec[:key].to_s)[1]
-            spec_data = get spec_id, **options
-            spec_data[:icon] = resolve_icon(spec_data[:media][:key][:href])
-            cleanup spec_data
-            specs.push spec_data
-          end
-        end
-      end
-
-      def cleanup(data)
-        data.delete :_links
-        data[:playable_class].delete :key
-        data.delete :media
-      end
-
-      def resolve_icon(media_url)
-        media_data = api_request(media_url)
-        media_data.dig(:assets, 0, :value)
-      end
+      def media(id, **) = api_request("#{base_url(:media)}/playable-specialization/#{id}", **default_options, **)
     end
   end
 end

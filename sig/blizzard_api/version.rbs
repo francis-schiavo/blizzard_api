@@ -1,0 +1,4 @@
+module BlizzardApi
+  # Gem version
+  VERSION: String
+end

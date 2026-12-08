@@ -1,0 +1,61 @@
+module BlizzardApi
+  module Starcraft
+    #
+    # This class allows access to Starcraft II legacy data
+    #
+    # @see https://develop.battle.net/documentation/api-reference/starcraft-2-game-data-api
+    #
+    # You can get an instance of this class using the default region as follows:
+    #   api_instance = BlizzardApi::Starcraft.legacy
+    class Legacy < Starcraft::Request
+      #
+      # Profile data
+      #
+      # @!macro sc2_regions
+      # @param [Integer] realm_id Realm ID
+      # @param [Integer] profile_id Profile ID
+      # @!macro request_options
+      def profile: (Integer | Symbol region_id, Integer realm_id, Integer profile_id, **untyped options) -> response
+
+      #
+      # Ladders
+      #
+      # @!macro sc2_regions
+      # @param [Integer] realm_id Realm ID
+      # @param [Integer] profile_id Profile ID
+      # @!macro request_options
+      def ladders: (Integer | Symbol region_id, Integer realm_id, Integer profile_id, **untyped options) -> response
+
+      #
+      # Match History
+      #
+      # @!macro sc2_regions
+      # @param [Integer] realm_id Realm ID
+      # @param [Integer] profile_id Profile ID
+      # @!macro request_options
+      def match: (Integer | Symbol region_id, Integer realm_id, Integer profile_id, **untyped options) -> response
+
+      #
+      # Ladder
+      #
+      # @!macro sc2_regions
+      # @param [Integer] ladder_id Ladder ID
+      # @!macro request_options
+      def ladder: (Integer | Symbol region_id, Integer ladder_id, **untyped options) -> response
+
+      #
+      # Achievement data
+      #
+      # @!macro sc2_regions
+      # @!macro request_options
+      def achievements: (Integer | Symbol region_id, **untyped options) -> response
+
+      #
+      # Rewards data
+      #
+      # @!macro sc2_regions
+      # @!macro request_options
+      def rewards: (Integer | Symbol region_id, **untyped options) -> response
+    end
+  end
+end

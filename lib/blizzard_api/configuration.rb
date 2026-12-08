@@ -55,18 +55,16 @@ module BlizzardApi
     #   config.redis_url = 'redis://localhost:6379/0'
     #   config.cache_access_token = true
     # end
-    def configure
-      yield self
-    end
+    def configure = yield self
 
     ##
     # Initializes some default values for the main module
-    def self.extended(base)
-      base.mode = :regular
-    end
+    def self.extended(base) = base.mode = :regular
 
-    def use_cache?
-      @use_cache ||= !redis_url.nil?
-    end
+    ##
+    # Whether responses should be cached in Redis
+    #
+    # @return [Boolean]
+    def use_cache? = !redis_url.nil?
   end
 end

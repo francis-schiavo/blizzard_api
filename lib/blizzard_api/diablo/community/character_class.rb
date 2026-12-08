@@ -17,9 +17,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def get(class_slug, **options)
-        api_request "#{base_url(:community)}/data/hero/#{class_slug}", **{ ttl: CACHE_TRIMESTER }.merge(options)
-      end
+      def get(class_slug, **) = api_request("#{base_url(:community)}/data/hero/#{class_slug}", ttl: CACHE_TRIMESTER, **)
 
       ##
       # Return information about a class' skill
@@ -30,7 +28,7 @@ module BlizzardApi
       #
       # @!macro response
       def skill(class_slug, skill_slug, **options)
-        opts = { ttl: CACHE_TRIMESTER }.merge(options)
+        opts = { ttl: CACHE_TRIMESTER, **options }
         api_request "#{base_url(:community)}/data/hero/#{class_slug}/skill/#{skill_slug}", **opts
       end
     end

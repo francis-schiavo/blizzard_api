@@ -17,9 +17,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def get(item_slug_and_id, **options)
-        api_request "#{base_url(:community)}/data/item/#{item_slug_and_id}", **{ ttl: CACHE_TRIMESTER }.merge(options)
-      end
+      def get(item_slug_and_id, **) = api_request("#{base_url(:community)}/data/item/#{item_slug_and_id}", ttl: CACHE_TRIMESTER, **)
     end
   end
 end

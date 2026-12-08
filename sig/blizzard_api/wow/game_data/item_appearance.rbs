@@ -1,0 +1,54 @@
+module BlizzardApi
+  module Wow
+    #
+    # This class allows access to World of Warcraft item data
+    #
+    # @see https://develop.battle.net/documentation/world-of-warcraft/game-data-apis
+    #
+    # You can get an instance of this class using the default region as follows:
+    #   api_instance = BlizzardApi::Wow.item_appearance
+    class ItemAppearance < Wow::GenericDataEndpoint
+      include BlizzardApi::Wow::Searchable
+
+      #
+      # This method overrides the inherited default behavior to prevent high server load and fetch time
+      #
+      # @!macro response
+      def index: () -> bot
+
+      #
+      # Return a list of item appearance sets
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def sets: (**untyped) -> response
+
+      #
+      # Return data about an item appearance set
+      #
+      # @param id [Integer] Item appearance set id
+      # @!macro request_options
+      #
+      # @!macro response
+      def set: ((Integer | String) id, **untyped) -> response
+
+      #
+      # Return a list of item appearance slots
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def slots: (**untyped) -> response
+
+      #
+      # Return data about an item appearance slot
+      #
+      # @param type [Integer] Item appearance slot type
+      # @!macro request_options
+      #
+      # @!macro response
+      def slot: (String type, **untyped) -> response
+    end
+  end
+end

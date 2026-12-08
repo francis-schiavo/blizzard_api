@@ -1,0 +1,17 @@
+module BlizzardApi
+  # Simple replacement for the http response object for cached data
+  class ApiResponse < Data
+    # Raw response body
+    attr_reader body: String?
+
+    def self.new: (String? body) -> instance
+                | (body: String?) -> instance
+
+    def initialize: (body: String?) -> void
+
+    # Cached responses are always successful
+    def code: () -> Integer
+
+    def cached?: () -> bool
+  end
+end

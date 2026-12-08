@@ -1,0 +1,83 @@
+module BlizzardApi
+  module Wow
+    #
+    # Simplifies the requests to Blizzard APIS
+    class AccountProfile < Request
+      @token: String
+
+      #
+      # @param token [String] A token obtained using the authorization_code flow
+      def initialize: (String token, ?region: String?, ?mode: mode?, **untyped) -> void
+
+      #
+      # Returns the account summary for WoW
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def get: (**untyped) -> response
+
+      #
+      # Returns data for protected characters
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def protected_character: (Integer realm_id, Integer character_id, **untyped) -> response
+
+      #
+      # Returns the collection index for the account
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def collections: (**untyped) -> response
+
+      alias collection collections
+
+      #
+      # Returns the mount collection index for the account
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def mounts: (**untyped) -> response
+
+      #
+      # Returns the toy collection index for the account
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def toys: (**untyped) -> response
+
+      #
+      # Returns the heirloom collection index for the account
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def heirloom: (**untyped) -> response
+
+      #
+      # Returns the pet collection index for the account
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def pets: (**untyped) -> response
+
+      #
+      # Returns the transmogs collection index for the account
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def transmogs: (**untyped) -> response
+
+      def default_options: () -> Hash[Symbol, untyped]
+
+      def api_request: (String uri, **untyped) -> response
+    end
+  end
+end

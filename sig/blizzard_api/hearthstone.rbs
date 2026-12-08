@@ -1,0 +1,24 @@
+module BlizzardApi
+  # Hearthstone related classes
+  module Hearthstone
+    #
+    # @!macro init_options
+    # @return {Card}
+    def self.card: (?region: String?, ?mode: mode?, **untyped) -> Card
+
+    #
+    # @!macro init_options
+    # @return {Back}
+    def self.back: (?region: String?, ?mode: mode?, **untyped) -> Back
+
+    #
+    # @!macro init_options
+    # @return {Deck}
+    def self.deck: (?region: String?, ?mode: mode?, **untyped) -> Deck
+
+    #
+    # @!macro init_options
+    # @return {Metadata}
+    def self.metadata: (?region: String?, ?mode: mode?, **untyped) -> Metadata
+  end
+end

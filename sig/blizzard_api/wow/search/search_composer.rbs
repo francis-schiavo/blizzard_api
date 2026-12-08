@@ -1,0 +1,37 @@
+module BlizzardApi
+  module Wow
+    # Composer for search endpoint arguments
+    class SearchComposer
+      # A simple value, a list of values, or a range ({ min:, max:, mode: :inclusive | :exclusive })
+      type value = String | Integer | Array[String | Integer] | Hash[Symbol, Integer | Symbol]
+
+      attr_accessor fields: Array[String]
+
+      attr_accessor order: Array[String]
+
+      attr_accessor page: Integer
+
+      attr_accessor page_size: Integer
+
+      def initialize: (Integer page, Integer page_size) -> void
+
+      # Add a search field
+      def where: (String field, value value) -> self
+
+      # Add a negated search field
+      def where_not: (String field, value value) -> self
+
+      # Add a sort field
+      def order_by: (String field, ?(:asc | :desc) mode) -> self
+
+      # Returns a valid queryString based on the options
+      def to_search_query: () -> String
+
+      private
+
+      def resolve_value: (value value) -> String
+
+      def resolve_hash: (Hash[Symbol, Integer | Symbol] value) -> String
+    end
+  end
+end

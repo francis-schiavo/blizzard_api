@@ -1,0 +1,31 @@
+module BlizzardApi
+  module Diablo
+    #
+    # This class allows access to Diablo III character data
+    #
+    # @see https://develop.battle.net/documentation/api-reference/diablo-3-community-api
+    #
+    # You can get an instance of this class using the default region as follows:
+    #   api_instance = BlizzardApi::Diablo.character
+    class CharacterClass < BlizzardApi::Diablo::Request
+      #
+      # Return information about a class
+      #
+      # @param class_slug [String] Class slug
+      # @!macro request_options
+      #
+      # @!macro response
+      def get: (String class_slug, **untyped) -> response
+
+      #
+      # Return information about a class' skill
+      #
+      # @param class_slug [String] Class slug
+      # @param skill_slug [String] Skill slug
+      # @!macro request_options
+      #
+      # @!macro response
+      def skill: (String class_slug, String skill_slug, **untyped options) -> response
+    end
+  end
+end

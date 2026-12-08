@@ -19,9 +19,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def talent_slots(id, **options)
-        api_request "#{endpoint_uri}/#{id}/pvp-talent-slots", **default_options.merge(options)
-      end
+      def talent_slots(id, **) = api_request("#{endpoint_uri}/#{id}/pvp-talent-slots", **default_options, **)
 
       ##
       # Fetch media for one of the playable classes listed by the {#index} using its *id*
@@ -31,9 +29,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def media(id, **options)
-        api_request "#{base_url(:media)}/playable-class/#{id}", **default_options.merge(options)
-      end
+      def media(id, **) = api_request("#{base_url(:media)}/playable-class/#{id}", **default_options, **)
     end
   end
 end

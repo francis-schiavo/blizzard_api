@@ -1,4 +1,13 @@
-inherit_from: .rubocop_todo.yml
+plugins:
+  - rubocop-minitest
+  - rubocop-rake
+
+AllCops:
+  TargetRubyVersion: 4.0
+  ParserEngine: parser_prism
+  NewCops: enable
+  Exclude:
+    - 'vendor/**/*'
 
 Layout/LineLength:
   Max: 140
@@ -10,9 +19,8 @@ Metrics/ModuleLength:
 Metrics/AbcSize:
   Max: 20
 
-AllCops:
-  TargetRubyVersion: 3.0
-  NewCops: enable
-  Exclude:
-    - 'vendor/**/*'
-    - 'bin/**/*'
+Style/EndlessMethod:
+  EnforcedStyle: require_single_line
+
+Layout/LeadingCommentSpace:
+  AllowRBSInlineAnnotation: true

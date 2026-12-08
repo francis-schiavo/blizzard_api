@@ -18,9 +18,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def talent_trees(**options)
-        api_request "#{base_url(:game_data)}/talent-tree/index", **default_options.merge(options)
-      end
+      def talent_trees(**) = api_request("#{base_url(:game_data)}/talent-tree/index", **default_options, **)
 
       ##
       # Fetch a talent tree
@@ -32,9 +30,9 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def talent_tree(talent_tree_id, spec_id, **options)
-        api_request "#{base_url(:game_data)}/talent-tree/#{talent_tree_id}/playable-specialization/#{spec_id}",
-                    **default_options.merge(options)
+      def talent_tree(talent_tree_id, spec_id, **)
+        api_request("#{base_url(:game_data)}/talent-tree/#{talent_tree_id}/playable-specialization/#{spec_id}",
+                    **default_options, **)
       end
 
       ##
@@ -45,8 +43,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def talent_tree_nodes(talent_tree_id, **options)
-        api_request "#{base_url(:game_data)}/talent-tree/#{talent_tree_id}", **default_options.merge(options)
+      def talent_tree_nodes(talent_tree_id, **)
+        api_request("#{base_url(:game_data)}/talent-tree/#{talent_tree_id}", **default_options, **)
       end
 
       ##
@@ -55,9 +53,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def pvp_talents(**options)
-        api_request "#{base_url(:game_data)}/pvp-talent/index", **default_options.merge(options)
-      end
+      def pvp_talents(**) = api_request("#{base_url(:game_data)}/pvp-talent/index", **default_options, **)
 
       ##
       # Fetch a pvp talent
@@ -67,9 +63,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def pvp_talent(id, **options)
-        api_request "#{base_url(:game_data)}/pvp-talent/#{id}", **default_options.merge(options)
-      end
+      def pvp_talent(id, **) = api_request("#{base_url(:game_data)}/pvp-talent/#{id}", **default_options, **)
     end
   end
 end

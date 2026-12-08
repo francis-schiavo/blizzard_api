@@ -1,5 +1,36 @@
 Please view this file on the master branch, otherwise it may be outdated
 
+**Version 5.0.0**
+
+**Warning**: This version requires Ruby 4.0 or newer. Stay on 4.x if you need to support older Rubies.
+
+* Modernized the codebase for Ruby 4: endless methods, anonymous argument forwarding, `it` block parameters,
+  pattern matching, `Data` for cached responses and hash splats in place of `Hash#merge`.
+* `redis` dependency now accepts versions 5.x and 6.x. Development dependencies moved to the Gemfile and updated
+  (minitest 6, RuboCop 1.x with prism parser).
+* `irb` is now a runtime dependency, as it is no longer a default gem and the binary uses it for its console.
+* Invalid credentials now raise `BlizzardApi::ApiException` with the OAuth error instead of failing later with a 401.
+* Ships RBS type signatures in `sig/`. The library is type checked with Steep in CI.
+
+Breaking changes:
+
+* In extended mode, failed requests now return `[response, nil]` instead of `[nil, response]`, so the HTTP response is
+  always the first element, as it is for successful requests.
+* `Hearthstone::Card#search` and `Hearthstone::Back#search` take `validate_fields:` as an explicit keyword. It now only
+  validates when `true` (previously passing `validate_fields: false` also validated), and it is no longer sent to the
+  API as a query string parameter.
+
+Fixes:
+
+* Binary: `-t/--cache-access-token` had no effect; positional arguments after the first number/symbol/boolean were
+  dropped; boolean and `:symbol` arguments were parsed incorrectly; it no longer requires `bundler/setup`.
+* `Starcraft::Profile#ladder_summary` and `Starcraft::Legacy#ladders` built malformed URLs.
+* `Wow::MythicRaidLeaderboard#get` ignored caller supplied `namespace`/`ttl` options.
+* `BlizzardApi.use_cache?` no longer memoizes its first answer, so changing `redis_url` later takes effect.
+* README listed the wrong environment variable names for Redis and access token caching.
+* `BlizzardApi.access_token_expired?` raised `NoMethodError` when an access token was set without an expiration date.
+* Hearthstone `validate_fields: true` always raised `ArgumentError`, even for valid search options.
+
 **Version 4.2.0**
 
 Added new collections endpoints (https://us.forums.blizzard.com/en/blizzard/t/item-appearance-and-transmog-apis/51532)

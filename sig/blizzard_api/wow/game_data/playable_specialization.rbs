@@ -1,0 +1,22 @@
+module BlizzardApi
+  module Wow
+    #
+    # This class allows access to World of Warcraft playable specializations
+    #
+    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    #
+    # You can get an instance of this class using the default region as follows:
+    #   spec = BlizzardApi::Wow.playable_specialization
+    class PlayableSpecialization < Wow::GenericDataEndpoint
+      #
+      # Fetch media for one of the playable specializations listed by the {#index} using its *id*
+      #
+      # @param id [Integer] Playable specialization id
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def media: ((Integer | String) id, **untyped) -> response
+    end
+  end
+end

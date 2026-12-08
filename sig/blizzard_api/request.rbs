@@ -1,0 +1,51 @@
+module BlizzardApi
+  # Simplifies the requests to Blizzard APIS
+  class Request
+    include ApiStandards
+
+    # One hour cache
+    CACHE_HOUR: Integer
+
+    # One day cache
+    CACHE_DAY: Integer
+
+    # Three (commercial) months cache
+    CACHE_TRIMESTER: Integer
+
+    # Keys that configure the request itself. Anything else is sent to the API as a query string parameter.
+    REQUEST_OPTIONS: Array[Symbol]
+
+    # Api region
+    attr_accessor region: String
+
+    # Api response mode
+    attr_accessor mode: mode
+
+    def initialize: (?region: String?, ?mode: mode?, **untyped) -> void
+
+    private
+
+    def create_access_token: () -> void
+
+    def request: (String url, **untyped options) -> response
+
+    def handle_cache_on_response: (URI::Generic parsed_url, Net::HTTPResponse response, **untyped options) -> response
+
+    def api_request: (String uri, **untyped query_string) -> response
+
+    # Resolves the response based on the mode
+    def prepare_response: (String? data, ?http_response? response) -> response
+
+    def using_cache?: (Hash[Symbol, untyped] options) -> bool
+
+    def http_connection: (URI::Generic url) -> Net::HTTP
+
+    def consume_api: (URI::Generic url, **untyped options) -> Net::HTTPResponse
+
+    def add_headers: (Net::HTTP::Get request, Hash[Symbol, untyped] options) -> void
+
+    def save_in_cache: (String resource_url, String data, Integer ttl) -> void
+
+    def find_in_cache: (String resource_url) -> String?
+  end
+end

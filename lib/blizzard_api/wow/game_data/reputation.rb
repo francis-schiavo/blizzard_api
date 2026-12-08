@@ -16,17 +16,13 @@ module BlizzardApi
       # This method overrides the inherited default behavior to prevent high server load and fetch time
       #
       # @!macro response
-      def index
-        raise BlizzardApi::ApiException, 'This endpoint does not have an index method'
-      end
+      def index = raise BlizzardApi::ApiException, 'This endpoint does not have an index method'
 
       ##
       # This method overrides the inherited default behavior to prevent high server load and fetch time
       #
       # @!macro response
-      def get
-        raise BlizzardApi::ApiException, 'This endpoint does not have a get method'
-      end
+      def get = raise BlizzardApi::ApiException, 'This endpoint does not have a get method'
 
       ##
       # Return a list of reputation factions
@@ -34,9 +30,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def factions(**options)
-        api_request "#{endpoint_uri('faction')}/index", **default_options.merge(options)
-      end
+      def factions(**) = api_request("#{endpoint_uri('faction')}/index", **default_options, **)
 
       ##
       # Return data about a reputation faction
@@ -45,9 +39,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def faction(id, **options)
-        api_request "#{endpoint_uri('faction')}/#{id}", **default_options.merge(options)
-      end
+      def faction(id, **) = api_request("#{endpoint_uri('faction')}/#{id}", **default_options, **)
 
       ##
       # Return a list of reputation tiers
@@ -55,9 +47,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def tiers(**options)
-        api_request "#{endpoint_uri('tiers')}/index", **default_options.merge(options)
-      end
+      def tiers(**) = api_request("#{endpoint_uri('tiers')}/index", **default_options, **)
 
       ##
       # Return data about a reputation tier
@@ -66,9 +56,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def tier(id, **options)
-        api_request "#{endpoint_uri('tiers')}/#{id}", **default_options.merge(options)
-      end
+      def tier(id, **) = api_request("#{endpoint_uri('tiers')}/#{id}", **default_options, **)
     end
   end
 end

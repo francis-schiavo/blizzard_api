@@ -11,9 +11,7 @@ module BlizzardApi
     # You can get an instance of this class using the default region as follows:
     #   api_instance = BlizzardApi::Hearthstone.deck
     class Deck < Hearthstone::GenericDataEndpoint
-      def index
-        raise ApiException, 'This endpoint does not have a index method'
-      end
+      def index = raise ApiException, 'This endpoint does not have a index method'
 
       protected
 
@@ -22,9 +20,7 @@ module BlizzardApi
         @ttl = CACHE_TRIMESTER
       end
 
-      def default_options
-        { ttl: @ttl }
-      end
+      def default_options = { ttl: @ttl }
     end
   end
 end

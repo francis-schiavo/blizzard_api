@@ -16,9 +16,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def index(**options)
-        api_request "#{base_url(:community)}/data/item-type", **{ ttl: CACHE_TRIMESTER }.merge(options)
-      end
+      def index(**) = api_request("#{base_url(:community)}/data/item-type", ttl: CACHE_TRIMESTER, **)
 
       ##
       # Return more information about an item type
@@ -27,9 +25,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def get(item_type_slug, **options)
-        api_request "#{base_url(:community)}/data/item-type/#{item_type_slug}", **{ ttl: CACHE_TRIMESTER }.merge(options)
-      end
+      def get(item_type_slug, **) = api_request("#{base_url(:community)}/data/item-type/#{item_type_slug}", ttl: CACHE_TRIMESTER, **)
     end
   end
 end

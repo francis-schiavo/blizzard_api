@@ -1,0 +1,21 @@
+module BlizzardApi
+  module Diablo
+    #
+    # This class allows access to Diablo III item data
+    #
+    # @see https://develop.battle.net/documentation/api-reference/diablo-3-community-api
+    #
+    # You can get an instance of this class using the default region as follows:
+    #   api_instance = BlizzardApi::Diablo.item
+    class Item < BlizzardApi::Diablo::Request
+      #
+      # Return information about an item
+      #
+      # @param item_slug_and_id [String] Item slug
+      # @!macro request_options
+      #
+      # @!macro response
+      def get: (String item_slug_and_id, **untyped) -> response
+    end
+  end
+end

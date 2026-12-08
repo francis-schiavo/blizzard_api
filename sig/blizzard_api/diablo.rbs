@@ -1,0 +1,49 @@
+module BlizzardApi
+  # Diablo III related classes
+  module Diablo
+    #
+    # @!macro init_options
+    # @return {Season}
+    def self.season: (?region: String?, ?mode: mode?, **untyped) -> Season
+
+    #
+    # @!macro init_options
+    # @return {Era}
+    def self.era: (?region: String?, ?mode: mode?, **untyped) -> Era
+
+    #
+    # @!macro init_options
+    # @return {Act}
+    def self.act: (?region: String?, ?mode: mode?, **untyped) -> Act
+
+    #
+    # @!macro init_options
+    # @return {Artisan}
+    def self.artisan: (?region: String?, ?mode: mode?, **untyped) -> Artisan
+
+    #
+    # @!macro init_options
+    # @return {Follower}
+    def self.follower: (?region: String?, ?mode: mode?, **untyped) -> Follower
+
+    #
+    # @!macro init_options
+    # @return {Character}
+    def self.character: (?region: String?, ?mode: mode?, **untyped) -> CharacterClass
+
+    #
+    # @!macro init_options
+    # @return {ItemType}
+    def self.item_type: (?region: String?, ?mode: mode?, **untyped) -> ItemType
+
+    #
+    # @!macro init_options
+    # @return {Type}
+    def self.item: (?region: String?, ?mode: mode?, **untyped) -> Item
+
+    #
+    # @!macro init_options
+    # @return {Profile}
+    def self.profile: (?region: String?, ?mode: mode?, **untyped) -> Profile
+  end
+end

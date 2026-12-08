@@ -18,9 +18,7 @@ module BlizzardApi
       # This method overrides the inherited default behavior to prevent high server load and fetch time
       #
       # @!macro response
-      def index
-        raise BlizzardApi::ApiException, 'This endpoint does not have an index method'
-      end
+      def index = raise BlizzardApi::ApiException, 'This endpoint does not have an index method'
 
       ##
       # Return a list of item appearance sets
@@ -28,9 +26,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def sets(**options)
-        api_request "#{endpoint_uri}/set/index", **default_options.merge(options)
-      end
+      def sets(**) = api_request("#{endpoint_uri}/set/index", **default_options, **)
 
       ##
       # Return data about an item appearance set
@@ -39,9 +35,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def set(id, **options)
-        api_request "#{endpoint_uri}/set/#{id}", **default_options.merge(options)
-      end
+      def set(id, **) = api_request("#{endpoint_uri}/set/#{id}", **default_options, **)
 
       ##
       # Return a list of item appearance slots
@@ -49,9 +43,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def slots(**options)
-        api_request "#{endpoint_uri}/slot/index", **default_options.merge(options)
-      end
+      def slots(**) = api_request("#{endpoint_uri}/slot/index", **default_options, **)
 
       ##
       # Return data about an item appearance slot
@@ -60,9 +52,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def slot(type, **options)
-        api_request "#{endpoint_uri}/slot/#{type}", **default_options.merge(options)
-      end
+      def slot(type, **) = api_request("#{endpoint_uri}/slot/#{type}", **default_options, **)
     end
   end
 end

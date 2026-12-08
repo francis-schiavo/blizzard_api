@@ -1,0 +1,58 @@
+module BlizzardApi
+  module Wow
+    #
+    # This class allows access to World of Warcraft reputation
+    #
+    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    #
+    # You can get an instance of this class using the default region as follows:
+    #   api_instance = BlizzardApi::Wow.reputation
+    class Reputation < Wow::GenericDataEndpoint
+      #
+      # This method overrides the inherited default behavior to prevent high server load and fetch time
+      #
+      # @!macro response
+      def index: () -> bot
+
+      #
+      # This method overrides the inherited default behavior to prevent high server load and fetch time
+      #
+      # @!macro response
+      def get: () -> bot
+
+      #
+      # Return a list of reputation factions
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def factions: (**untyped) -> response
+
+      #
+      # Return data about a reputation faction
+      #
+      # @param id [Integer] Reputation faction id
+      # @!macro request_options
+      #
+      # @!macro response
+      def faction: ((Integer | String) id, **untyped) -> response
+
+      #
+      # Return a list of reputation tiers
+      #
+      # @!macro request_options
+      #
+      # @!macro response
+      def tiers: (**untyped) -> response
+
+      #
+      # Return data about a reputation tier
+      #
+      # @param id [Integer] Reputation tier id
+      # @!macro request_options
+      #
+      # @!macro response
+      def tier: ((Integer | String) id, **untyped) -> response
+    end
+  end
+end
