@@ -68,14 +68,14 @@ module BlizzardApi
       #   @option search_options [String] :order The order in which to sort the results.
       #     Valid values are asc or desc. The default value is asc.
       # @!macro request_options
-      # @option options [Boolean] :validate_fields If set to true, this method will throw an exception if nay search
+      # @param validate_fields [Boolean] If set to true, raises ArgumentError when any search
       #   option is invalid
       #
       # @!macro response
-      def search(search_options = {}, **options)
-        validate_search_options search_options if options.include? :validate_fields
+      def search(search_options = {}, validate_fields: false, **)
+        validate_search_options search_options if validate_fields
 
-        api_request "#{base_url(:community)}/cards", **default_options, **options, **search_options
+        api_request("#{base_url(:community)}/cards", **default_options, **, **search_options)
       end
 
       ##
@@ -95,7 +95,7 @@ module BlizzardApi
       protected
 
       def validate_search_options(search_options)
-        search_options.each do |field|
+        search_options.each_key do |field|
           raise ArgumentError, "Unrecognized search option #{field}" unless VALID_SEARCH_OPTIONS.include? field
         end
       end

@@ -33,7 +33,7 @@ module BlizzardApi
       #   option is invalid
       #
       # @!macro response
-      def search: (?Hash[Symbol, untyped] search_options, **untyped options) -> response
+      def search: (?Hash[Symbol, untyped] search_options, ?validate_fields: bool, **untyped) -> response
 
       def validate_search_options: (Hash[Symbol, untyped] search_options) -> void
 

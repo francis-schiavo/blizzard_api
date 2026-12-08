@@ -90,7 +90,7 @@ module BlizzardApi
       response_data = case response.code.to_i
                       when 200 then response.body
                       when 304 then nil
-                      else return [nil, response]
+                      else return prepare_response(nil, response)
                       end
 
       save_in_cache(parsed_url.to_s, response.body, options[:ttl] || CACHE_DAY) if using_cache?(options)

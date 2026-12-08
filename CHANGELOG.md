@@ -12,6 +12,14 @@ Please view this file on the master branch, otherwise it may be outdated
 * Invalid credentials now raise `BlizzardApi::ApiException` with the OAuth error instead of failing later with a 401.
 * Ships RBS type signatures in `sig/`. The library is type checked with Steep in CI.
 
+Breaking changes:
+
+* In extended mode, failed requests now return `[response, nil]` instead of `[nil, response]`, so the HTTP response is
+  always the first element, as it is for successful requests.
+* `Hearthstone::Card#search` and `Hearthstone::Back#search` take `validate_fields:` as an explicit keyword. It now only
+  validates when `true` (previously passing `validate_fields: false` also validated), and it is no longer sent to the
+  API as a query string parameter.
+
 Fixes:
 
 * Binary: `-t/--cache-access-token` had no effect; positional arguments after the first number/symbol/boolean were
@@ -21,6 +29,7 @@ Fixes:
 * `BlizzardApi.use_cache?` no longer memoizes its first answer, so changing `redis_url` later takes effect.
 * README listed the wrong environment variable names for Redis and access token caching.
 * `BlizzardApi.access_token_expired?` raised `NoMethodError` when an access token was set without an expiration date.
+* Hearthstone `validate_fields: true` always raised `ArgumentError`, even for valid search options.
 
 **Version 4.2.0**
 

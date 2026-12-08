@@ -18,6 +18,16 @@ module BlizzardApi
 
         assert back_data[:slug]
       end
+
+      def test_back_search_validate_fields
+        back_data = @back.search({ sort: 'name', order: 'asc' }, validate_fields: true)
+
+        assert back_data[:cardBacks]
+      end
+
+      def test_back_search_validate_fields_rejects_unknown_field
+        assert_raises(ArgumentError) { @back.search({ card_back_category: 1 }, validate_fields: true) }
+      end
     end
   end
 end

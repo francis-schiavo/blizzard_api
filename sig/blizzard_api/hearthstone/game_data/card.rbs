@@ -57,7 +57,7 @@ module BlizzardApi
       #   option is invalid
       #
       # @!macro response
-      def search: (?Hash[Symbol, untyped] search_options, **untyped options) -> response
+      def search: (?Hash[Symbol, untyped] search_options, ?validate_fields: bool, **untyped) -> response
 
       #
       # Returns the card with an ID or slug that matches the one you specify. For more information, see the Card Search Guide.

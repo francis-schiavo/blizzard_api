@@ -29,6 +29,16 @@ module BlizzardApi
         assert_equal 2, card_data[:cardCount]
         assert_equal 53_002, card_data[:cards][0][:id]
       end
+
+      def test_card_search_validate_fields
+        card_data = @card.search({ class: 'mage', manaCost: 8, textFilter: 'kalecgos' }, validate_fields: true, locale: 'en_US')
+
+        assert card_data[:cards]
+      end
+
+      def test_card_search_validate_fields_rejects_unknown_field
+        assert_raises(ArgumentError) { @card.search({ mana_cost: 8 }, validate_fields: true) }
+      end
     end
   end
 end

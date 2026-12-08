@@ -12,5 +12,12 @@ module BlizzardApi
       assert_equal 200, response.code.to_i
       assert power_types.key? :power_types
     end
+
+    def test_extended_mode_error
+      response, power_type = @power_types.get 999_999, ignore_cache: true
+
+      assert_equal 404, response.code.to_i
+      assert_nil power_type
+    end
   end
 end
