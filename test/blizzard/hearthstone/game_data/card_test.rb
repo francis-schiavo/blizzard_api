@@ -11,11 +11,13 @@ module BlizzardApi
 
       def test_card_index
         card_data = @card.search
+
         assert card_data[:cards]
       end
 
       def test_card_get
         card_data = @card.get 254
+
         assert card_data[:slug]
       end
 
@@ -25,6 +27,7 @@ module BlizzardApi
                            page: 1, page_size: 5, sort: 'name', order: 'desc' }
 
         card_data = @card.search(**search_options)
+
         assert_equal 3, card_data[:cardCount]
         assert_equal 53_002, card_data[:cards][0][:id]
       end

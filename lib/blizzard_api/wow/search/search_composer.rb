@@ -68,29 +68,25 @@ module BlizzardApi
       # @return {String}
       def to_search_query
         query_string = "_page=#{page}&_pageSize=#{page_size}"
-        query_string += "&#{fields.join('&')}" unless fields.size.zero?
-        query_string += "&orderby=#{order.join(',')}" unless order.size.zero?
+        query_string += "&#{fields.join('&')}" unless fields.empty?
+        query_string += "&orderby=#{order.join(',')}" unless order.empty?
         query_string
       end
 
       protected
 
       def resolve_value(value)
-        return value.join '||' if value.is_a? Array
-
-        return value.to_s unless value.is_a? Hash
-
-        resolve_hash value
+        case value
+        in Array then value.join('||')
+        in Hash then resolve_hash(value)
+        else value.to_s
+        end
       end
 
       def resolve_hash(value)
-        min = value.key?(:min) ? value[:min] : ''
-        max = value.key?(:max) ? value[:max] : ''
-        mode = value.key?(:mode) ? value[:mode] : :inclusive
-
-        return "[#{min},#{max}]" if mode.eql? :inclusive
-
-        "(#{min},#{max})"
+        min = value.fetch(:min, '')
+        max = value.fetch(:max, '')
+        value.fetch(:mode, :inclusive) == :inclusive ? "[#{min},#{max}]" : "(#{min},#{max})"
       end
     end
   end

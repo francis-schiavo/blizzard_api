@@ -18,6 +18,8 @@ This gem allow you to interface with the new blizzard api (2018) using the OAuth
 
 ## 1. Installation
 
+**Requirements**: Ruby 4.0 or newer. Use version 4.x of this gem if you are on an older Ruby.
+
 Add this line to your application's Gemfile: 
 
 ```ruby
@@ -79,8 +81,8 @@ Some arguments can be loaded from environment variables:
 | BNET_APPLICATION_ID     | Blizzard API application ID     | -a                |
 | BNET_APPLICATION_SECRET | Blizzard API application secret | -a                |
 | REGION                  | Blizzard API region             | -r                |
-| BNET_REDIS_URL          | Redis connection string         | -c                |
-| BNET_CACHE_ACCESS_TOKEN | Cache the access token in Redis | -t                |
+| REDIS_URL               | Redis connection string         | -c                |
+| CACHE_ACCESS_TOKEN      | Cache the access token in Redis | -t                |
 
 **Note**: You can also use Dotenv to load the environment variables from a `.env` file as long as you have Dotenv installed
   and the `.env` file is present in the same directory you are invoking the binary from.

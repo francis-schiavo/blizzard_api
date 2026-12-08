@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'cgi/escape'
+
 module BlizzardApi
   module Wow
     # Support for slugs

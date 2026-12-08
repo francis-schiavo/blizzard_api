@@ -17,8 +17,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def get(artisan_slug, **options)
-        api_request "#{base_url(:community)}/data/artisan/#{artisan_slug}", **{ ttl: CACHE_TRIMESTER }.merge(options)
+      def get(artisan_slug, **)
+        api_request("#{base_url(:community)}/data/artisan/#{artisan_slug}", ttl: CACHE_TRIMESTER, **)
       end
 
       ##
@@ -30,7 +30,7 @@ module BlizzardApi
       #
       # @!macro response
       def recipe(artisan_slug, recipe_slug, **options)
-        opts = { ttl: CACHE_TRIMESTER }.merge(options)
+        opts = { ttl: CACHE_TRIMESTER, **options }
         api_request "#{base_url(:community)}/data/artisan/#{artisan_slug}/recipe/#{recipe_slug}", **opts
       end
     end

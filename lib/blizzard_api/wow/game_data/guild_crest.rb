@@ -26,8 +26,8 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def border_media(id, **options)
-        api_request "#{base_url(:media)}/#{self.class.endpoint}/border/#{id}", **default_options.merge(options)
+      def border_media(id, **)
+        api_request("#{base_url(:media)}/#{self.class.endpoint}/border/#{id}", **default_options, **)
       end
 
       ##
@@ -40,8 +40,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def emblem_media(id, **options)
-        api_request "#{base_url(:media)}/#{self.class.endpoint}/emblem/#{id}", **default_options.merge(options)
+      def emblem_media(id, **)
+        api_request("#{base_url(:media)}/#{self.class.endpoint}/emblem/#{id}", **default_options, **)
       end
     end
   end

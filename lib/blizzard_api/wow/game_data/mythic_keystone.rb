@@ -22,8 +22,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def dungeons(**options)
-        api_request "#{endpoint_uri}/dungeon/index", **default_options.merge(options)
+      def dungeons(**)
+        api_request("#{endpoint_uri}/dungeon/index", **default_options, **)
       end
 
       ##
@@ -34,8 +34,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def dungeon(id, **options)
-        api_request "#{endpoint_uri}/dungeon/#{id}", **default_options.merge(options)
+      def dungeon(id, **)
+        api_request("#{endpoint_uri}/dungeon/#{id}", **default_options, **)
       end
 
       ##
@@ -44,8 +44,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def periods(**options)
-        api_request "#{endpoint_uri}/period/index", **default_options.merge(options)
+      def periods(**)
+        api_request("#{endpoint_uri}/period/index", **default_options, **)
       end
 
       ##
@@ -56,8 +56,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def period(id, **options)
-        api_request "#{endpoint_uri}/period/#{id}", **default_options.merge(options)
+      def period(id, **)
+        api_request("#{endpoint_uri}/period/#{id}", **default_options, **)
       end
 
       ##
@@ -66,8 +66,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def seasons(**options)
-        api_request "#{endpoint_uri}/season/index", **default_options.merge(options)
+      def seasons(**)
+        api_request("#{endpoint_uri}/season/index", **default_options, **)
       end
 
       ##
@@ -78,8 +78,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def season(id, **options)
-        api_request "#{endpoint_uri}/season/#{id}", **default_options.merge(options)
+      def season(id, **)
+        api_request("#{endpoint_uri}/season/#{id}", **default_options, **)
       end
     end
   end

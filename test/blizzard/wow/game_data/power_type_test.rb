@@ -11,11 +11,13 @@ module BlizzardApi
 
       def test_power_type_index
         data = @endpoint.index
+
         assert data.key? :power_types
       end
 
       def test_power_type_get
         data = @endpoint.get 0
+
         assert_equal 'Mana', data.dig(:name, :en_US)
       end
     end

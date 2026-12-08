@@ -26,8 +26,8 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def families(**options)
-        api_request "#{endpoint_uri('family')}/index", **default_options.merge(options)
+      def families(**)
+        api_request("#{endpoint_uri('family')}/index", **default_options, **)
       end
 
       ##
@@ -40,8 +40,8 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def family(id, **options)
-        api_request "#{endpoint_uri('family')}/#{id}", **default_options.merge(options)
+      def family(id, **)
+        api_request("#{endpoint_uri('family')}/#{id}", **default_options, **)
       end
 
       ##
@@ -54,8 +54,8 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def family_media(id, **options)
-        api_request "#{base_url(:media)}/creature-family/#{id}", **default_options.merge(options)
+      def family_media(id, **)
+        api_request("#{base_url(:media)}/creature-family/#{id}", **default_options, **)
       end
 
       ##
@@ -66,8 +66,8 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def types(**options)
-        api_request "#{endpoint_uri('type')}/index", **default_options.merge(options)
+      def types(**)
+        api_request("#{endpoint_uri('type')}/index", **default_options, **)
       end
 
       ##
@@ -80,8 +80,8 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def type(id, **options)
-        api_request "#{endpoint_uri('type')}/#{id}", **default_options.merge(options)
+      def type(id, **)
+        api_request("#{endpoint_uri('type')}/#{id}", **default_options, **)
       end
 
       ##
@@ -94,8 +94,8 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def display_media(id, **options)
-        api_request "#{base_url(:media)}/creature-display/#{id}", **default_options.merge(options)
+      def display_media(id, **)
+        api_request("#{base_url(:media)}/creature-display/#{id}", **default_options, **)
       end
     end
   end

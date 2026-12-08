@@ -11,6 +11,7 @@ module BlizzardApi
 
       def test_league_get
         league_data = @league.get 37, 201, 0, 6
+
         assert league_data[:tier]
       end
     end

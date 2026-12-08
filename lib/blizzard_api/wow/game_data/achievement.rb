@@ -18,8 +18,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def categories(**options)
-        api_request "#{endpoint_uri('category')}/index", **default_options.merge(options)
+      def categories(**)
+        api_request("#{endpoint_uri('category')}/index", **default_options, **)
       end
 
       ##
@@ -28,8 +28,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def category(id, **options)
-        api_request "#{endpoint_uri('category')}/#{id}", **default_options.merge(options)
+      def category(id, **)
+        api_request("#{endpoint_uri('category')}/#{id}", **default_options, **)
       end
 
       ##
@@ -38,8 +38,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def media(id, **options)
-        api_request "#{base_url(:media)}/achievement/#{id}", **default_options.merge(options)
+      def media(id, **)
+        api_request("#{base_url(:media)}/achievement/#{id}", **default_options, **)
       end
     end
   end

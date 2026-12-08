@@ -30,8 +30,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def display_media(id, **options)
-        api_request "#{base_url(:media)}/spell/#{id}", **default_options.merge(options)
+      def display_media(id, **)
+        api_request("#{base_url(:media)}/spell/#{id}", **default_options, **)
       end
     end
   end

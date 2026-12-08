@@ -2,7 +2,14 @@
 
 source 'https://rubygems.org'
 
-git_source(:github) { |repo_name| "https://github.com/#{repo_name}" }
-
-# Specify your gem's dependencies in blizzard-api.gemspec
 gemspec
+
+group :development, :test do
+  gem 'dotenv', '~> 3.2'
+  gem 'minitest', '~> 6.0'
+  gem 'rake', '~> 13.4'
+  gem 'rubocop', '~> 1.93', require: false
+  gem 'rubocop-minitest', '~> 0.41', require: false
+  gem 'rubocop-rake', '~> 0.7', require: false
+  gem 'yard', '~> 0.9.46', require: false
+end

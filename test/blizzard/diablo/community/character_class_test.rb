@@ -13,11 +13,13 @@ module BlizzardApi
 
       def test_character_get
         character_data = @character.get 'barbarian'
+
         assert character_data[:skillCategories]
       end
 
       def test_character_skill
         character_data = @character.skill 'barbarian', 'bash'
+
         assert character_data[:skill]
       end
     end

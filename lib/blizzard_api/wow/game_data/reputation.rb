@@ -34,8 +34,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def factions(**options)
-        api_request "#{endpoint_uri('faction')}/index", **default_options.merge(options)
+      def factions(**)
+        api_request("#{endpoint_uri('faction')}/index", **default_options, **)
       end
 
       ##
@@ -45,8 +45,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def faction(id, **options)
-        api_request "#{endpoint_uri('faction')}/#{id}", **default_options.merge(options)
+      def faction(id, **)
+        api_request("#{endpoint_uri('faction')}/#{id}", **default_options, **)
       end
 
       ##
@@ -55,8 +55,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def tiers(**options)
-        api_request "#{endpoint_uri('tiers')}/index", **default_options.merge(options)
+      def tiers(**)
+        api_request("#{endpoint_uri('tiers')}/index", **default_options, **)
       end
 
       ##
@@ -66,8 +66,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def tier(id, **options)
-        api_request "#{endpoint_uri('tiers')}/#{id}", **default_options.merge(options)
+      def tier(id, **)
+        api_request("#{endpoint_uri('tiers')}/#{id}", **default_options, **)
       end
     end
   end

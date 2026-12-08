@@ -13,12 +13,14 @@ module BlizzardApi
 
       def test_item_type_index
         item_type_data = @item_type.index
-        assert item_type_data.is_a? Array
+
+        assert_kind_of Array, item_type_data
       end
 
       def test_item_type_get
         item_type_data = @item_type.get 'sword2h'
-        assert item_type_data.is_a? Array
+
+        assert_kind_of Array, item_type_data
       end
     end
   end

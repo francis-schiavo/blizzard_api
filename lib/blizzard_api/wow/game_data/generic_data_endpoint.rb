@@ -20,8 +20,8 @@ module BlizzardApi
       #
       # @!macro request_options
       # @!macro response
-      def index(**options)
-        api_request "#{endpoint_uri}/index", **default_options.merge(options)
+      def index(**)
+        api_request("#{endpoint_uri}/index", **default_options, **)
       end
 
       ##
@@ -31,8 +31,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def get(id, **options)
-        api_request "#{endpoint_uri}/#{id}", **default_options.merge(options)
+      def get(id, **)
+        api_request("#{endpoint_uri}/#{id}", **default_options, **)
       end
 
       protected

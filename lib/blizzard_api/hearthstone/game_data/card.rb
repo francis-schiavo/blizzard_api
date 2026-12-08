@@ -75,7 +75,7 @@ module BlizzardApi
       def search(search_options = {}, **options)
         validate_search_options search_options if options.include? :validate_fields
 
-        api_request "#{base_url(:community)}/cards", **default_options.merge(options).merge(search_options)
+        api_request "#{base_url(:community)}/cards", **default_options, **options, **search_options
       end
 
       ##
@@ -90,8 +90,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def get(id_or_slug, game_mode = 'constructed', **options)
-        super id_or_slug, **{ gameMode: game_mode }.merge(options)
+      def get(id_or_slug, game_mode = 'constructed', **)
+        super(id_or_slug, gameMode: game_mode, **)
       end
 
       protected

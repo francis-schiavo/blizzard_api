@@ -21,29 +21,21 @@ module BlizzardApi
     ##
     # @!macro init_options
     # @return {Card}
-    def self.card(**options)
-      BlizzardApi::Hearthstone::Card.new(**options)
-    end
+    def self.card(**) = Card.new(**)
 
     ##
     # @!macro init_options
     # @return {Back}
-    def self.back(**options)
-      BlizzardApi::Hearthstone::Back.new(**options)
-    end
+    def self.back(**) = Back.new(**)
 
     ##
     # @!macro init_options
     # @return {Deck}
-    def self.deck(**options)
-      BlizzardApi::Hearthstone::Deck.new(**options)
-    end
+    def self.deck(**) = Deck.new(**)
 
     ##
     # @!macro init_options
     # @return {Metadata}
-    def self.metadata(**options)
-      BlizzardApi::Hearthstone::Metadata.new(**options)
-    end
+    def self.metadata(**) = Metadata.new(**)
   end
 end

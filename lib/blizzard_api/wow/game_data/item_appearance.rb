@@ -28,8 +28,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def sets(**options)
-        api_request "#{endpoint_uri}/set/index", **default_options.merge(options)
+      def sets(**)
+        api_request("#{endpoint_uri}/set/index", **default_options, **)
       end
 
       ##
@@ -39,8 +39,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def set(id, **options)
-        api_request "#{endpoint_uri}/set/#{id}", **default_options.merge(options)
+      def set(id, **)
+        api_request("#{endpoint_uri}/set/#{id}", **default_options, **)
       end
 
       ##
@@ -49,8 +49,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def slots(**options)
-        api_request "#{endpoint_uri}/slot/index", **default_options.merge(options)
+      def slots(**)
+        api_request("#{endpoint_uri}/slot/index", **default_options, **)
       end
 
       ##
@@ -60,8 +60,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def slot(type, **options)
-        api_request "#{endpoint_uri}/slot/#{type}", **default_options.merge(options)
+      def slot(type, **)
+        api_request("#{endpoint_uri}/slot/#{type}", **default_options, **)
       end
     end
   end

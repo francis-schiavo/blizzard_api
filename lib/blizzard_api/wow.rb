@@ -57,261 +57,187 @@ module BlizzardApi
     ##
     # @!macro init_options
     # @return {Achievement}
-    def self.achievement(**options)
-      BlizzardApi::Wow::Achievement.new(**options)
-    end
+    def self.achievement(**) = Achievement.new(**)
 
     ##
     # @!macro init_options
     # @return {Auction}
-    def self.auction(**options)
-      BlizzardApi::Wow::Auction.new(**options)
-    end
+    def self.auction(**) = Auction.new(**)
 
     ##
     # @!macro init_options
     # @return {AzeriteEssence}
-    def self.azerite_essence(**options)
-      BlizzardApi::Wow::AzeriteEssence.new(**options)
-    end
+    def self.azerite_essence(**) = AzeriteEssence.new(**)
 
     ##
     # @!macro init_options
     # @return {ConnectedRealm}
-    def self.connected_realm(**options)
-      BlizzardApi::Wow::ConnectedRealm.new(**options)
-    end
+    def self.connected_realm(**) = ConnectedRealm.new(**)
 
     ##
     # @!macro init_options
     # @return {Covenant}
-    def self.covenant(**options)
-      BlizzardApi::Wow::Covenant.new(**options)
-    end
+    def self.covenant(**) = Covenant.new(**)
 
     ##
     # @!macro init_options
     # @return {Creature}
-    def self.creature(**options)
-      BlizzardApi::Wow::Creature.new(**options)
-    end
+    def self.creature(**) = Creature.new(**)
 
     ##
     # @!macro init_options
     # @return {GuildCrest}
-    def self.guild_crest(**options)
-      BlizzardApi::Wow::GuildCrest.new(**options)
-    end
+    def self.guild_crest(**) = GuildCrest.new(**)
 
     ##
     # @!macro init_options
     # @return {Heirloom}
-    def self.heirloom(**options)
-      BlizzardApi::Wow::Heirloom.new(**options)
-    end
+    def self.heirloom(**) = Heirloom.new(**)
 
     ##
     # @!macro init_options
     # @return {Item}
-    def self.item(**options)
-      BlizzardApi::Wow::Item.new(**options)
-    end
+    def self.item(**) = Item.new(**)
 
     ##
     # @!macro init_options
     # @return {Item}
-    def self.item_appearance(**options)
-      BlizzardApi::Wow::ItemAppearance.new(**options)
-    end
+    def self.item_appearance(**) = ItemAppearance.new(**)
 
     ##
     # @!macro init_options
     # @return {Journal}
-    def self.journal(**options)
-      BlizzardApi::Wow::Journal.new(**options)
-    end
+    def self.journal(**) = Journal.new(**)
 
     ##
     # @!macro init_options
     # @return {Media}
-    def self.media(**options)
-      BlizzardApi::Wow::Media.new(**options)
-    end
+    def self.media(**) = Media.new(**)
 
     ##
     # @!macro init_options
     # @return {ModifiedCrafting}
-    def self.modified_crafting(**options)
-      BlizzardApi::Wow::ModifiedCrafting.new(**options)
-    end
+    def self.modified_crafting(**) = ModifiedCrafting.new(**)
 
     ##
     # @!macro init_options
     # @return {Mount}
-    def self.mount(**options)
-      BlizzardApi::Wow::Mount.new(**options)
-    end
+    def self.mount(**) = Mount.new(**)
 
     ##
     # @!macro init_options
     # @return {MythicKeystoneAffix}
-    def self.mythic_keystone_affix(**options)
-      BlizzardApi::Wow::MythicKeystoneAffix.new(**options)
-    end
+    def self.mythic_keystone_affix(**) = MythicKeystoneAffix.new(**)
 
     ##
     # @!macro init_options
     # @return {MythicKeystone}
-    def self.mythic_keystone(**options)
-      BlizzardApi::Wow::MythicKeystone.new(**options)
-    end
+    def self.mythic_keystone(**) = MythicKeystone.new(**)
 
     ##
     # @!macro init_options
     # @return {MythicRaidLeaderboard}
-    def self.mythic_raid_leaderboard(**options)
-      BlizzardApi::Wow::MythicRaidLeaderboard.new(**options)
-    end
+    def self.mythic_raid_leaderboard(**) = MythicRaidLeaderboard.new(**)
 
     ##
     # @!macro init_options
     # @return {MythicKeystoneLeaderboard}
-    def self.mythic_keystone_leaderboard(**options)
-      BlizzardApi::Wow::MythicKeystoneLeaderboard.new(**options)
-    end
+    def self.mythic_keystone_leaderboard(**) = MythicKeystoneLeaderboard.new(**)
 
     ##
     # @!macro init_options
     # @return {Pet}
-    def self.pet(**options)
-      BlizzardApi::Wow::Pet.new(**options)
-    end
+    def self.pet(**) = Pet.new(**)
 
     ##
     # @!macro init_options
     # @return {PlayableClass}
-    def self.playable_class(**options)
-      BlizzardApi::Wow::PlayableClass.new(**options)
-    end
+    def self.playable_class(**) = PlayableClass.new(**)
 
     ##
     # @!macro init_options
     # @return {Race}
-    def self.playable_race(**options)
-      BlizzardApi::Wow::PlayableRace.new(**options)
-    end
+    def self.playable_race(**) = PlayableRace.new(**)
 
     ##
     # @!macro init_options
     # @return {PlayableSpecialization}
-    def self.playable_specialization(**options)
-      BlizzardApi::Wow::PlayableSpecialization.new(**options)
-    end
+    def self.playable_specialization(**) = PlayableSpecialization.new(**)
 
     ##
     # @!macro init_options
     # @return {PowerType}
-    def self.power_type(**options)
-      BlizzardApi::Wow::PowerType.new(**options)
-    end
+    def self.power_type(**) = PowerType.new(**)
 
     ##
     # @!macro init_options
     # @return {Profession}
-    def self.profession(**options)
-      BlizzardApi::Wow::Profession.new(**options)
-    end
+    def self.profession(**) = Profession.new(**)
 
     ##
     # @!macro init_options
     # @return {PvpRegion}
-    def self.pvp_region(**options)
-      BlizzardApi::Wow::PvpRegion.new(**options)
-    end
+    def self.pvp_region(**) = PvpRegion.new(**)
 
     ##
     # @!macro init_options
     # @return {PvpSeason}
-    def self.pvp_season(**options)
-      BlizzardApi::Wow::PvpSeason.new(**options)
-    end
+    def self.pvp_season(**) = PvpSeason.new(**)
 
     ##
     # @!macro init_options
     # @return {PvpTier}
-    def self.pvp_tier(**options)
-      BlizzardApi::Wow::PvpTier.new(**options)
-    end
+    def self.pvp_tier(**) = PvpTier.new(**)
 
     ##
     # @!macro init_options
     # @return {Quest}
-    def self.quest(**options)
-      BlizzardApi::Wow::Quest.new(**options)
-    end
+    def self.quest(**) = Quest.new(**)
 
     ##
     # @!macro init_options
     # @return {Realm}
-    def self.realm(**options)
-      BlizzardApi::Wow::Realm.new(**options)
-    end
+    def self.realm(**) = Realm.new(**)
 
     ##
     # @!macro init_options
     # @return {Region}
-    def self.region(**options)
-      BlizzardApi::Wow::Region.new(**options)
-    end
+    def self.region(**) = Region.new(**)
 
     ##
     # @!macro init_options
     # @return {Reputation}
-    def self.reputation(**options)
-      BlizzardApi::Wow::Reputation.new(**options)
-    end
+    def self.reputation(**) = Reputation.new(**)
 
     ##
     # @!macro init_options
     # @return {Spell}
-    def self.spell(**options)
-      BlizzardApi::Wow::Spell.new(**options)
-    end
+    def self.spell(**) = Spell.new(**)
 
     ##
     # @!macro init_options
     # @return {Talent}
-    def self.talent(**options)
-      BlizzardApi::Wow::Talent.new(**options)
-    end
+    def self.talent(**) = Talent.new(**)
 
     ##
     # @!macro init_options
     # @return {TechTalent}
-    def self.tech_talent(**options)
-      BlizzardApi::Wow::TechTalent.new(**options)
-    end
+    def self.tech_talent(**) = TechTalent.new(**)
 
     ##
     # @!macro init_options
     # @return {Title}
-    def self.title(**options)
-      BlizzardApi::Wow::Title.new(**options)
-    end
+    def self.title(**) = Title.new(**)
 
     ##
     # @!macro init_options
     # @return {Toy}
-    def self.toy(**options)
-      BlizzardApi::Wow::Toy.new(**options)
-    end
+    def self.toy(**) = Toy.new(**)
 
     ##
     # @!macro init_options
     # @return {WowToken}
-    def self.wow_token(**options)
-      BlizzardApi::Wow::WowToken.new(**options)
-    end
+    def self.wow_token(**) = WowToken.new(**)
 
     require_relative 'wow/profile/account_profile'
     require_relative 'wow/profile/guild'
@@ -322,22 +248,16 @@ module BlizzardApi
     # @!macro init_options
     #
     # @return {Profile}
-    def self.profile(token, **options)
-      BlizzardApi::Wow::AccountProfile.new(token, **options)
-    end
+    def self.profile(token, **) = AccountProfile.new(token, **)
 
     ##
     # @!macro init_options
     # @return {Guild}
-    def self.guild(**options)
-      BlizzardApi::Wow::Guild.new(**options)
-    end
+    def self.guild(**) = Guild.new(**)
 
     ##
     # @!macro init_options
     # @return {CharacterProfile}
-    def self.character_profile(**options)
-      BlizzardApi::Wow::CharacterProfile.new(**options)
-    end
+    def self.character_profile(**) = CharacterProfile.new(**)
   end
 end

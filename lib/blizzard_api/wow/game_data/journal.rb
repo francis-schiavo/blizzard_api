@@ -34,8 +34,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def expansions(**options)
-        api_request "#{endpoint_uri('expansion')}/index", **default_options.merge(options)
+      def expansions(**)
+        api_request("#{endpoint_uri('expansion')}/index", **default_options, **)
       end
 
       ##
@@ -45,8 +45,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def expansion(id, **options)
-        api_request "#{endpoint_uri('expansion')}/#{id}", **default_options.merge(options)
+      def expansion(id, **)
+        api_request("#{endpoint_uri('expansion')}/#{id}", **default_options, **)
       end
 
       ##
@@ -55,8 +55,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def instances(**options)
-        api_request "#{endpoint_uri('instance')}/index", **default_options.merge(options)
+      def instances(**)
+        api_request("#{endpoint_uri('instance')}/index", **default_options, **)
       end
 
       ##
@@ -66,8 +66,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def instance(id, **options)
-        api_request "#{endpoint_uri('instance')}/#{id}", **default_options.merge(options)
+      def instance(id, **)
+        api_request("#{endpoint_uri('instance')}/#{id}", **default_options, **)
       end
 
       ##
@@ -76,8 +76,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def encounters(**options)
-        api_request "#{endpoint_uri('encounter')}/index", **default_options.merge(options)
+      def encounters(**)
+        api_request("#{endpoint_uri('encounter')}/index", **default_options, **)
       end
 
       ##
@@ -87,8 +87,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def encounter(id, **options)
-        api_request "#{endpoint_uri('encounter')}/#{id}", **default_options.merge(options)
+      def encounter(id, **)
+        api_request("#{endpoint_uri('encounter')}/#{id}", **default_options, **)
       end
 
       ##
@@ -99,11 +99,11 @@ module BlizzardApi
       #
       # @!macro request_options
       # @!macro response
-      def encounter_search(page = 1, page_size = 100, **options)
+      def encounter_search(page = 1, page_size = 100, **)
         search_options = SearchComposer.new(page, page_size)
         yield search_options if block_given?
 
-        api_request "#{endpoint_uri('encounter', :search)}?#{search_options.to_search_query}", **default_options.merge(options)
+        api_request("#{endpoint_uri('encounter', :search)}?#{search_options.to_search_query}", **default_options, **)
       end
     end
   end

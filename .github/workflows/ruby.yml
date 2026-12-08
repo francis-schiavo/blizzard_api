@@ -3,20 +3,29 @@ name: Ruby
 on: push
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: '4.0'
+          bundler-cache: true
+      - name: Run RuboCop
+        run: bundle exec rubocop
+
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - name: Set up Ruby
-        uses: ruby/setup-ruby@359bebbc29cbe6c87da6bc9ea3bc930432750108
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
-          ruby-version: 3.1
-      - name: Install dependencies
-        run: bundle install
+          ruby-version: '4.0'
+          bundler-cache: true
       - name: Run tests
-        run: bundle exec rake
+        run: bundle exec rake test
         env:
           BNET_APPLICATION_ID: ${{ secrets.BNET_APPLICATION_ID }}
           BNET_APPLICATION_SECRET: ${{ secrets.BNET_APPLICATION_SECRET }}
-          USE_CACHE: false
-          IGNORE_CLASSIC_TESTS: true

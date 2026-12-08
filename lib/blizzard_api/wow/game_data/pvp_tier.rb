@@ -18,8 +18,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def tier_media(id, **options)
-        api_request "#{base_url(:media)}/#{self.class.endpoint}/#{id}", **default_options.merge(options)
+      def tier_media(id, **)
+        api_request("#{base_url(:media)}/#{self.class.endpoint}/#{id}", **default_options, **)
       end
     end
   end

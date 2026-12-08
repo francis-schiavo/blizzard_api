@@ -10,6 +10,7 @@ module BlizzardApi
 
     def test_extended_mode
       response, power_types = @power_types.index ignore_cache: true
+
       assert_equal 200, response.code.to_i
       assert power_types.key? :power_types
     end

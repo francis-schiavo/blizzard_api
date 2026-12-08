@@ -11,21 +11,25 @@ module BlizzardApi
 
       def test_guild_get
         guild_data = @guild.get 'Azralon', 'Mitocracia'
+
         assert_equal 'Mitocracia', guild_data[:name]
       end
 
       def test_guild_roster
         guild_data = @guild.roster 'Azralon', 'Mitocracia'
-        assert guild_data.include?(:members)
+
+        assert_includes guild_data, :members
       end
 
       def test_guild_achievements
         guild_data = @guild.achievements 'Azralon', 'Mitocracia'
-        assert guild_data.include?(:achievements)
+
+        assert_includes guild_data, :achievements
       end
 
       def test_guild_activity
         guild_data = @guild.activity 'Azralon', 'Mitocracia'
+
         assert_equal 'Mitocracia', guild_data[:guild][:name]
       end
     end

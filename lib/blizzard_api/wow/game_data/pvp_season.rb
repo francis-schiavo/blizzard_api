@@ -21,8 +21,8 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def leaderboards(season_id, **options)
-        api_request "#{endpoint_uri}/#{season_id}/pvp-leaderboard/index", **default_options.merge(options)
+      def leaderboards(season_id, **)
+        api_request("#{endpoint_uri}/#{season_id}/pvp-leaderboard/index", **default_options, **)
       end
 
       ##
@@ -35,8 +35,8 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def leaderboard(season_id, brackets, **options)
-        api_request "#{endpoint_uri}/#{season_id}/pvp-leaderboard/#{brackets}", **default_options.merge(options)
+      def leaderboard(season_id, brackets, **)
+        api_request("#{endpoint_uri}/#{season_id}/pvp-leaderboard/#{brackets}", **default_options, **)
       end
 
       ##
@@ -45,8 +45,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def rewards(season_id, **options)
-        api_request "#{endpoint_uri}/#{season_id}/pvp-reward/index", **default_options.merge(options)
+      def rewards(season_id, **)
+        api_request("#{endpoint_uri}/#{season_id}/pvp-reward/index", **default_options, **)
       end
     end
   end

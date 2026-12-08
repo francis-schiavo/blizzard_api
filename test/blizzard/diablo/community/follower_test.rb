@@ -13,6 +13,7 @@ module BlizzardApi
 
       def test_follower_get
         follower_data = @follower.get 'templar'
+
         assert follower_data[:skills]
       end
     end

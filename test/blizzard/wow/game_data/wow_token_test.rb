@@ -11,7 +11,8 @@ module BlizzardApi
 
       def test_wow_token
         data = @endpoint.index
-        assert data.include? :price
+
+        assert_includes data, :price
       end
     end
   end

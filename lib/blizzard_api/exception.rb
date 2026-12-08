@@ -8,7 +8,7 @@ module BlizzardApi
 
     def initialize(msg = '', code = nil)
       @code = code
-      super msg
+      super(msg)
     end
   end
 end

@@ -13,11 +13,13 @@ module BlizzardApi
 
       def test_act_index
         act_data = @act.index
+
         assert act_data[:acts]
       end
 
       def test_act_get
         act_data = @act.get 1
+
         assert act_data[:quests]
       end
     end

@@ -17,9 +17,7 @@ module BlizzardApi
     ##
     # @!macro init_options
     # @return {League}
-    def self.league(**options)
-      BlizzardApi::Starcraft::League.new(**options)
-    end
+    def self.league(**) = League.new(**)
 
     # Starcraft community api
     require_relative 'starcraft/community/profile'
@@ -30,28 +28,20 @@ module BlizzardApi
     ##
     # @!macro init_options
     # @return {Profile}
-    def self.profile(**options)
-      BlizzardApi::Starcraft::Profile.new(**options)
-    end
+    def self.profile(**) = Profile.new(**)
 
     ##
     # @!macro init_options
     # @return {Ladder}
-    def self.ladder(**options)
-      BlizzardApi::Starcraft::Ladder.new(**options)
-    end
+    def self.ladder(**) = Ladder.new(**)
 
     ##
     # @!macro init_options
     # @return {Account}
-    def self.account(**options)
-      BlizzardApi::Starcraft::Account.new(**options)
-    end
+    def self.account(**) = Account.new(**)
 
     ##
     # @return {Legacy}
-    def self.legacy(**options)
-      BlizzardApi::Starcraft::Legacy.new(**options)
-    end
+    def self.legacy(**) = Legacy.new(**)
   end
 end

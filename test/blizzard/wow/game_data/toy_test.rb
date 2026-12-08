@@ -11,11 +11,13 @@ module BlizzardApi
 
       def test_toy_index
         data = @endpoint.index
+
         assert data.key? :toys
       end
 
       def test_toy_get
         data = @endpoint.get 30
+
         assert_equal 'Murloc Costume', data.dig(:item, :name, :en_US)
       end
     end

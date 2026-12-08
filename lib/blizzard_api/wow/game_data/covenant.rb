@@ -20,8 +20,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def media(id, **options)
-        api_request "#{base_url(:media)}/covenant/#{id}", **default_options.merge(options)
+      def media(id, **)
+        api_request("#{base_url(:media)}/covenant/#{id}", **default_options, **)
       end
 
       ##
@@ -30,8 +30,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def soulbinds(**options)
-        api_request "#{base_url(:game_data)}/covenant/soulbind/index", **default_options.merge(options)
+      def soulbinds(**)
+        api_request("#{base_url(:game_data)}/covenant/soulbind/index", **default_options, **)
       end
 
       ##
@@ -42,8 +42,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def soulbind(id, **options)
-        api_request "#{base_url(:game_data)}/covenant/soulbind/#{id}", **default_options.merge(options)
+      def soulbind(id, **)
+        api_request("#{base_url(:game_data)}/covenant/soulbind/#{id}", **default_options, **)
       end
 
       ##
@@ -52,8 +52,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def conduits(**options)
-        api_request "#{base_url(:game_data)}/covenant/conduit/index", **default_options.merge(options)
+      def conduits(**)
+        api_request("#{base_url(:game_data)}/covenant/conduit/index", **default_options, **)
       end
 
       ##
@@ -64,8 +64,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def conduit(id, **options)
-        api_request "#{base_url(:game_data)}/covenant/conduit/#{id}", **default_options.merge(options)
+      def conduit(id, **)
+        api_request("#{base_url(:game_data)}/covenant/conduit/#{id}", **default_options, **)
       end
     end
   end

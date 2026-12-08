@@ -30,8 +30,8 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def classes(**options)
-        api_request "#{endpoint_uri('class')}/index", **default_options.merge(options)
+      def classes(**)
+        api_request("#{endpoint_uri('class')}/index", **default_options, **)
       end
       alias item_classes classes
 
@@ -44,8 +44,8 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def item_class(id, **options)
-        api_request "#{endpoint_uri('class')}/#{id}", **default_options.merge(options)
+      def item_class(id, **)
+        api_request("#{endpoint_uri('class')}/#{id}", **default_options, **)
       end
 
       ##
@@ -58,8 +58,8 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def subclass(id, subclass_id, **options)
-        api_request "#{endpoint_uri('class')}/#{id}/item-subclass/#{subclass_id}", **default_options.merge(options)
+      def subclass(id, subclass_id, **)
+        api_request("#{endpoint_uri('class')}/#{id}/item-subclass/#{subclass_id}", **default_options, **)
       end
       alias item_subclass subclass
 
@@ -73,8 +73,8 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def media(id, **options)
-        api_request "#{base_url(:media)}/item/#{id}", **default_options.merge(options)
+      def media(id, **)
+        api_request("#{base_url(:media)}/item/#{id}", **default_options, **)
       end
 
       ##
@@ -83,8 +83,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def sets(**options)
-        api_request "#{endpoint_uri('set')}/index", **default_options.merge(options)
+      def sets(**)
+        api_request("#{endpoint_uri('set')}/index", **default_options, **)
       end
 
       ##
@@ -94,8 +94,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def set(id, **options)
-        api_request "#{endpoint_uri('set')}/#{id}", **default_options.merge(options)
+      def set(id, **)
+        api_request("#{endpoint_uri('set')}/#{id}", **default_options, **)
       end
     end
   end

@@ -11,6 +11,7 @@ module BlizzardApi
 
       def test_mythic_raid_leaderboard_get
         data = @endpoint.get 'uldir', 'alliance'
+
         assert_equal 'hall-of-fame', data[:criteria_type]
       end
     end

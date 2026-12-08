@@ -11,12 +11,14 @@ module BlizzardApi
 
       def test_metadata_index
         metadata_data = @metadata.search
+
         assert metadata_data[:sets]
       end
 
       def test_metadata_get
         metadata_data = @metadata.get 'sets'
-        assert metadata_data.is_a? Array
+
+        assert_kind_of Array, metadata_data
         assert metadata_data[0][:slug]
       end
     end

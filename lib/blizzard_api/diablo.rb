@@ -19,16 +19,12 @@ module BlizzardApi
     ##
     # @!macro init_options
     # @return {Season}
-    def self.season(**options)
-      BlizzardApi::Diablo::Season.new(**options)
-    end
+    def self.season(**) = Season.new(**)
 
     ##
     # @!macro init_options
     # @return {Era}
-    def self.era(**options)
-      BlizzardApi::Diablo::Era.new(**options)
-    end
+    def self.era(**) = Era.new(**)
 
     # Diablo community api
     require_relative 'diablo/community/act'
@@ -42,50 +38,36 @@ module BlizzardApi
     ##
     # @!macro init_options
     # @return {Act}
-    def self.act(**options)
-      BlizzardApi::Diablo::Act.new(**options)
-    end
+    def self.act(**) = Act.new(**)
 
     ##
     # @!macro init_options
     # @return {Artisan}
-    def self.artisan(**options)
-      BlizzardApi::Diablo::Artisan.new(**options)
-    end
+    def self.artisan(**) = Artisan.new(**)
 
     ##
     # @!macro init_options
     # @return {Follower}
-    def self.follower(**options)
-      BlizzardApi::Diablo::Follower.new(**options)
-    end
+    def self.follower(**) = Follower.new(**)
 
     ##
     # @!macro init_options
     # @return {Character}
-    def self.character(**options)
-      BlizzardApi::Diablo::CharacterClass.new(**options)
-    end
+    def self.character(**) = CharacterClass.new(**)
 
     ##
     # @!macro init_options
     # @return {ItemType}
-    def self.item_type(**options)
-      BlizzardApi::Diablo::ItemType.new(**options)
-    end
+    def self.item_type(**) = ItemType.new(**)
 
     ##
     # @!macro init_options
     # @return {Type}
-    def self.item(**options)
-      BlizzardApi::Diablo::Item.new(**options)
-    end
+    def self.item(**) = Item.new(**)
 
     ##
     # @!macro init_options
     # @return {Profile}
-    def self.profile(**options)
-      BlizzardApi::Diablo::Profile.new(**options)
-    end
+    def self.profile(**) = Profile.new(**)
   end
 end

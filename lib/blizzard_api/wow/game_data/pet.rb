@@ -20,8 +20,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def media(id, **options)
-        api_request "#{base_url(:media)}/pet/#{id}", **default_options.merge(options)
+      def media(id, **)
+        api_request("#{base_url(:media)}/pet/#{id}", **default_options, **)
       end
 
       ##
@@ -30,8 +30,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def abilities(**options)
-        api_request "#{endpoint_uri('ability')}/index", **default_options.merge(options)
+      def abilities(**)
+        api_request("#{endpoint_uri('ability')}/index", **default_options, **)
       end
 
       ##
@@ -42,8 +42,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def ability(id, **options)
-        api_request "#{endpoint_uri('ability')}/#{id}", **default_options.merge(options)
+      def ability(id, **)
+        api_request("#{endpoint_uri('ability')}/#{id}", **default_options, **)
       end
 
       ##
@@ -54,8 +54,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def ability_media(id, **options)
-        api_request "#{base_url(:media)}/pet-ability/#{id}", **default_options.merge(options)
+      def ability_media(id, **)
+        api_request("#{base_url(:media)}/pet-ability/#{id}", **default_options, **)
       end
     end
   end

@@ -4,8 +4,8 @@ module BlizzardApi
   module Diablo
     # Generic endpoint to support most data requests with minor configurations
     class GenericDataEndpoint < Diablo::Request
-      def initialize(**options)
-        super(**options)
+      def initialize(**)
+        super
         endpoint_setup
         @ttl ||= CACHE_DAY
       end
@@ -16,8 +16,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def index(**options)
-        api_request "#{base_url(:game_data)}/#{@endpoint}/", **default_options.merge(options)
+      def index(**)
+        api_request("#{base_url(:game_data)}/#{@endpoint}/", **default_options, **)
       end
 
       ##
@@ -27,8 +27,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def get(id, **options)
-        api_request "#{base_url(:game_data)}/#{@endpoint}/#{id}", **default_options.merge(options)
+      def get(id, **)
+        api_request("#{base_url(:game_data)}/#{@endpoint}/#{id}", **default_options, **)
       end
 
       ##
@@ -40,7 +40,7 @@ module BlizzardApi
       #
       # @!macro response
       def leaderboard(id, leaderboard_id, **options)
-        opts = default_options.merge(options)
+        opts = { **default_options, **options }
         api_request "#{base_url(:game_data)}/#{@endpoint}/#{id}/leaderboard/#{leaderboard_id}", **opts
       end
 

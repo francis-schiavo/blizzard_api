@@ -4,8 +4,8 @@ module BlizzardApi
   module Hearthstone
     # Generic endpoint to support most data requests with minor configurations
     class GenericDataEndpoint < Hearthstone::Request
-      def initialize(**options)
-        super(**options)
+      def initialize(**)
+        super
         endpoint_setup
         @ttl ||= CACHE_DAY
       end
@@ -20,8 +20,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def search(**options)
-        api_request "#{base_url(:community)}/#{@endpoint}/", **default_options.merge(options)
+      def search(**)
+        api_request("#{base_url(:community)}/#{@endpoint}/", **default_options, **)
       end
 
       ##
@@ -31,8 +31,8 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def get(id, **options)
-        api_request "#{base_url(:community)}/#{@endpoint}/#{id}", **default_options.merge(options)
+      def get(id, **)
+        api_request("#{base_url(:community)}/#{@endpoint}/#{id}", **default_options, **)
       end
 
       protected

@@ -65,8 +65,10 @@ module BlizzardApi
       base.mode = :regular
     end
 
-    def use_cache?
-      @use_cache ||= !redis_url.nil?
-    end
+    ##
+    # Whether responses should be cached in Redis
+    #
+    # @return [Boolean]
+    def use_cache? = !redis_url.nil?
   end
 end

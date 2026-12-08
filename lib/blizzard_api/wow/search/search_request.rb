@@ -13,11 +13,11 @@ module BlizzardApi
       #
       # @!macro request_options
       # @!macro response
-      def search(page = 1, page_size = 100, **options)
+      def search(page = 1, page_size = 100, **)
         search_options = SearchComposer.new(page, page_size)
         yield search_options if block_given?
 
-        api_request "#{endpoint_uri(nil, :search)}?#{search_options.to_search_query}", **default_options.merge(options)
+        api_request("#{endpoint_uri(nil, :search)}?#{search_options.to_search_query}", **default_options, **)
       end
     end
   end

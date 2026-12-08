@@ -21,6 +21,11 @@
 #   @return [Hash] API Response. The actual type of the returned object depends on the *format* option
 #   in the configuration module
 
+require 'net/http'
+require 'uri'
+require 'json'
+require 'redis'
+
 module BlizzardApi
   ##
   # Simplifies the requests to Blizzard APIS
@@ -34,6 +39,9 @@ module BlizzardApi
     # Three (commercial) months cache
     CACHE_TRIMESTER = CACHE_DAY * 90
 
+    # Keys that configure the request itself. Anything else is sent to the API as a query string parameter.
+    REQUEST_OPTIONS = %i[ignore_cache ttl format access_token namespace classic classic1x headers since].freeze
+
     ##
     # @!attribute region
     #   @return [String] Api region
@@ -46,19 +54,12 @@ module BlizzardApi
 
     ##
     # @!macro init_options
-    def initialize(**options)
-      self.region = options[:region] || BlizzardApi.region
+    def initialize(region: nil, mode: nil, **)
+      @region = region || BlizzardApi.region
+      @mode = mode || BlizzardApi.mode
       # Use the shared access_token, or create one if it doesn't exists. This avoids unnecessary calls to create tokens.
       create_access_token if BlizzardApi.access_token_expired?
-
-      # Mode
-      @mode = options[:mode] || BlizzardApi.mode
     end
-
-    require 'net/http'
-    require 'uri'
-    require 'json'
-    require 'redis'
 
     protected
 
@@ -67,62 +68,51 @@ module BlizzardApi
 
       uri = URI.parse("https://#{BlizzardApi.region}.battle.net/oauth/token")
 
-      http = Net::HTTP.new(uri.host, uri.port)
-      http.use_ssl = true
-
       request = Net::HTTP::Post.new(uri.path)
       request.basic_auth(BlizzardApi.app_id, BlizzardApi.app_secret)
-      request['Content-Type'] = 'application/x-www-form-urlencoded'
-      request.set_form_data grant_type: 'client_credentials'
+      request.set_form_data(grant_type: 'client_credentials')
 
-      response = http.request(request)
+      response = Net::HTTP.start(uri.host, uri.port, use_ssl: true) { it.request(request) }
       BlizzardApi.save_access_token(JSON.parse(response.body))
     end
 
     def request(url, **options)
-      # Creates the whole url for request
       parsed_url = URI.parse(url)
-      data = using_cache?(options) ? find_in_cache(parsed_url.to_s) : nil
+      data = find_in_cache(parsed_url.to_s) if using_cache?(options)
 
       # If data was found that means cache is enabled and valid
-      return prepare_response data if data
+      return prepare_response(data) if data
 
-      response = consume_api parsed_url, **options
+      response = consume_api(parsed_url, **options)
 
-      handle_cache_on_response parsed_url, response, **options
+      handle_cache_on_response(parsed_url, response, **options)
     end
 
     def handle_cache_on_response(parsed_url, response, **options)
-      case response.code.to_i
-      when 304
-        response_data = nil
-      when 200
-        response_data = response.body
-      else
-        return nil, response
-      end
+      response_data = case response.code.to_i
+                      when 200 then response.body
+                      when 304 then nil
+                      else return [nil, response]
+                      end
 
-      save_in_cache parsed_url.to_s, response.body, options[:ttl] || CACHE_DAY if using_cache? options
-      prepare_response response_data, response
+      save_in_cache(parsed_url.to_s, response.body, options[:ttl] || CACHE_DAY) if using_cache?(options)
+      prepare_response(response_data, response)
     end
 
     def api_request(uri, **query_string)
-      # List of request options
-      options_key = %i[ignore_cache ttl format access_token namespace classic classic1x headers since]
-
       # Separates request options from api fields and options. Any user-defined option will be treated as api field.
-      options = query_string.select { |k, _v| query_string.delete(k) || true if options_key.include? k }
+      options = query_string.slice(*REQUEST_OPTIONS)
+      query_string = query_string.except(*REQUEST_OPTIONS)
 
-      # Namespace
-      query_string[:namespace] = endpoint_namespace(options) if options.include? :namespace
+      query_string[:namespace] = endpoint_namespace(options) if options.key?(:namespace)
 
       # In case uri already have query string parameters joins them with &
-      if query_string.size.positive?
-        query_string = URI.encode_www_form(query_string)
-        uri = uri.include?('?') ? "#{uri}&#{query_string}" : "#{uri}?#{query_string}"
+      unless query_string.empty?
+        separator = uri.include?('?') ? '&' : '?'
+        uri = "#{uri}#{separator}#{URI.encode_www_form(query_string)}"
       end
 
-      request uri, **options
+      request(uri, **options)
     end
 
     private
@@ -130,13 +120,11 @@ module BlizzardApi
     ##
     # Resolves the response based on the mode
     def prepare_response(data, response = nil)
-      parsed_data = data.nil? ? data : JSON.parse(data, symbolize_names: true)
+      parsed_data = JSON.parse(data, symbolize_names: true) unless data.nil?
 
-      return parsed_data unless mode.eql? :extended
+      return parsed_data unless mode == :extended
 
-      response ||= ApiResponse.new(data)
-
-      [response, parsed_data]
+      [response || ApiResponse.new(data), parsed_data]
     end
 
     ##
@@ -158,12 +146,12 @@ module BlizzardApi
       # Creates a HTTP connection and request to ensure thread safety
       request = Net::HTTP::Get.new(url)
 
-      add_headers request, options
+      add_headers(request, options)
 
-      # Executes the request
       http_connection(url).request(request).tap do |response|
-        if mode.eql?(:regular) && ![200, 304].include?(response.code.to_i)
-          raise BlizzardApi::ApiException.new "Request failed with code '#{response.code}' details: #{response.to_hash}", response.code.to_i
+        code = response.code.to_i
+        if mode == :regular && ![200, 304].include?(code)
+          raise ApiException.new("Request failed with code '#{response.code}' details: #{response.to_hash}", code)
         end
       end
     end
@@ -172,18 +160,18 @@ module BlizzardApi
       # Blizzard API documentation states the preferred way to send the access_token is using Bearer token on header
       request['Authorization'] = "Bearer #{options.fetch(:access_token, BlizzardApi.access_token)}"
       # Format If-modified-since option
-      request['If-Modified-Since'] = options[:since].httpdate if options.key? :since
+      request['If-Modified-Since'] = options[:since].httpdate if options.key?(:since)
       options[:headers]&.each { |header, content| request[header] = content }
     end
 
     def save_in_cache(resource_url, data, ttl)
-      BlizzardApi.redis_connection.setex resource_url, ttl, data if BlizzardApi.use_cache?
+      BlizzardApi.redis_connection.setex(resource_url, ttl, data) if BlizzardApi.use_cache?
     end
 
     def find_in_cache(resource_url)
-      return false unless BlizzardApi.use_cache?
+      return unless BlizzardApi.use_cache?
 
-      BlizzardApi.redis_connection.get resource_url if BlizzardApi.redis_connection.exists? resource_url
+      BlizzardApi.redis_connection.get(resource_url)
     end
   end
 end
