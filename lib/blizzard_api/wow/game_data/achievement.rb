@@ -18,19 +18,15 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def categories(**)
-        api_request("#{endpoint_uri('category')}/index", **default_options, **)
-      end
+      def categories(**) = api_request("#{endpoint_uri('category')}/index", **default_options, **)
 
       ##
-      # Return a achievement category.
+      # Return an achievement category.
       #
       # @!macro request_options
       #
       # @!macro response
-      def category(id, **)
-        api_request("#{endpoint_uri('category')}/#{id}", **default_options, **)
-      end
+      def category(id, **) = api_request("#{endpoint_uri('category')}/#{id}", **default_options, **)
 
       ##
       # Fetch media assets for the specified achievement
@@ -38,9 +34,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def media(id, **)
-        api_request("#{base_url(:media)}/achievement/#{id}", **default_options, **)
-      end
+      def media(id, **) = api_request("#{base_url(:media)}/achievement/#{id}", **default_options, **)
     end
   end
 end

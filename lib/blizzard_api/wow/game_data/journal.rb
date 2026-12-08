@@ -16,17 +16,13 @@ module BlizzardApi
       # This method overrides the inherited default behavior to prevent high server load and fetch time
       #
       # @!macro response
-      def index
-        raise BlizzardApi::ApiException, 'This endpoint does not have a index method'
-      end
+      def index = raise BlizzardApi::ApiException, 'This endpoint does not have a index method'
 
       ##
       # This method overrides the inherited default behavior to prevent high server load and fetch time
       #
       # @!macro response
-      def get(_id)
-        raise BlizzardApi::ApiException, 'This endpoint does not have a get method'
-      end
+      def get(_id) = raise BlizzardApi::ApiException, 'This endpoint does not have a get method'
 
       ##
       # Return a list of expansion journal entries
@@ -34,9 +30,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def expansions(**)
-        api_request("#{endpoint_uri('expansion')}/index", **default_options, **)
-      end
+      def expansions(**) = api_request("#{endpoint_uri('expansion')}/index", **default_options, **)
 
       ##
       # Return data about an expansion journal entry
@@ -45,9 +39,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def expansion(id, **)
-        api_request("#{endpoint_uri('expansion')}/#{id}", **default_options, **)
-      end
+      def expansion(id, **) = api_request("#{endpoint_uri('expansion')}/#{id}", **default_options, **)
 
       ##
       # Return a list of instance journal entries
@@ -55,9 +47,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def instances(**)
-        api_request("#{endpoint_uri('instance')}/index", **default_options, **)
-      end
+      def instances(**) = api_request("#{endpoint_uri('instance')}/index", **default_options, **)
 
       ##
       # Return data about an instance journal entry
@@ -66,9 +56,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def instance(id, **)
-        api_request("#{endpoint_uri('instance')}/#{id}", **default_options, **)
-      end
+      def instance(id, **) = api_request("#{endpoint_uri('instance')}/#{id}", **default_options, **)
 
       ##
       # Return a list of encounter journal entries
@@ -76,9 +64,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def encounters(**)
-        api_request("#{endpoint_uri('encounter')}/index", **default_options, **)
-      end
+      def encounters(**) = api_request("#{endpoint_uri('encounter')}/index", **default_options, **)
 
       ##
       # Return data about an encounter journal entry
@@ -87,9 +73,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def encounter(id, **)
-        api_request("#{endpoint_uri('encounter')}/#{id}", **default_options, **)
-      end
+      def encounter(id, **) = api_request("#{endpoint_uri('encounter')}/#{id}", **default_options, **)
 
       ##
       # Fetch data base on search criteria

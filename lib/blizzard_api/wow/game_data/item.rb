@@ -18,9 +18,7 @@ module BlizzardApi
       # This method overrides the inherited default behavior to prevent high server load and fetch time
       #
       # @!macro response
-      def index
-        raise BlizzardApi::ApiException, 'This endpoint does not have an index method'
-      end
+      def index = raise BlizzardApi::ApiException, 'This endpoint does not have an index method'
 
       ##
       # Return a list of item classes
@@ -30,9 +28,7 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def classes(**)
-        api_request("#{endpoint_uri('class')}/index", **default_options, **)
-      end
+      def classes(**) = api_request("#{endpoint_uri('class')}/index", **default_options, **)
       alias item_classes classes
 
       ##
@@ -44,9 +40,7 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def item_class(id, **)
-        api_request("#{endpoint_uri('class')}/#{id}", **default_options, **)
-      end
+      def item_class(id, **) = api_request("#{endpoint_uri('class')}/#{id}", **default_options, **)
 
       ##
       # Return all subclasses of a given class
@@ -58,9 +52,7 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def subclass(id, subclass_id, **)
-        api_request("#{endpoint_uri('class')}/#{id}/item-subclass/#{subclass_id}", **default_options, **)
-      end
+      def subclass(id, subclass_id, **) = api_request("#{endpoint_uri('class')}/#{id}/item-subclass/#{subclass_id}", **default_options, **)
       alias item_subclass subclass
 
       ##
@@ -73,9 +65,7 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def media(id, **)
-        api_request("#{base_url(:media)}/item/#{id}", **default_options, **)
-      end
+      def media(id, **) = api_request("#{base_url(:media)}/item/#{id}", **default_options, **)
 
       ##
       # Return a list of item sets
@@ -83,9 +73,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def sets(**)
-        api_request("#{endpoint_uri('set')}/index", **default_options, **)
-      end
+      def sets(**) = api_request("#{endpoint_uri('set')}/index", **default_options, **)
 
       ##
       # Return data about an item set
@@ -94,9 +82,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def set(id, **)
-        api_request("#{endpoint_uri('set')}/#{id}", **default_options, **)
-      end
+      def set(id, **) = api_request("#{endpoint_uri('set')}/#{id}", **default_options, **)
     end
   end
 end

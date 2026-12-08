@@ -16,9 +16,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def index(**)
-        api_request("#{base_url(:game_data)}/#{@endpoint}/", **default_options, **)
-      end
+      def index(**) = api_request("#{base_url(:game_data)}/#{@endpoint}/", **default_options, **)
 
       ##
       # Fetch all possible data for one of items listed by the {#index} using its *id*
@@ -27,9 +25,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def get(id, **)
-        api_request("#{base_url(:game_data)}/#{@endpoint}/#{id}", **default_options, **)
-      end
+      def get(id, **) = api_request("#{base_url(:game_data)}/#{@endpoint}/#{id}", **default_options, **)
 
       ##
       # Fetch leaderboard data for the current endpoint
@@ -46,13 +42,9 @@ module BlizzardApi
 
       protected
 
-      def endpoint_setup
-        raise NotImplementedError
-      end
+      def endpoint_setup = raise NotImplementedError
 
-      def default_options
-        { ttl: @ttl }
-      end
+      def default_options = { ttl: @ttl }
     end
   end
 end

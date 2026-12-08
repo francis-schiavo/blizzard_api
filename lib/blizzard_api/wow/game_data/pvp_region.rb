@@ -21,9 +21,7 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def seasons(region_id, **)
-        api_request("#{endpoint_uri}/#{region_id}/pvp-season/index", **default_options, **)
-      end
+      def seasons(region_id, **) = api_request("#{endpoint_uri}/#{region_id}/pvp-season/index", **default_options, **)
 
       ##
       # Returns a index of pvp seasons within the region
@@ -35,9 +33,7 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def season(region_id, season_id, **)
-        api_request("#{endpoint_uri}/#{region_id}/pvp-season/#{season_id}", **default_options, **)
-      end
+      def season(region_id, season_id, **) = api_request("#{endpoint_uri}/#{region_id}/pvp-season/#{season_id}", **default_options, **)
 
       ##
       # Returns a index of pvp leaderboard for a season

@@ -18,9 +18,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def categories(**)
-        api_request("#{endpoint_uri}/category/index", **default_options, **)
-      end
+      def categories(**) = api_request("#{endpoint_uri}/category/index", **default_options, **)
 
       ##
       # Return data about a quest category
@@ -29,9 +27,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def category(id, **)
-        api_request("#{endpoint_uri}/category/#{id}", **default_options, **)
-      end
+      def category(id, **) = api_request("#{endpoint_uri}/category/#{id}", **default_options, **)
 
       ##
       # Return a list of quest areas
@@ -39,9 +35,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def areas(**)
-        api_request("#{endpoint_uri}/area/index", **default_options, **)
-      end
+      def areas(**) = api_request("#{endpoint_uri}/area/index", **default_options, **)
 
       ##
       # Return data about a quest area
@@ -50,9 +44,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def area(id, **)
-        api_request("#{endpoint_uri}/area/#{id}", **default_options, **)
-      end
+      def area(id, **) = api_request("#{endpoint_uri}/area/#{id}", **default_options, **)
 
       ##
       # Return a list of quest types
@@ -60,9 +52,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def types(**)
-        api_request("#{endpoint_uri}/type/index", **default_options, **)
-      end
+      def types(**) = api_request("#{endpoint_uri}/type/index", **default_options, **)
 
       ##
       # Return data about a quest type
@@ -71,9 +61,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def type(id, **)
-        api_request("#{endpoint_uri}/type/#{id}", **default_options, **)
-      end
+      def type(id, **) = api_request("#{endpoint_uri}/type/#{id}", **default_options, **)
     end
   end
 end

@@ -17,9 +17,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def get(class_slug, **)
-        api_request("#{base_url(:community)}/data/hero/#{class_slug}", ttl: CACHE_TRIMESTER, **)
-      end
+      def get(class_slug, **) = api_request("#{base_url(:community)}/data/hero/#{class_slug}", ttl: CACHE_TRIMESTER, **)
 
       ##
       # Return information about a class' skill

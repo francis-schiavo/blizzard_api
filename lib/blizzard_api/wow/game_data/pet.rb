@@ -20,9 +20,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def media(id, **)
-        api_request("#{base_url(:media)}/pet/#{id}", **default_options, **)
-      end
+      def media(id, **) = api_request("#{base_url(:media)}/pet/#{id}", **default_options, **)
 
       ##
       # Fetch all pet abilities
@@ -30,9 +28,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def abilities(**)
-        api_request("#{endpoint_uri('ability')}/index", **default_options, **)
-      end
+      def abilities(**) = api_request("#{endpoint_uri('ability')}/index", **default_options, **)
 
       ##
       # Fetch a pet ability
@@ -42,9 +38,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def ability(id, **)
-        api_request("#{endpoint_uri('ability')}/#{id}", **default_options, **)
-      end
+      def ability(id, **) = api_request("#{endpoint_uri('ability')}/#{id}", **default_options, **)
 
       ##
       # Fetch media for one of the pet abilities listed by the {#abilities} using its *id*
@@ -54,9 +48,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def ability_media(id, **)
-        api_request("#{base_url(:media)}/pet-ability/#{id}", **default_options, **)
-      end
+      def ability_media(id, **) = api_request("#{base_url(:media)}/pet-ability/#{id}", **default_options, **)
     end
   end
 end

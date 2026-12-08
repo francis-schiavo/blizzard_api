@@ -20,9 +20,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def media(id, **)
-        api_request("#{base_url(:media)}/playable-specialization/#{id}", **default_options, **)
-      end
+      def media(id, **) = api_request("#{base_url(:media)}/playable-specialization/#{id}", **default_options, **)
     end
   end
 end

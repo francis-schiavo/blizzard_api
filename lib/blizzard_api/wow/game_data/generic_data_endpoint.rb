@@ -20,9 +20,7 @@ module BlizzardApi
       #
       # @!macro request_options
       # @!macro response
-      def index(**)
-        api_request("#{endpoint_uri}/index", **default_options, **)
-      end
+      def index(**) = api_request("#{endpoint_uri}/index", **default_options, **)
 
       ##
       # Fetch all possible data for one of the items listed by the {#index} using its *id*
@@ -31,9 +29,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def get(id, **)
-        api_request("#{endpoint_uri}/#{id}", **default_options, **)
-      end
+      def get(id, **) = api_request("#{endpoint_uri}/#{id}", **default_options, **)
 
       protected
 
@@ -42,9 +38,7 @@ module BlizzardApi
         "#{base_url(scope)}/#{endpoint}"
       end
 
-      def default_options
-        { namespace: self.class.namespace, ttl: self.class.ttl }
-      end
+      def default_options = { namespace: self.class.namespace, ttl: self.class.ttl }
     end
   end
 end

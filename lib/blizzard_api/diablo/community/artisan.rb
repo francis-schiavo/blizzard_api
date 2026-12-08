@@ -17,9 +17,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def get(artisan_slug, **)
-        api_request("#{base_url(:community)}/data/artisan/#{artisan_slug}", ttl: CACHE_TRIMESTER, **)
-      end
+      def get(artisan_slug, **) = api_request("#{base_url(:community)}/data/artisan/#{artisan_slug}", ttl: CACHE_TRIMESTER, **)
 
       ##
       # Return data about an artisan recipe

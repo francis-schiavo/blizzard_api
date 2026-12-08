@@ -22,9 +22,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def get(realm, character, **)
-        character_request(realm, character, **)
-      end
+      def get(realm, character, **) = character_request(realm, character, **)
 
       ##
       # Return character achievements
@@ -36,9 +34,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def achievements(realm, character, **)
-        character_request(realm, character, 'achievements', **)
-      end
+      def achievements(realm, character, **) = character_request(realm, character, 'achievements', **)
 
       ##
       # Return character achievements statistics
@@ -50,9 +46,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def achievement_statistics(realm, character, **)
-        character_request(realm, character, 'achievements/statistics', **)
-      end
+      def achievement_statistics(realm, character, **) = character_request(realm, character, 'achievements/statistics', **)
 
       ##
       # Return character appearance
@@ -64,9 +58,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def appearance(realm, character, **)
-        character_request(realm, character, 'appearance', **)
-      end
+      def appearance(realm, character, **) = character_request(realm, character, 'appearance', **)
 
       ##
       # Return a character's collections
@@ -78,9 +70,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def collections(realm, character, **)
-        character_request(realm, character, 'collections', **)
-      end
+      def collections(realm, character, **) = character_request(realm, character, 'collections', **)
 
       ##
       # Return a character's pet collection
@@ -92,9 +82,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def pets(realm, character, **)
-        character_request(realm, character, 'collections/pets', **)
-      end
+      def pets(realm, character, **) = character_request(realm, character, 'collections/pets', **)
 
       ##
       # Return a character's mount collection
@@ -106,9 +94,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def mounts(realm, character, **)
-        character_request(realm, character, 'collections/mounts', **)
-      end
+      def mounts(realm, character, **) = character_request(realm, character, 'collections/mounts', **)
 
       ##
       # Return a character's toy collection
@@ -120,9 +106,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def toys(realm, character, **)
-        character_request(realm, character, 'collections/toys', **)
-      end
+      def toys(realm, character, **) = character_request(realm, character, 'collections/toys', **)
 
       ##
       # Return a character's heirloom collection
@@ -134,9 +118,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def heirlooms(realm, character, **)
-        character_request(realm, character, 'collections/heirlooms', **)
-      end
+      def heirlooms(realm, character, **) = character_request(realm, character, 'collections/heirlooms', **)
 
       ##
       # Return a character's encounter summary
@@ -148,9 +130,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def encounters(realm, character, **)
-        character_request(realm, character, 'encounters', **)
-      end
+      def encounters(realm, character, **) = character_request(realm, character, 'encounters', **)
 
       ##
       # Return a character's dungeon progress
@@ -162,9 +142,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def dungeons(realm, character, **)
-        character_request(realm, character, 'encounters/dungeons', **)
-      end
+      def dungeons(realm, character, **) = character_request(realm, character, 'encounters/dungeons', **)
 
       ##
       # Return a character's raid progress
@@ -176,9 +154,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def raids(realm, character, **)
-        character_request(realm, character, 'encounters/raids', **)
-      end
+      def raids(realm, character, **) = character_request(realm, character, 'encounters/raids', **)
 
       ##
       # Return character equipment
@@ -190,9 +166,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def equipment(realm, character, **)
-        character_request(realm, character, 'equipment', **)
-      end
+      def equipment(realm, character, **) = character_request(realm, character, 'equipment', **)
 
       ##
       # Return a character's hunter pets
@@ -204,9 +178,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def hunter_pets(realm, character, **)
-        character_request(realm, character, 'hunter-pets', **)
-      end
+      def hunter_pets(realm, character, **) = character_request(realm, character, 'hunter-pets', **)
 
       ##
       # Return character media
@@ -218,9 +190,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def media(realm, character, **)
-        character_request(realm, character, 'character-media', **)
-      end
+      def media(realm, character, **) = character_request(realm, character, 'character-media', **)
 
       ##
       # Return the mythic keystone profile of a character
@@ -232,9 +202,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def mythic_keystone_profile(realm, character, **)
-        character_request(realm, character, 'mythic-keystone-profile', **)
-      end
+      def mythic_keystone_profile(realm, character, **) = character_request(realm, character, 'mythic-keystone-profile', **)
 
       ##
       # Return the mythic keystone profile of a character
@@ -261,9 +229,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def professions(realm, character, **)
-        character_request(realm, character, 'professions', **)
-      end
+      def professions(realm, character, **) = character_request(realm, character, 'professions', **)
 
       ##
       # Return character status
@@ -276,9 +242,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def status(realm, character, **)
-        character_request(realm, character, 'status', **)
-      end
+      def status(realm, character, **) = character_request(realm, character, 'status', **)
 
       ##
       # Return the pvp bracket of a character
@@ -291,9 +255,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def pvp_bracket(realm, character, bracket, **)
-        character_request(realm, character, "pvp-bracket/#{bracket}", **)
-      end
+      def pvp_bracket(realm, character, bracket, **) = character_request(realm, character, "pvp-bracket/#{bracket}", **)
 
       ##
       # Return the pvp summary of a character
@@ -305,9 +267,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def pvp_summary(realm, character, **)
-        character_request(realm, character, 'pvp-summary', **)
-      end
+      def pvp_summary(realm, character, **) = character_request(realm, character, 'pvp-summary', **)
 
       ##
       # Return a character's quests
@@ -321,7 +281,7 @@ module BlizzardApi
       #
       # @!macro response
       def quests(realm, character, completed: false, **)
-        character_request realm, character, completed ? 'quests/completed' : 'quests', **
+        character_request(realm, character, completed ? 'quests/completed' : 'quests', **)
       end
 
       ##
@@ -334,9 +294,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def reputation(realm, character, **)
-        character_request(realm, character, 'reputations', **)
-      end
+      def reputation(realm, character, **) = character_request(realm, character, 'reputations', **)
 
       ##
       # Return a character's soulbinds
@@ -348,9 +306,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def soulbinds(realm, character, **)
-        character_request(realm, character, 'soulbinds', **)
-      end
+      def soulbinds(realm, character, **) = character_request(realm, character, 'soulbinds', **)
 
       ##
       # Return a character's specialization
@@ -362,9 +318,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def specializations(realm, character, **)
-        character_request(realm, character, 'specializations', **)
-      end
+      def specializations(realm, character, **) = character_request(realm, character, 'specializations', **)
 
       ##
       # Return a character's statistics
@@ -376,9 +330,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def statistics(realm, character, **)
-        character_request(realm, character, 'statistics', **)
-      end
+      def statistics(realm, character, **) = character_request(realm, character, 'statistics', **)
 
       ##
       # Return a character's titles
@@ -390,9 +342,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def titles(realm, character, **)
-        character_request(realm, character, 'titles', **)
-      end
+      def titles(realm, character, **) = character_request(realm, character, 'titles', **)
 
       ##
       # Return a character's transmogs
@@ -404,9 +354,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def transmogs(realm, character, **)
-        character_request(realm, character, 'transmogs', **)
-      end
+      def transmogs(realm, character, **) = character_request(realm, character, 'transmogs', **)
 
       private
 

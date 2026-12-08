@@ -18,9 +18,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def talent_trees(**)
-        api_request("#{base_url(:game_data)}/talent-tree/index", **default_options, **)
-      end
+      def talent_trees(**) = api_request("#{base_url(:game_data)}/talent-tree/index", **default_options, **)
 
       ##
       # Fetch a talent tree
@@ -55,9 +53,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def pvp_talents(**)
-        api_request("#{base_url(:game_data)}/pvp-talent/index", **default_options, **)
-      end
+      def pvp_talents(**) = api_request("#{base_url(:game_data)}/pvp-talent/index", **default_options, **)
 
       ##
       # Fetch a pvp talent
@@ -67,9 +63,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def pvp_talent(id, **)
-        api_request("#{base_url(:game_data)}/pvp-talent/#{id}", **default_options, **)
-      end
+      def pvp_talent(id, **) = api_request("#{base_url(:game_data)}/pvp-talent/#{id}", **default_options, **)
     end
   end
 end

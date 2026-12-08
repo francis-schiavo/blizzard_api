@@ -20,9 +20,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def get(realm, guild, **)
-        guild_request(realm, guild, **)
-      end
+      def get(realm, guild, **) = guild_request(realm, guild, **)
 
       ##
       # Return all guild members for a specified guild
@@ -33,9 +31,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def roster(realm, guild, **)
-        guild_request(realm, guild, 'roster', **)
-      end
+      def roster(realm, guild, **) = guild_request(realm, guild, 'roster', **)
 
       ##
       # Return all guild achievements for a specified guild
@@ -45,9 +41,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def achievements(realm, guild, **)
-        guild_request(realm, guild, 'achievements', **)
-      end
+      def achievements(realm, guild, **) = guild_request(realm, guild, 'achievements', **)
 
       ##
       # Return guild activity
@@ -57,9 +51,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def activity(realm, guild, **)
-        guild_request(realm, guild, 'activity', **)
-      end
+      def activity(realm, guild, **) = guild_request(realm, guild, 'activity', **)
 
       private
 

@@ -75,9 +75,7 @@ module BlizzardApi
 
       private
 
-      def parse_battle_tag(battletag)
-        battletag.sub('#', '-')
-      end
+      def parse_battle_tag(battletag) = battletag.sub('#', '-')
     end
   end
 end

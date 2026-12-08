@@ -90,9 +90,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def get(id_or_slug, game_mode = 'constructed', **)
-        super(id_or_slug, gameMode: game_mode, **)
-      end
+      def get(id_or_slug, game_mode = 'constructed', **) = super(id_or_slug, gameMode: game_mode, **)
 
       protected
 

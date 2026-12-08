@@ -20,9 +20,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def media(id, **)
-        api_request("#{base_url(:media)}/covenant/#{id}", **default_options, **)
-      end
+      def media(id, **) = api_request("#{base_url(:media)}/covenant/#{id}", **default_options, **)
 
       ##
       # Fetch all soulbinds
@@ -30,9 +28,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def soulbinds(**)
-        api_request("#{base_url(:game_data)}/covenant/soulbind/index", **default_options, **)
-      end
+      def soulbinds(**) = api_request("#{base_url(:game_data)}/covenant/soulbind/index", **default_options, **)
 
       ##
       # Fetch a soulbind by its id
@@ -42,9 +38,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def soulbind(id, **)
-        api_request("#{base_url(:game_data)}/covenant/soulbind/#{id}", **default_options, **)
-      end
+      def soulbind(id, **) = api_request("#{base_url(:game_data)}/covenant/soulbind/#{id}", **default_options, **)
 
       ##
       # Fetch all conduits
@@ -52,9 +46,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def conduits(**)
-        api_request("#{base_url(:game_data)}/covenant/conduit/index", **default_options, **)
-      end
+      def conduits(**) = api_request("#{base_url(:game_data)}/covenant/conduit/index", **default_options, **)
 
       ##
       # Fetch a conduit by its id
@@ -64,9 +56,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def conduit(id, **)
-        api_request("#{base_url(:game_data)}/covenant/conduit/#{id}", **default_options, **)
-      end
+      def conduit(id, **) = api_request("#{base_url(:game_data)}/covenant/conduit/#{id}", **default_options, **)
     end
   end
 end

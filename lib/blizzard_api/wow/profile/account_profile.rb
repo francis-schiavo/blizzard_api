@@ -18,9 +18,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def get(**)
-        api_request(base_url(:user_profile).to_s, **default_options, **)
-      end
+      def get(**) = api_request(base_url(:user_profile).to_s, **default_options, **)
 
       ##
       # Returns data for protected characters
@@ -38,9 +36,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def collections(**)
-        api_request("#{base_url(:user_profile)}/collections", **default_options, **)
-      end
+      def collections(**) = api_request("#{base_url(:user_profile)}/collections", **default_options, **)
       alias collection collections
 
       ##
@@ -49,9 +45,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def mounts(**)
-        api_request("#{base_url(:user_profile)}/collections/mounts", **default_options, **)
-      end
+      def mounts(**) = api_request("#{base_url(:user_profile)}/collections/mounts", **default_options, **)
 
       ##
       # Returns the toy collection index for the account
@@ -59,9 +53,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def toys(**)
-        api_request("#{base_url(:user_profile)}/collections/toys", **default_options, **)
-      end
+      def toys(**) = api_request("#{base_url(:user_profile)}/collections/toys", **default_options, **)
 
       ##
       # Returns the heirloom collection index for the account
@@ -69,9 +61,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def heirloom(**)
-        api_request("#{base_url(:user_profile)}/collections/heirloom", **default_options, **)
-      end
+      def heirloom(**) = api_request("#{base_url(:user_profile)}/collections/heirloom", **default_options, **)
 
       ##
       # Returns the pet collection index for the account
@@ -79,9 +69,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def pets(**)
-        api_request("#{base_url(:user_profile)}/collections/pets", **default_options, **)
-      end
+      def pets(**) = api_request("#{base_url(:user_profile)}/collections/pets", **default_options, **)
 
       ##
       # Returns the transmogs collection index for the account
@@ -89,9 +77,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def transmogs(**)
-        api_request("#{base_url(:user_profile)}/collections/transmogs", **default_options, **)
-      end
+      def transmogs(**) = api_request("#{base_url(:user_profile)}/collections/transmogs", **default_options, **)
 
       protected
 

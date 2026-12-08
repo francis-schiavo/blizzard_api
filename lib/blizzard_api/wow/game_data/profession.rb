@@ -20,9 +20,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def media(id, **)
-        api_request("#{base_url(:media)}/profession/#{id}", **default_options, **)
-      end
+      def media(id, **) = api_request("#{base_url(:media)}/profession/#{id}", **default_options, **)
 
       ##
       # Fetch skill tier for a profession using its *ids*
@@ -33,9 +31,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def skill_tier(id, tier_id, **)
-        api_request("#{base_url(:game_data)}/profession/#{id}/skill-tier/#{tier_id}", **default_options, **)
-      end
+      def skill_tier(id, tier_id, **) = api_request("#{base_url(:game_data)}/profession/#{id}/skill-tier/#{tier_id}", **default_options, **)
 
       ##
       # Fetch data for a recipe using its *ids*
@@ -45,9 +41,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def recipe(id, **)
-        api_request("#{base_url(:game_data)}/recipe/#{id}", **default_options, **)
-      end
+      def recipe(id, **) = api_request("#{base_url(:game_data)}/recipe/#{id}", **default_options, **)
 
       ##
       # Fetch media for a recipe using its *ids*
@@ -57,9 +51,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def recipe_media(id, **)
-        api_request("#{base_url(:media)}/recipe/#{id}", **default_options, **)
-      end
+      def recipe_media(id, **) = api_request("#{base_url(:media)}/recipe/#{id}", **default_options, **)
     end
   end
 end

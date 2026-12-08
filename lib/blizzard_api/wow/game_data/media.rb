@@ -14,13 +14,9 @@ module BlizzardApi
 
       setup 'media', :static, CACHE_TRIMESTER
 
-      def index(_options = nil)
-        raise BlizzardApi::ApiException, 'This endpoint does not have a index method'
-      end
+      def index(_options = nil) = raise BlizzardApi::ApiException, 'This endpoint does not have a index method'
 
-      def get(_options = nil)
-        raise BlizzardApi::ApiException, 'This endpoint does not have a get method'
-      end
+      def get(_options = nil) = raise BlizzardApi::ApiException, 'This endpoint does not have a get method'
     end
   end
 end

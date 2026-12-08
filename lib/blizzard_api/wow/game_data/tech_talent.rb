@@ -18,9 +18,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def tech_talent_trees(**)
-        api_request("#{base_url(:game_data)}/tech-talent-tree/index", **default_options, **)
-      end
+      def tech_talent_trees(**) = api_request("#{base_url(:game_data)}/tech-talent-tree/index", **default_options, **)
 
       ##
       # Fetch a tech talent tree
@@ -30,9 +28,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def tech_talent_tree(id, **)
-        api_request("#{base_url(:game_data)}/tech-talent-tree/#{id}", **default_options, **)
-      end
+      def tech_talent_tree(id, **) = api_request("#{base_url(:game_data)}/tech-talent-tree/#{id}", **default_options, **)
 
       ##
       # Fetch a tech talent media
@@ -42,9 +38,7 @@ module BlizzardApi
       # @!macro request_options
       #
       # @!macro response
-      def media(id, **)
-        api_request("#{base_url(:media)}/tech-talent/#{id}", **default_options, **)
-      end
+      def media(id, **) = api_request("#{base_url(:media)}/tech-talent/#{id}", **default_options, **)
     end
   end
 end

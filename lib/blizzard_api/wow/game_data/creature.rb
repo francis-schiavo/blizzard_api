@@ -14,9 +14,7 @@ module BlizzardApi
 
       setup 'creature', :static, CACHE_TRIMESTER
 
-      def index
-        raise BlizzardApi::ApiException, 'Creatures endpoint does not have an index method'
-      end
+      def index = raise BlizzardApi::ApiException, 'Creatures endpoint does not have an index method'
 
       ##
       # Fetch all creature families
@@ -26,9 +24,7 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def families(**)
-        api_request("#{endpoint_uri('family')}/index", **default_options, **)
-      end
+      def families(**) = api_request("#{endpoint_uri('family')}/index", **default_options, **)
 
       ##
       # Fetch all possible data for one of the items listed by the {#families} using its *id*
@@ -40,9 +36,7 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def family(id, **)
-        api_request("#{endpoint_uri('family')}/#{id}", **default_options, **)
-      end
+      def family(id, **) = api_request("#{endpoint_uri('family')}/#{id}", **default_options, **)
 
       ##
       # Fetch media for one of the items listed by the {#families} using its *id*
@@ -54,9 +48,7 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def family_media(id, **)
-        api_request("#{base_url(:media)}/creature-family/#{id}", **default_options, **)
-      end
+      def family_media(id, **) = api_request("#{base_url(:media)}/creature-family/#{id}", **default_options, **)
 
       ##
       # Fetch all creature types
@@ -66,9 +58,7 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def types(**)
-        api_request("#{endpoint_uri('type')}/index", **default_options, **)
-      end
+      def types(**) = api_request("#{endpoint_uri('type')}/index", **default_options, **)
 
       ##
       # Fetch all possible data for one of the items listed by the {#types} using its *id*
@@ -80,9 +70,7 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def type(id, **)
-        api_request("#{endpoint_uri('type')}/#{id}", **default_options, **)
-      end
+      def type(id, **) = api_request("#{endpoint_uri('type')}/#{id}", **default_options, **)
 
       ##
       # Fetch media for one of the items listed by the {#types} using its *id*
@@ -94,9 +82,7 @@ module BlizzardApi
       # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
       #
       # @!macro response
-      def display_media(id, **)
-        api_request("#{base_url(:media)}/creature-display/#{id}", **default_options, **)
-      end
+      def display_media(id, **) = api_request("#{base_url(:media)}/creature-display/#{id}", **default_options, **)
     end
   end
 end
