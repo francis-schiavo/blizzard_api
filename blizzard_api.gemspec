@@ -11,7 +11,7 @@ Gem::Specification.new do |spec|
   spec.description = 'This is a simple interface to obtain data from Blizzard API'
   spec.homepage = 'https://github.com/francis-schiavo/blizzard_api'
   spec.license = 'MIT'
-  spec.required_ruby_version = '>= 4.0'
+  spec.required_ruby_version = '>= 3.4'
 
   spec.metadata['source_code_uri'] = 'https://github.com/francis-schiavo/blizzard_api'
   spec.metadata['bug_tracker_uri'] = 'https://github.com/francis-schiavo/blizzard_api/issues'

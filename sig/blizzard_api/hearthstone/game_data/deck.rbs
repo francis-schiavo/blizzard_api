@@ -1,19 +1,15 @@
 module BlizzardApi
   module Hearthstone
-    #
-    # This class allows access to Hearthstone deck data
-    #
-    # @see https://develop.battle.net/documentation/api-reference/hearthstone-game-data-api
-    # @see https://develop.battle.net/documentation/hearthstone/guides/decks
-    #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Hearthstone.deck
     class Deck < Hearthstone::GenericDataEndpoint
       @endpoint: String
 
       @ttl: Integer
 
       def index: () -> bot
+
+      def get: (String code, **untyped) -> response
+
+      def by_cards: (Array[Integer] card_ids, ?Integer? hero_id, **untyped) -> response
 
       def endpoint_setup: () -> void
 

@@ -47,6 +47,18 @@ module BlizzardApi
         assert character_data.key? :mounts
       end
 
+      def test_character_decor
+        character_data = @character.decor REALM_NAME, CHARACTER_NAME
+
+        assert character_data.key? :decor_collected
+      end
+
+      def test_character_transmogs
+        character_data = @character.transmogs REALM_NAME, CHARACTER_NAME
+
+        assert character_data.key? :appearance_sets
+      end
+
       def test_character_pets
         character_data = @character.pets REALM_NAME, CHARACTER_NAME
 

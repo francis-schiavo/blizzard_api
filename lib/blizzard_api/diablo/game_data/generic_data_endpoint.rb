@@ -2,8 +2,11 @@
 
 module BlizzardApi
   module Diablo
-    # Generic endpoint to support most data requests with minor configurations
+    ##
+    # Base class for game data endpoints (seasons and eras). Subclasses implement #endpoint_setup.
     class GenericDataEndpoint < Diablo::Request
+      ##
+      # @!macro init_options
       def initialize(**)
         super
         endpoint_setup
@@ -11,29 +14,26 @@ module BlizzardApi
       end
 
       ##
-      # Get information about the resource
+      # Fetch a list of all resources available for this endpoint
       #
       # @!macro request_options
-      #
       # @!macro response
       def index(**) = api_request("#{base_url(:game_data)}/#{@endpoint}/", **default_options, **)
 
       ##
-      # Fetch all possible data for one of items listed by the {#index} using its *id*
+      # Fetch one of the resources listed by {#index}
       #
-      # @param [Integer] id One of the IDs returned by the {#index}
+      # @param id [Integer] One of the IDs returned by {#index}
       # @!macro request_options
-      #
       # @!macro response
       def get(id, **) = api_request("#{base_url(:game_data)}/#{@endpoint}/#{id}", **default_options, **)
 
       ##
       # Fetch leaderboard data for the current endpoint
       #
-      # @param [Integer] id One of the IDs returned by the {index}
-      # @param [String] leaderboard_id Leaderboard id
+      # @param id [Integer] One of the IDs returned by {#index}
+      # @param leaderboard_id [String] Leaderboard id, e.g. "rift-barbarian"
       # @!macro request_options
-      #
       # @!macro response
       def leaderboard(id, leaderboard_id, **options)
         opts = { **default_options, **options }
@@ -42,6 +42,10 @@ module BlizzardApi
 
       protected
 
+      ##
+      # Sets @endpoint and @ttl
+      #
+      # @abstract
       def endpoint_setup = raise NotImplementedError
 
       def default_options = { ttl: @ttl }

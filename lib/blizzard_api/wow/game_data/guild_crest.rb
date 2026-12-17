@@ -3,38 +3,34 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft guild crest data
+    # World of Warcraft guild crest components and media
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.guild_crest
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.guild_crest
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class GuildCrest < Wow::GenericDataEndpoint
       setup 'guild-crest', :static, CACHE_TRIMESTER
 
+      ##
+      # Not supported by this endpoint. Use {#border_media} or {#emblem_media} instead.
+      #
+      # @raise [ApiException] Always
       def get = raise BlizzardApi::ApiException, 'This endpoint does not have a get method'
 
       ##
-      # Return guild border assets by its id
+      # Return the media assets of a guild crest border
       #
       # @param id [Integer] Border id
-      #
       # @!macro request_options
-      # @option options [Boolean] :classic If set to true, this method will call the classic version
-      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
-      #
       # @!macro response
       def border_media(id, **) = api_request("#{base_url(:media)}/#{self.class.endpoint}/border/#{id}", **default_options, **)
 
       ##
-      # Return guild embelm assets by its id
+      # Return the media assets of a guild crest emblem
       #
       # @param id [Integer] Emblem id
-      # @option options [Boolean] :classic If set to true, this method will call the classic version
-      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
-      #
       # @!macro request_options
-      #
       # @!macro response
       def emblem_media(id, **) = api_request("#{base_url(:media)}/#{self.class.endpoint}/emblem/#{id}", **default_options, **)
     end

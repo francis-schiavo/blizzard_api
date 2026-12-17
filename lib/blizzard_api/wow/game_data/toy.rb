@@ -3,12 +3,12 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft toys
+    # World of Warcraft toys
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.toy
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.toy
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class Toy < Wow::GenericDataEndpoint
       setup 'toy', :static, CACHE_TRIMESTER
     end

@@ -3,50 +3,43 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft creatures
+    # World of Warcraft creatures, creature families and creature types
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.creature
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.creature
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class Creature < Wow::GenericDataEndpoint
       include BlizzardApi::Wow::Searchable
 
       setup 'creature', :static, CACHE_TRIMESTER
 
+      ##
+      # Not supported by this endpoint. Use {#search} instead.
+      #
+      # @raise [ApiException] Always
       def index = raise BlizzardApi::ApiException, 'Creatures endpoint does not have an index method'
 
       ##
       # Fetch all creature families
       #
       # @!macro request_options
-      # @option options [Boolean] :classic If set to true, this method will call the classic version
-      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
-      #
       # @!macro response
       def families(**) = api_request("#{endpoint_uri('family')}/index", **default_options, **)
 
       ##
-      # Fetch all possible data for one of the items listed by the {#families} using its *id*
+      # Fetch a creature family
       #
       # @param id [Integer] Creature family id
-      #
       # @!macro request_options
-      # @option options [Boolean] :classic If set to true, this method will call the classic version
-      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
-      #
       # @!macro response
       def family(id, **) = api_request("#{endpoint_uri('family')}/#{id}", **default_options, **)
 
       ##
-      # Fetch media for one of the items listed by the {#families} using its *id*
+      # Fetch media for a creature family
       #
       # @param id [Integer] Creature family id
-      #
       # @!macro request_options
-      # @option options [Boolean] :classic If set to true, this method will call the classic version
-      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
-      #
       # @!macro response
       def family_media(id, **) = api_request("#{base_url(:media)}/creature-family/#{id}", **default_options, **)
 
@@ -54,33 +47,22 @@ module BlizzardApi
       # Fetch all creature types
       #
       # @!macro request_options
-      # @option options [Boolean] :classic If set to true, this method will call the classic version
-      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
-      #
       # @!macro response
       def types(**) = api_request("#{endpoint_uri('type')}/index", **default_options, **)
 
       ##
-      # Fetch all possible data for one of the items listed by the {#types} using its *id*
+      # Fetch a creature type
       #
       # @param id [Integer] Creature type id
-      #
       # @!macro request_options
-      # @option options [Boolean] :classic If set to true, this method will call the classic version
-      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
-      #
       # @!macro response
       def type(id, **) = api_request("#{endpoint_uri('type')}/#{id}", **default_options, **)
 
       ##
-      # Fetch media for one of the items listed by the {#types} using its *id*
+      # Fetch media for a creature display
       #
-      # @param id [Integer] Creature type id
-      #
+      # @param id [Integer] Creature display id
       # @!macro request_options
-      # @option options [Boolean] :classic If set to true, this method will call the classic version
-      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
-      #
       # @!macro response
       def display_media(id, **) = api_request("#{base_url(:media)}/creature-display/#{id}", **default_options, **)
     end

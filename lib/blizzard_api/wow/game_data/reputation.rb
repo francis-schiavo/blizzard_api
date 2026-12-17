@@ -3,32 +3,31 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft reputation
+    # World of Warcraft reputation factions and tiers
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.reputation
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.reputation
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class Reputation < Wow::GenericDataEndpoint
       setup 'reputation', :static, CACHE_TRIMESTER
 
       ##
-      # This method overrides the inherited default behavior to prevent high server load and fetch time
+      # Not supported by this endpoint. Use {#factions} or {#tiers} instead.
       #
-      # @!macro response
+      # @raise [ApiException] Always
       def index = raise BlizzardApi::ApiException, 'This endpoint does not have an index method'
 
       ##
-      # This method overrides the inherited default behavior to prevent high server load and fetch time
+      # Not supported by this endpoint. Use {#faction} or {#tier} instead.
       #
-      # @!macro response
+      # @raise [ApiException] Always
       def get = raise BlizzardApi::ApiException, 'This endpoint does not have a get method'
 
       ##
       # Return a list of reputation factions
       #
       # @!macro request_options
-      #
       # @!macro response
       def factions(**) = api_request("#{endpoint_uri('faction')}/index", **default_options, **)
 
@@ -37,7 +36,6 @@ module BlizzardApi
       #
       # @param id [Integer] Reputation faction id
       # @!macro request_options
-      #
       # @!macro response
       def faction(id, **) = api_request("#{endpoint_uri('faction')}/#{id}", **default_options, **)
 
@@ -45,7 +43,6 @@ module BlizzardApi
       # Return a list of reputation tiers
       #
       # @!macro request_options
-      #
       # @!macro response
       def tiers(**) = api_request("#{endpoint_uri('tiers')}/index", **default_options, **)
 
@@ -54,7 +51,6 @@ module BlizzardApi
       #
       # @param id [Integer] Reputation tier id
       # @!macro request_options
-      #
       # @!macro response
       def tier(id, **) = api_request("#{endpoint_uri('tiers')}/#{id}", **default_options, **)
     end

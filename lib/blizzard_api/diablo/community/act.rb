@@ -3,18 +3,17 @@
 module BlizzardApi
   module Diablo
     ##
-    # This class allows access to Diablo III act data
+    # Diablo III acts
     #
-    # @see https://develop.battle.net/documentation/api-reference/diablo-3-community-api
+    # @example
+    #   BlizzardApi::Diablo.act
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Diablo.act
+    # @see https://community.developer.battle.net/documentation/diablo-3/community-apis
     class Act < BlizzardApi::Diablo::Request
       ##
-      # Return a list with all acts
+      # Return a list of all acts
       #
       # @!macro request_options
-      #
       # @!macro response
       def index(**) = api_request("#{base_url(:community)}/data/act", ttl: CACHE_TRIMESTER, **)
 
@@ -23,7 +22,6 @@ module BlizzardApi
       #
       # @param id [Integer] Act id
       # @!macro request_options
-      #
       # @!macro response
       def get(id, **) = api_request("#{base_url(:community)}/data/act/#{id}", ttl: CACHE_TRIMESTER, **)
     end

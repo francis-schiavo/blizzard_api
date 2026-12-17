@@ -3,22 +3,20 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft pet data
+    # World of Warcraft battle pets and pet abilities
     #
-    # @see https://develop.battle.net/documentation/world-of-warcraft/game-data-apis
+    # @example
+    #   BlizzardApi::Wow.pet
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.pet
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class Pet < Wow::GenericDataEndpoint
       setup 'pet', :static, CACHE_TRIMESTER
 
       ##
-      # Fetch media for one of the pets listed by the {#index} using its *id*
+      # Fetch media for a pet
       #
       # @param id [Integer] Pet id
-      #
       # @!macro request_options
-      #
       # @!macro response
       def media(id, **) = api_request("#{base_url(:media)}/pet/#{id}", **default_options, **)
 
@@ -26,27 +24,22 @@ module BlizzardApi
       # Fetch all pet abilities
       #
       # @!macro request_options
-      #
       # @!macro response
       def abilities(**) = api_request("#{endpoint_uri('ability')}/index", **default_options, **)
 
       ##
       # Fetch a pet ability
       #
-      # @param id [Integer] Pet id
-      #
+      # @param id [Integer] Pet ability id
       # @!macro request_options
-      #
       # @!macro response
       def ability(id, **) = api_request("#{endpoint_uri('ability')}/#{id}", **default_options, **)
 
       ##
-      # Fetch media for one of the pet abilities listed by the {#abilities} using its *id*
+      # Fetch media for a pet ability
       #
       # @param id [Integer] Pet ability id
-      #
       # @!macro request_options
-      #
       # @!macro response
       def ability_media(id, **) = api_request("#{base_url(:media)}/pet-ability/#{id}", **default_options, **)
     end

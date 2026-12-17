@@ -3,20 +3,21 @@
 module BlizzardApi
   module Starcraft
     ##
-    # This class allows access to Starcraft II legacy data
+    # Starcraft II legacy community endpoints
     #
-    # @see https://develop.battle.net/documentation/api-reference/starcraft-2-game-data-api
+    # @example
+    #   BlizzardApi::Starcraft.legacy
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Starcraft.legacy
+    # @see https://community.developer.battle.net/documentation/starcraft-2/community-apis
     class Legacy < Starcraft::Request
       ##
-      # Profile data
+      # Return a legacy profile
       #
       # @!macro sc2_regions
-      # @param [Integer] realm_id Realm ID
-      # @param [Integer] profile_id Profile ID
+      # @param realm_id [Integer] Realm ID
+      # @param profile_id [Integer] Profile ID
       # @!macro request_options
+      # @!macro response
       def profile(region_id, realm_id, profile_id, **options)
         reg = resolve_region(region_id)
         opts = { ttl: CACHE_DAY, **options }
@@ -24,25 +25,27 @@ module BlizzardApi
       end
 
       ##
-      # Ladders
+      # Return the ladders of a legacy profile
       #
       # @!macro sc2_regions
-      # @param [Integer] realm_id Realm ID
-      # @param [Integer] profile_id Profile ID
+      # @param realm_id [Integer] Realm ID
+      # @param profile_id [Integer] Profile ID
       # @!macro request_options
+      # @!macro response
       def ladders(region_id, realm_id, profile_id, **options)
         reg = resolve_region(region_id)
         opts = { ttl: CACHE_DAY, **options }
-        api_request "#{base_url(:community)}/legacy/profile/#{reg}/#{realm_id}/#{profile_id}/ladder", **opts
+        api_request "#{base_url(:community)}/legacy/profile/#{reg}/#{realm_id}/#{profile_id}/ladders", **opts
       end
 
       ##
-      # Match History
+      # Return the match history of a legacy profile
       #
       # @!macro sc2_regions
-      # @param [Integer] realm_id Realm ID
-      # @param [Integer] profile_id Profile ID
+      # @param realm_id [Integer] Realm ID
+      # @param profile_id [Integer] Profile ID
       # @!macro request_options
+      # @!macro response
       def match(region_id, realm_id, profile_id, **options)
         reg = resolve_region(region_id)
         opts = { ttl: CACHE_DAY, **options }
@@ -50,11 +53,12 @@ module BlizzardApi
       end
 
       ##
-      # Ladder
+      # Return a legacy ladder
       #
       # @!macro sc2_regions
-      # @param [Integer] ladder_id Ladder ID
+      # @param ladder_id [Integer] Ladder ID
       # @!macro request_options
+      # @!macro response
       def ladder(region_id, ladder_id, **options)
         reg = resolve_region(region_id)
         opts = { ttl: CACHE_DAY, **options }
@@ -62,10 +66,11 @@ module BlizzardApi
       end
 
       ##
-      # Achievement data
+      # Return legacy achievement data
       #
       # @!macro sc2_regions
       # @!macro request_options
+      # @!macro response
       def achievements(region_id, **options)
         reg = resolve_region(region_id)
         opts = { ttl: CACHE_DAY, **options }
@@ -73,10 +78,11 @@ module BlizzardApi
       end
 
       ##
-      # Rewards data
+      # Return legacy reward data
       #
       # @!macro sc2_regions
       # @!macro request_options
+      # @!macro response
       def rewards(region_id, **options)
         reg = resolve_region(region_id)
         opts = { ttl: CACHE_DAY, **options }

@@ -3,12 +3,12 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft quest data
+    # World of Warcraft quests, quest categories, areas and types
     #
-    # @see https://develop.battle.net/documentation/world-of-warcraft/game-data-apis
+    # @example
+    #   BlizzardApi::Wow.quest
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.quest
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class Quest < Wow::GenericDataEndpoint
       setup 'quest', :static, CACHE_TRIMESTER
 
@@ -16,7 +16,6 @@ module BlizzardApi
       # Return a list of quest categories
       #
       # @!macro request_options
-      #
       # @!macro response
       def categories(**) = api_request("#{endpoint_uri}/category/index", **default_options, **)
 
@@ -25,7 +24,6 @@ module BlizzardApi
       #
       # @param id [Integer] Quest category id
       # @!macro request_options
-      #
       # @!macro response
       def category(id, **) = api_request("#{endpoint_uri}/category/#{id}", **default_options, **)
 
@@ -33,16 +31,14 @@ module BlizzardApi
       # Return a list of quest areas
       #
       # @!macro request_options
-      #
       # @!macro response
       def areas(**) = api_request("#{endpoint_uri}/area/index", **default_options, **)
 
       ##
       # Return data about a quest area
       #
-      # @param id [Integer] Quest category id
+      # @param id [Integer] Quest area id
       # @!macro request_options
-      #
       # @!macro response
       def area(id, **) = api_request("#{endpoint_uri}/area/#{id}", **default_options, **)
 
@@ -50,16 +46,14 @@ module BlizzardApi
       # Return a list of quest types
       #
       # @!macro request_options
-      #
       # @!macro response
       def types(**) = api_request("#{endpoint_uri}/type/index", **default_options, **)
 
       ##
       # Return data about a quest type
       #
-      # @param id [Integer] Quest type
+      # @param id [Integer] Quest type id
       # @!macro request_options
-      #
       # @!macro response
       def type(id, **) = api_request("#{endpoint_uri}/type/#{id}", **default_options, **)
     end

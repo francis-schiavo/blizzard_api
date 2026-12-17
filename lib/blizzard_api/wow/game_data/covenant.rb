@@ -3,22 +3,20 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft azerite essences
+    # World of Warcraft covenants, soulbinds and conduits
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.covenant
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.azerite_essence
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class Covenant < Wow::GenericDataEndpoint
       setup 'covenant', :static, CACHE_TRIMESTER
 
       ##
-      # Fetch media for one of the covenants listed by the {#index} using its *id*
+      # Fetch media for a covenant
       #
       # @param id [Integer] Covenant id
-      #
       # @!macro request_options
-      #
       # @!macro response
       def media(id, **) = api_request("#{base_url(:media)}/covenant/#{id}", **default_options, **)
 
@@ -26,17 +24,14 @@ module BlizzardApi
       # Fetch all soulbinds
       #
       # @!macro request_options
-      #
       # @!macro response
       def soulbinds(**) = api_request("#{base_url(:game_data)}/covenant/soulbind/index", **default_options, **)
 
       ##
       # Fetch a soulbind by its id
       #
-      # @param id Soulbind id
-      #
+      # @param id [Integer] Soulbind id
       # @!macro request_options
-      #
       # @!macro response
       def soulbind(id, **) = api_request("#{base_url(:game_data)}/covenant/soulbind/#{id}", **default_options, **)
 
@@ -44,17 +39,14 @@ module BlizzardApi
       # Fetch all conduits
       #
       # @!macro request_options
-      #
       # @!macro response
       def conduits(**) = api_request("#{base_url(:game_data)}/covenant/conduit/index", **default_options, **)
 
       ##
       # Fetch a conduit by its id
       #
-      # @param id Conduit id
-      #
+      # @param id [Integer] Conduit id
       # @!macro request_options
-      #
       # @!macro response
       def conduit(id, **) = api_request("#{base_url(:game_data)}/covenant/conduit/#{id}", **default_options, **)
     end

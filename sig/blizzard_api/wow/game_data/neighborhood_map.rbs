@@ -1,0 +1,7 @@
+module BlizzardApi
+  module Wow
+    class NeighborhoodMap < Wow::GenericDataEndpoint
+      def neighborhood: ((Integer | String) map_id, (Integer | String) id, **untyped) -> response
+    end
+  end
+end

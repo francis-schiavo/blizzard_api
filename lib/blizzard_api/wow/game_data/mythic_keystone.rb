@@ -3,32 +3,33 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft achievements
+    # World of Warcraft mythic keystone dungeons, periods and seasons
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.mythic_keystone
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.mythic_keystone
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class MythicKeystone < Wow::GenericDataEndpoint
       setup 'mythic-keystone', :dynamic, CACHE_TRIMESTER
 
+      ##
+      # Not supported by this endpoint. Use {#dungeon}, {#period} or {#season} instead.
+      #
+      # @raise [ApiException] Always
       def get = raise BlizzardApi::ApiException, 'Mythic keystone endpoint does not have a get method'
 
       ##
       # Fetch all mythic keystone dungeons
       #
       # @!macro request_options
-      #
       # @!macro response
       def dungeons(**) = api_request("#{endpoint_uri}/dungeon/index", **default_options, **)
 
       ##
-      # Fetch all possible data for one of the items listed by the {#dungeons} using its *id*
+      # Fetch a mythic keystone dungeon
       #
       # @param id [Integer] Dungeon id
-      #
       # @!macro request_options
-      #
       # @!macro response
       def dungeon(id, **) = api_request("#{endpoint_uri}/dungeon/#{id}", **default_options, **)
 
@@ -36,17 +37,14 @@ module BlizzardApi
       # Fetch all mythic keystone periods
       #
       # @!macro request_options
-      #
       # @!macro response
       def periods(**) = api_request("#{endpoint_uri}/period/index", **default_options, **)
 
       ##
-      # Fetch all possible data for one of the items listed by the {#periods} using its *id*
+      # Fetch a mythic keystone period
       #
       # @param id [Integer] Mythic keystone period id
-      #
       # @!macro request_options
-      #
       # @!macro response
       def period(id, **) = api_request("#{endpoint_uri}/period/#{id}", **default_options, **)
 
@@ -54,17 +52,14 @@ module BlizzardApi
       # Fetch all mythic keystone seasons
       #
       # @!macro request_options
-      #
       # @!macro response
       def seasons(**) = api_request("#{endpoint_uri}/season/index", **default_options, **)
 
       ##
-      # Fetch all possible data for one of the items listed by the {#seasons} using its *id*
+      # Fetch a mythic keystone season
       #
       # @param id [Integer] Mythic keystone season id
-      #
       # @!macro request_options
-      #
       # @!macro response
       def season(id, **) = api_request("#{endpoint_uri}/season/#{id}", **default_options, **)
     end

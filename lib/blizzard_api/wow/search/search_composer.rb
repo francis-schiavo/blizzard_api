@@ -3,10 +3,20 @@
 module BlizzardApi
   module Wow
     ##
-    # Composer for search endpoint arguments
+    # Builds the query string for search endpoints. Yielded by {Searchable#search}.
     class SearchComposer
-      attr_accessor :fields, :order, :page, :page_size
+      # @return [Array<String>] Encoded filters
+      attr_accessor :fields
+      # @return [Array<String>] Sort fields
+      attr_accessor :order
+      # @return [Integer] Page to return
+      attr_accessor :page
+      # @return [Integer] Amount of items per page
+      attr_accessor :page_size
 
+      ##
+      # @param page [Integer] Page to return
+      # @param page_size [Integer] Amount of items per page
       def initialize(page, page_size)
         self.page = page
         self.page_size = page_size
@@ -15,46 +25,42 @@ module BlizzardApi
       end
 
       ##
-      # Add a search field
+      # Filters by a field
       #
-      # The second argument takes a simple value, an array of values or a hash for range searches.
+      # @example
+      #   search.where('name.en_US', 'Azralon')          # equal to
+      #   search.where('id', [1, 2, 3])                  # any of
+      #   search.where('level', min: 10, max: 20)        # range, inclusive by default
       #
       # @param field [String] Field name
-      # @param value [String|Integer|Hash|Array<Integer>|Array<String>]
+      # @param value [String, Integer, Array<String, Integer>, Hash] A value, a list of accepted values or a range
       # @option value [Integer] :min Range start
       # @option value [Integer] :max Range end
-      # @option value [Integer] :mode Range mode (:inclusive|:exclusive)
-      #
-      # @return {SearchComposer}
+      # @option value [Symbol] :mode Range mode, :inclusive (default) or :exclusive
+      # @return [SearchComposer] self, for chaining
       def where(field, value)
         fields.push "#{field}=#{URI.encode_www_form_component(resolve_value(value))}"
         self
       end
 
       ##
-      # Add a search field
-      #
-      # The second argument takes a simple value, an array of values or a hash for range searches.
+      # Excludes results by a field. Takes the same arguments as {#where}
       #
       # @param field [String] Field name
-      # @param value [String|Integer|Hash|Array<Integer>|Array<String>]
-      # @option value [Integer] :min Range start
-      # @option value [Integer] :max Range end
-      # @option value [Integer] :mode Range mode (:inclusive|:exclusive)
-      #
-      # @return {SearchComposer}
+      # @param value [String, Integer, Array<String, Integer>, Hash] A value, a list of rejected values or a range
+      # @return [SearchComposer] self, for chaining
       def where_not(field, value)
         fields.push "#{field}!=#{URI.encode_www_form_component(resolve_value(value))}"
         self
       end
 
       ##
-      # Add a sort field
+      # Adds a sort field
       #
       # @param field [String] Field name
       # @param mode [Symbol] :asc or :desc
-      #
-      # @return {SearchComposer}
+      # @return [SearchComposer] self, for chaining
+      # @raise [ArgumentError] When the mode is invalid
       def order_by(field, mode = :asc)
         raise ArgumentError, 'Invalid order mode.' unless %i[asc desc].include? mode
 
@@ -63,9 +69,7 @@ module BlizzardApi
       end
 
       ##
-      # Returns a valid queryString based on the options
-      #
-      # @return {String}
+      # @return [String] The query string for the search endpoint
       def to_search_query
         query_string = "_page=#{page}&_pageSize=#{page_size}"
         query_string += "&#{fields.join('&')}" unless fields.empty?

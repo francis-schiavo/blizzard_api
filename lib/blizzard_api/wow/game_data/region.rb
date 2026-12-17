@@ -3,12 +3,12 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft regions
+    # World of Warcraft regions
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.region
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.region
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class Region < Wow::GenericDataEndpoint
       setup 'region', :dynamic, CACHE_TRIMESTER
     end

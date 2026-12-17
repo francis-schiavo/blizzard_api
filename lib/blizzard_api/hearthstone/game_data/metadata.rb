@@ -3,13 +3,13 @@
 module BlizzardApi
   module Hearthstone
     ##
-    # This class allows access to Hearthstone metadata data
+    # Hearthstone metadata (sets, classes, rarities, keywords, etc.)
     #
-    # @see https://develop.battle.net/documentation/api-reference/hearthstone-game-data-api
-    # https://develop.battle.net/documentation/hearthstone/guides/metadata
+    # @example
+    #   BlizzardApi::Hearthstone.metadata
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Hearthstone.metadata
+    # @see https://community.developer.battle.net/documentation/hearthstone/game-data-apis
+    # @see https://community.developer.battle.net/documentation/hearthstone/guides/metadata
     class Metadata < Hearthstone::GenericDataEndpoint
       protected
 

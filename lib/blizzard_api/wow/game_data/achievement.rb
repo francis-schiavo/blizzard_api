@@ -3,36 +3,35 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft achievements
+    # World of Warcraft achievements, achievement categories and achievement media
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.achievement
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.achievement
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class Achievement < Wow::GenericDataEndpoint
       setup 'achievement', :static, CACHE_TRIMESTER
 
       ##
-      # Return a list of possible achievement categories.
+      # Return a list of achievement categories
       #
       # @!macro request_options
-      #
       # @!macro response
       def categories(**) = api_request("#{endpoint_uri('category')}/index", **default_options, **)
 
       ##
-      # Return an achievement category.
+      # Return an achievement category
       #
+      # @param id [Integer] Achievement category id
       # @!macro request_options
-      #
       # @!macro response
       def category(id, **) = api_request("#{endpoint_uri('category')}/#{id}", **default_options, **)
 
       ##
-      # Fetch media assets for the specified achievement
+      # Fetch media assets for an achievement
       #
+      # @param id [Integer] Achievement id
       # @!macro request_options
-      #
       # @!macro response
       def media(id, **) = api_request("#{base_url(:media)}/achievement/#{id}", **default_options, **)
     end

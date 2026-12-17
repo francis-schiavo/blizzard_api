@@ -1,13 +1,11 @@
 # frozen_string_literal: true
 
-##
-# @!macro [new] init_options
-#   @param options [Hash] Initialization options
-#     @option options [String] :region API region
-#     @option options [Symbol] :model API mode (:regular, :extended)
-
 module BlizzardApi
-  # Diablo III related classes
+  ##
+  # Diablo III APIs. Each method returns a client for a group of endpoints
+  #
+  # @example
+  #   BlizzardApi::Diablo.act.index
   module Diablo
     require_relative 'diablo/request'
     require_relative 'diablo/game_data/generic_data_endpoint'
@@ -18,12 +16,12 @@ module BlizzardApi
 
     ##
     # @!macro init_options
-    # @return {Season}
+    # @return [Season]
     def self.season(**) = Season.new(**)
 
     ##
     # @!macro init_options
-    # @return {Era}
+    # @return [Era]
     def self.era(**) = Era.new(**)
 
     # Diablo community api
@@ -37,37 +35,37 @@ module BlizzardApi
 
     ##
     # @!macro init_options
-    # @return {Act}
+    # @return [Act]
     def self.act(**) = Act.new(**)
 
     ##
     # @!macro init_options
-    # @return {Artisan}
+    # @return [Artisan]
     def self.artisan(**) = Artisan.new(**)
 
     ##
     # @!macro init_options
-    # @return {Follower}
+    # @return [Follower]
     def self.follower(**) = Follower.new(**)
 
     ##
     # @!macro init_options
-    # @return {Character}
+    # @return [CharacterClass]
     def self.character(**) = CharacterClass.new(**)
 
     ##
     # @!macro init_options
-    # @return {ItemType}
+    # @return [ItemType]
     def self.item_type(**) = ItemType.new(**)
 
     ##
     # @!macro init_options
-    # @return {Type}
+    # @return [Item]
     def self.item(**) = Item.new(**)
 
     ##
     # @!macro init_options
-    # @return {Profile}
+    # @return [Profile]
     def self.profile(**) = Profile.new(**)
   end
 end

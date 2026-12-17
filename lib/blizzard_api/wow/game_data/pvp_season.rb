@@ -3,45 +3,39 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft PvP seasons
+    # World of Warcraft PvP seasons, leaderboards and rewards
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.pvp_season
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.pvp_season
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class PvpSeason < Wow::GenericDataEndpoint
       setup 'pvp-season', :dynamic, CACHE_TRIMESTER
 
       ##
-      # Returns a index of pvp leaderboard for a season
+      # Returns an index of PvP leaderboards for a season
       #
-      # @param [Integer] season_id Season ID
-      #
+      # @param season_id [Integer] Season ID
       # @!macro request_options
-      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
-      #
       # @!macro response
       def leaderboards(season_id, **) = api_request("#{endpoint_uri}/#{season_id}/pvp-leaderboard/index", **default_options, **)
 
       ##
       # Returns the leaderboard for a given season and bracket
       #
-      # @param [Integer] season_id Season ID
-      # @param [String] brackets Brackets
-      #
+      # @param season_id [Integer] Season ID
+      # @param brackets [String] Bracket, e.g. "3v3"
       # @!macro request_options
-      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
-      #
       # @!macro response
       def leaderboard(season_id, brackets, **)
         api_request("#{endpoint_uri}/#{season_id}/pvp-leaderboard/#{brackets}", **default_options, **)
       end
 
       ##
-      # Returns a list of pvp rewards for a season
+      # Returns a list of PvP rewards for a season
       #
+      # @param season_id [Integer] Season ID
       # @!macro request_options
-      #
       # @!macro response
       def rewards(season_id, **) = api_request("#{endpoint_uri}/#{season_id}/pvp-reward/index", **default_options, **)
     end

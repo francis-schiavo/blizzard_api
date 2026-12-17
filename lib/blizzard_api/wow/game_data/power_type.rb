@@ -3,12 +3,12 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft power types
+    # World of Warcraft power types
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.power_type
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.power_type
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class PowerType < Wow::GenericDataEndpoint
       setup 'power-type', :static, CACHE_TRIMESTER
     end

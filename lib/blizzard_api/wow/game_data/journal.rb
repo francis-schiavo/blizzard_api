@@ -3,32 +3,31 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft journal data
+    # World of Warcraft adventure journal: expansions, instances and encounters
     #
-    # @see https://develop.battle.net/documentation/world-of-warcraft/game-data-apis
+    # @example
+    #   BlizzardApi::Wow.journal
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.journal
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class Journal < Wow::GenericDataEndpoint
       setup 'journal', :static, CACHE_TRIMESTER
 
       ##
-      # This method overrides the inherited default behavior to prevent high server load and fetch time
+      # Not supported by this endpoint. Use {#expansions}, {#instances} or {#encounters} instead.
       #
-      # @!macro response
+      # @raise [ApiException] Always
       def index = raise BlizzardApi::ApiException, 'This endpoint does not have a index method'
 
       ##
-      # This method overrides the inherited default behavior to prevent high server load and fetch time
+      # Not supported by this endpoint. Use {#expansion}, {#instance} or {#encounter} instead.
       #
-      # @!macro response
+      # @raise [ApiException] Always
       def get(_id) = raise BlizzardApi::ApiException, 'This endpoint does not have a get method'
 
       ##
       # Return a list of expansion journal entries
       #
       # @!macro request_options
-      #
       # @!macro response
       def expansions(**) = api_request("#{endpoint_uri('expansion')}/index", **default_options, **)
 
@@ -37,7 +36,6 @@ module BlizzardApi
       #
       # @param id [Integer] Journal entry id
       # @!macro request_options
-      #
       # @!macro response
       def expansion(id, **) = api_request("#{endpoint_uri('expansion')}/#{id}", **default_options, **)
 
@@ -45,7 +43,6 @@ module BlizzardApi
       # Return a list of instance journal entries
       #
       # @!macro request_options
-      #
       # @!macro response
       def instances(**) = api_request("#{endpoint_uri('instance')}/index", **default_options, **)
 
@@ -54,15 +51,21 @@ module BlizzardApi
       #
       # @param id [Integer] Journal entry id
       # @!macro request_options
-      #
       # @!macro response
       def instance(id, **) = api_request("#{endpoint_uri('instance')}/#{id}", **default_options, **)
+
+      ##
+      # Fetch media for an instance journal entry
+      #
+      # @param id [Integer] Journal instance id
+      # @!macro request_options
+      # @!macro response
+      def instance_media(id, **) = api_request("#{base_url(:media)}/journal-instance/#{id}", **default_options, **)
 
       ##
       # Return a list of encounter journal entries
       #
       # @!macro request_options
-      #
       # @!macro response
       def encounters(**) = api_request("#{endpoint_uri('encounter')}/index", **default_options, **)
 
@@ -71,16 +74,18 @@ module BlizzardApi
       #
       # @param id [Integer] Journal entry id
       # @!macro request_options
-      #
       # @!macro response
       def encounter(id, **) = api_request("#{endpoint_uri('encounter')}/#{id}", **default_options, **)
 
       ##
-      # Fetch data base on search criteria
+      # Search encounter journal entries
       #
-      # @param page [Integer] Page o return
+      # @example
+      #   BlizzardApi::Wow.journal.encounter_search { it.where('name.en_US', 'Lich King') }
+      #
+      # @param page [Integer] Page to return
       # @param page_size [Integer] Amount of items per page
-      #
+      # @yieldparam search [SearchComposer] Add search criteria to it
       # @!macro request_options
       # @!macro response
       def encounter_search(page = 1, page_size = 100, **)

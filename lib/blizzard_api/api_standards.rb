@@ -2,9 +2,9 @@
 
 module BlizzardApi
   ##
-  # Default constants and helper functions for the API format
+  # URL and namespace helpers shared by every {Request}
   module ApiStandards
-    # Common endpoints
+    # URL templates for each API scope, filled in with the region and the game
     BASE_URLS = {
       game_data: 'https://%s.api.blizzard.com/data/%s',
       community: 'https://%s.api.blizzard.com/%s',
@@ -16,6 +16,10 @@ module BlizzardApi
 
     protected
 
+    ##
+    # @param scope [Symbol] One of the {BASE_URLS} keys
+    # @return [String] Base URL for the scope in the current region and game
+    # @raise [ArgumentError] When the scope is unknown
     def base_url(scope)
       raise ArgumentError, 'Invalid scope' unless BASE_URLS.include? scope
 
@@ -23,9 +27,8 @@ module BlizzardApi
     end
 
     ##
-    # Returns a valid version namespace
-    #
-    # @param [Hash] options A hash containing a valid namespace key
+    # @param options [Hash] Request options
+    # @return [String] Namespace prefix for the :classic and :classic1x options, or an empty string
     def endpoint_version(options)
       case options
       in { classic: } then 'classic-'
@@ -35,9 +38,9 @@ module BlizzardApi
     end
 
     ##
-    # Returns a valid namespace string for consuming the api endpoints
-    #
-    # @param [Hash] options A hash containing the namespace key
+    # @param options [Hash] Request options with a :namespace of :dynamic, :static or :profile
+    # @return [String] Namespace such as "static-us" or "dynamic-classic-eu"
+    # @raise [ArgumentError] When the namespace is invalid
     def endpoint_namespace(options)
       case options[:namespace]
       in :dynamic | :static | :profile => scope then "#{scope}-#{endpoint_version(options)}#{region}"

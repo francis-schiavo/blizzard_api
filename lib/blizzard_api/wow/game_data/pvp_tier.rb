@@ -3,20 +3,20 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft power types
+    # World of Warcraft PvP tiers
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.pvp_tier
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.pvp_tier
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class PvpTier < Wow::GenericDataEndpoint
       setup 'pvp-tier',  :static, CACHE_TRIMESTER
 
       ##
-      # Returns media assets for a pvp tier
+      # Returns media assets for a PvP tier
       #
+      # @param id [Integer] PvP tier id
       # @!macro request_options
-      #
       # @!macro response
       def tier_media(id, **) = api_request("#{base_url(:media)}/#{self.class.endpoint}/#{id}", **default_options, **)
     end

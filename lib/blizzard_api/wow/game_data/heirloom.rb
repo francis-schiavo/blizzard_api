@@ -3,12 +3,12 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft heirloom data
+    # World of Warcraft heirlooms
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.heirloom
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.heirloom
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class Heirloom < Wow::GenericDataEndpoint
       setup 'heirloom', :static, CACHE_TRIMESTER
     end

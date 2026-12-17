@@ -3,12 +3,12 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft mounts
+    # World of Warcraft mounts
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.mount
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.mount
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class Mount < Wow::GenericDataEndpoint
       include BlizzardApi::Wow::Searchable
 

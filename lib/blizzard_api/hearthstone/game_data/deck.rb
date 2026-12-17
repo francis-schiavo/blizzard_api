@@ -3,15 +3,42 @@
 module BlizzardApi
   module Hearthstone
     ##
-    # This class allows access to Hearthstone deck data
+    # Hearthstone decks, looked up by deck code
     #
-    # @see https://develop.battle.net/documentation/api-reference/hearthstone-game-data-api
-    # @see https://develop.battle.net/documentation/hearthstone/guides/decks
+    # @example
+    #   BlizzardApi::Hearthstone.deck
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Hearthstone.deck
+    # @see https://community.developer.battle.net/documentation/hearthstone/game-data-apis
+    # @see https://community.developer.battle.net/documentation/hearthstone/guides/decks
     class Deck < Hearthstone::GenericDataEndpoint
+      ##
+      # Not supported by this endpoint. Use {#get} or {#by_cards} instead.
+      #
+      # @raise [ApiException] Always
       def index = raise ApiException, 'This endpoint does not have a index method'
+
+      ##
+      # Find a deck by its deck code
+      #
+      # @param code [String] Deck code
+      # @!macro request_options
+      # @!macro response
+      def get(code, **) = api_request("#{base_url(:community)}/deck", **default_options, code:, **)
+
+      ##
+      # Find a deck by its list of cards
+      #
+      # @example
+      #   BlizzardApi::Hearthstone.deck.by_cards([906, 1099, 1363], 813)
+      #
+      # @param card_ids [Array<Integer>] Card ids. May include the hero card
+      # @param hero_id [Integer, nil] Hero card id, when it is not in card_ids
+      # @!macro request_options
+      # @!macro response
+      def by_cards(card_ids, hero_id = nil, **)
+        query = { ids: card_ids.join(','), hero: hero_id }.compact
+        api_request("#{base_url(:community)}/deck", **default_options, **query, **)
+      end
 
       protected
 

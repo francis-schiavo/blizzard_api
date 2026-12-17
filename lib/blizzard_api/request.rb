@@ -1,26 +1,5 @@
 # frozen_string_literal: true
 
-##
-# @!macro [new] init_options
-#   @param [Hash] options
-#   @option options [String] :region API Region
-#   @option options [Symbol] :mode API Mode
-
-##
-# @!macro [new] request_options
-#   @param {Hash} options You can specify some options
-#   @option options [String] :locale Overrides the default locale for a single call
-#   @option options [String] :namespace Overrides the default namespace for a single call
-#   @option options [String] :access_token Overrides the access_token for a single call
-#   @option options [Boolean] :ignore_cache If set to true the request will not use the cache
-#   @option options [Integer] :ttl Override the default time (in seconds) a request should be cached
-#   @option options [DateTime] :since Adds the If-modified-since headers. Will always ignore cache when set.
-
-##
-# @!macro [new] response
-#   @return [Hash] API Response. The actual type of the returned object depends on the *format* option
-#   in the configuration module
-
 require 'net/http'
 require 'uri'
 require 'json'
@@ -28,32 +7,46 @@ require 'redis'
 
 module BlizzardApi
   ##
-  # Simplifies the requests to Blizzard APIS
+  # Base class for every endpoint. Handles authentication, caching and response formatting.
   class Request
     include ApiStandards
 
-    # One hour cache
+    # One hour, in seconds
     CACHE_HOUR = 3600
-    # One day cache
+    # One day, in seconds
     CACHE_DAY = 24 * CACHE_HOUR
-    # Three (commercial) months cache
+    # Three (commercial) months, in seconds
     CACHE_TRIMESTER = CACHE_DAY * 90
 
-    # Keys that configure the request itself. Anything else is sent to the API as a query string parameter.
+    ##
+    # Keyword arguments that configure the request itself. Anything else is sent to the API as a query string
+    # parameter, e.g. locale: 'en_US'.
+    #
+    # - :namespace [Symbol] Overrides the default namespace: :static, :dynamic or :profile
+    # - :classic [Boolean] World of Warcraft only: use the Classic (progression) namespace
+    # - :classic1x [Boolean] World of Warcraft only: use the Classic Era namespace
+    # - :access_token [String] Overrides the access token
+    # - :ignore_cache [Boolean] Skips the cache
+    # - :ttl [Integer] Overrides the time, in seconds, the response is cached
+    # - :since [Time] Sends an If-Modified-Since header. Always skips the cache
+    # - :headers [Hash] Extra HTTP headers, by header name
+    # - :format Not used, only removed from the query string
+    #
+    # @example
+    #   BlizzardApi::Wow.realm.get('azralon', locale: 'pt_BR', ignore_cache: true)
     REQUEST_OPTIONS = %i[ignore_cache ttl format access_token namespace classic classic1x headers since].freeze
 
-    ##
-    # @!attribute region
-    #   @return [String] Api region
+    # @return [String] API region
     attr_accessor :region
 
-    ##
-    # @!attribute mode
-    #   @return [:regular, :extended]
+    # @return [Symbol] API mode (:regular or :extended)
     attr_accessor :mode
 
     ##
-    # @!macro init_options
+    # Requests a new access token if there isn't a valid one yet
+    #
+    # @param region [String, nil] API region. Defaults to {Configuration#region}
+    # @param mode [Symbol, nil] API mode, :regular or :extended. Defaults to {Configuration#mode}
     def initialize(region: nil, mode: nil, **)
       @region = region || BlizzardApi.region
       @mode = mode || BlizzardApi.mode
@@ -63,6 +56,10 @@ module BlizzardApi
 
     protected
 
+    ##
+    # Restores the access token from the cache or requests a new one using the client credentials flow
+    #
+    # @return [void]
     def create_access_token
       return if BlizzardApi.restore_access_token
 
@@ -74,6 +71,12 @@ module BlizzardApi
       BlizzardApi.save_access_token(JSON.parse(response.body))
     end
 
+    ##
+    # Performs a GET request, serving it from the cache when possible
+    #
+    # @param url [String] Full URL, including the query string
+    # @param options [Hash] Request options, see {REQUEST_OPTIONS}
+    # @!macro response
     def request(url, **options)
       parsed_url = URI.parse(url)
       data = find_in_cache(parsed_url.to_s) if using_cache?(options)
@@ -86,6 +89,10 @@ module BlizzardApi
       handle_cache_on_response(parsed_url, response, **options)
     end
 
+    ##
+    # Caches successful responses and formats the result
+    #
+    # @!macro response
     def handle_cache_on_response(parsed_url, response, **options)
       response_data = case response.code.to_i
                       when 200 then response.body
@@ -97,6 +104,12 @@ module BlizzardApi
       prepare_response(response_data, response)
     end
 
+    ##
+    # Splits request options ({REQUEST_OPTIONS}) from query string parameters and performs the request
+    #
+    # @param uri [String] Endpoint URL, which may already contain a query string
+    # @param query_string [Hash] Request options and query string parameters
+    # @!macro response
     def api_request(uri, **query_string)
       # Separates request options from api fields and options. Any user-defined option will be treated as api field.
       options = query_string.slice(*REQUEST_OPTIONS)
@@ -116,7 +129,11 @@ module BlizzardApi
     private
 
     ##
-    # Resolves the response based on the mode
+    # Formats the response according to {#mode}
+    #
+    # @param data [String, nil] Raw response body
+    # @param response [Net::HTTPResponse, nil] HTTP response, nil when served from the cache
+    # @!macro response
     def prepare_response(data, response = nil)
       parsed_data = JSON.parse(data, symbolize_names: true) unless data.nil?
 
@@ -127,6 +144,7 @@ module BlizzardApi
 
     ##
     # @param options [Hash] Request options
+    # @return [Boolean] Whether the request may be read from and written to the cache
     def using_cache?(options)
       return false if options.key?(:since)
 
@@ -141,6 +159,9 @@ module BlizzardApi
       end
     end
 
+    ##
+    # @return [Net::HTTPResponse]
+    # @raise [ApiException] In :regular mode, when the API responds with anything other than 200 or 304
     def consume_api(url, **options)
       # Creates a HTTP connection and request to ensure thread safety
       request = Net::HTTP::Get.new(url)

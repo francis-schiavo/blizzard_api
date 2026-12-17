@@ -3,15 +3,19 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft tokens
+    # World of Warcraft token price. Only {#index} is supported
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.wow_token
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.wow_token
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class WowToken < GenericDataEndpoint
       setup 'token', :dynamic, CACHE_HOUR
 
+      ##
+      # Not supported by this endpoint. Use {#index} instead.
+      #
+      # @raise [ApiException] Always
       def get = raise BlizzardApi::ApiException, 'This endpoint does not have a get method'
     end
   end

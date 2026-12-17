@@ -3,12 +3,12 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft talent data
+    # World of Warcraft tech talents and tech talent trees
     #
-    # @see https://develop.battle.net/documentation/world-of-warcraft/game-data-apis
+    # @example
+    #   BlizzardApi::Wow.tech_talent
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.talent
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class TechTalent < Wow::GenericDataEndpoint
       setup 'tech-talent', :static, CACHE_TRIMESTER
 
@@ -16,27 +16,22 @@ module BlizzardApi
       # Fetch tech talent trees
       #
       # @!macro request_options
-      #
       # @!macro response
       def tech_talent_trees(**) = api_request("#{base_url(:game_data)}/tech-talent-tree/index", **default_options, **)
 
       ##
       # Fetch a tech talent tree
       #
-      # @param id [Integer] Tech talent id
-      #
+      # @param id [Integer] Tech talent tree id
       # @!macro request_options
-      #
       # @!macro response
       def tech_talent_tree(id, **) = api_request("#{base_url(:game_data)}/tech-talent-tree/#{id}", **default_options, **)
 
       ##
-      # Fetch a tech talent media
+      # Fetch media for a tech talent
       #
       # @param id [Integer] Tech talent id
-      #
       # @!macro request_options
-      #
       # @!macro response
       def media(id, **) = api_request("#{base_url(:media)}/tech-talent/#{id}", **default_options, **)
     end

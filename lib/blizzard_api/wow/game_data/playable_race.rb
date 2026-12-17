@@ -3,12 +3,12 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft playable races
+    # World of Warcraft playable races
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.playable_race
     #
-    # You can get an instance of this class using the default region as follows:
-    #   race = BlizzardApi::Wow.playable_race
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class PlayableRace < Wow::GenericDataEndpoint
       setup 'playable-race', :static, CACHE_TRIMESTER
     end

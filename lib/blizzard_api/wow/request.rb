@@ -3,7 +3,7 @@
 module BlizzardApi
   module Wow
     ##
-    # World of Warcraft requests
+    # Base class for World of Warcraft endpoints
     class Request < BlizzardApi::Request
       ##
       # @!macro init_options

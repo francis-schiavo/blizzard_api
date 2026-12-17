@@ -3,53 +3,45 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft professions
+    # World of Warcraft professions, skill tiers and recipes
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.profession
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.profession
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class Profession < Wow::GenericDataEndpoint
       setup 'profession', :static, CACHE_TRIMESTER
 
       ##
-      # Fetch media for a profession using its *id*
+      # Fetch media for a profession
       #
       # @param id [Integer] Profession id
-      #
       # @!macro request_options
-      #
       # @!macro response
       def media(id, **) = api_request("#{base_url(:media)}/profession/#{id}", **default_options, **)
 
       ##
-      # Fetch skill tier for a profession using its *ids*
+      # Fetch a skill tier of a profession
       #
       # @param id [Integer] Profession id
       # @param tier_id [Integer] Profession skill tier id
-      #
       # @!macro request_options
-      #
       # @!macro response
       def skill_tier(id, tier_id, **) = api_request("#{base_url(:game_data)}/profession/#{id}/skill-tier/#{tier_id}", **default_options, **)
 
       ##
-      # Fetch data for a recipe using its *ids*
+      # Fetch data for a recipe
       #
       # @param id [Integer] Recipe id
-      #
       # @!macro request_options
-      #
       # @!macro response
       def recipe(id, **) = api_request("#{base_url(:game_data)}/recipe/#{id}", **default_options, **)
 
       ##
-      # Fetch media for a recipe using its *ids*
+      # Fetch media for a recipe
       #
       # @param id [Integer] Recipe id
-      #
       # @!macro request_options
-      #
       # @!macro response
       def recipe_media(id, **) = api_request("#{base_url(:media)}/recipe/#{id}", **default_options, **)
     end

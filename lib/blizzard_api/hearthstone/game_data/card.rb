@@ -3,13 +3,13 @@
 module BlizzardApi
   module Hearthstone
     ##
-    # This class allows access to Hearthstone card data
+    # Hearthstone cards
     #
-    # @see https://develop.battle.net/documentation/api-reference/hearthstone-game-data-api
-    # @see https://develop.battle.net/documentation/hearthstone/guides/card-search
+    # @example
+    #   BlizzardApi::Hearthstone.card
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Hearthstone.card
+    # @see https://community.developer.battle.net/documentation/hearthstone/game-data-apis
+    # @see https://community.developer.battle.net/documentation/hearthstone/guides/card-search
     class Card < Hearthstone::GenericDataEndpoint
       # Valid options for card search
       VALID_SEARCH_OPTIONS = %i[
@@ -32,45 +32,30 @@ module BlizzardApi
       ].freeze
 
       ##
-      # Fetch all possible data for one of the items listed by the {#index} using its *id*
+      # Returns all cards matching the search criteria. Slug values come from {Metadata}
       #
-      # @param search_options [Hash] Search options accepted by the endpoint
-      #   @option search_options [String] :set The slug of the set the card belongs to.
-      #     If you do not supply a value cards from all sets will be returned.
-      #   @option search_options [String] :class The slug of the card's class.
-      #   @option search_options [Integer] :manaCost The mana cost required to play the card.
-      #     You can include multiple values in a comma-separated list of numeric values.
-      #   @option search_options [Integer] :attack The attack power of the minion or weapon.
-      #     You can include multiple values in a comma-separated list of numeric values.
-      #   @option search_options [Integer] :health The health of a minion.
-      #     You can include multiple values in a comma-separated list of numeric values.
-      #   @option search_options [Float] :collectible Whether a card is collectible.
-      #     A value of 1 indicates that collectible cards should be returned; 0 indicates uncollectible cards.
-      #     To return all cards, use a value of '0,1'.
-      #   @option search_options [String] :rarity The rarity of a card.
-      #     This value must match the rarity slugs found in metadata.
-      #   @option search_options [String] :type The type of card (for example, minion, spell, and so on).
-      #     This value must match the type slugs found in metadata.
-      #   @option search_options [String] :minionType The type of minion card (for example, beast, murloc, dragon, and
-      #     so on). This value must match the minion type slugs found in metadata.
-      #   @option search_options [String] :keyword A required keyword on the card (for example, battlecry, deathrattle,
-      #     and so on). This value must match the keyword slugs found in metadata.
-      #   @option search_options [String] :textFilter A text string used to filter cards.
-      #     You must include a locale along with the textFilter parameter.
-      #   @option search_options [String] :gameMode A recognized game mode (for example, battlegrounds or constructed).
-      #     The default value is constructed. See the Game Modes Guide for more information.
-      #   @option search_options [Integer] :page A page number.
-      #   @option search_options [Integer] :pageSize The number of results to choose per page.
-      #     A value will be selected automatically if you do not supply a pageSize or if the pageSize is higher than the
-      #     maximum allowed. @option search_options [String] :sort The field used to sort the results.
-      #     Valid values include manaCost, attack, health, and name. Results are sorted by manaCost by default.
-      #     Cards will also be sorted by class automatically in most cases.
-      #   @option search_options [String] :order The order in which to sort the results.
-      #     Valid values are asc or desc. The default value is asc.
+      # @example
+      #   BlizzardApi::Hearthstone.card.search({ class: 'mage', manaCost: 8, sort: 'name' }, validate_fields: true)
+      #
+      # @param search_options [Hash] Search options accepted by the endpoint. See {VALID_SEARCH_OPTIONS}
+      # @option search_options [String] :set Set slug. Defaults to all sets
+      # @option search_options [String] :class Class slug
+      # @option search_options [Integer, String] :manaCost Mana cost, or a comma-separated list of values
+      # @option search_options [Integer, String] :attack Attack, or a comma-separated list of values
+      # @option search_options [Integer, String] :health Health, or a comma-separated list of values
+      # @option search_options [Integer, String] :collectible 1 for collectible cards, 0 for uncollectible, '0,1' for all
+      # @option search_options [String] :rarity Rarity slug
+      # @option search_options [String] :type Card type slug, e.g. "minion" or "spell"
+      # @option search_options [String] :minionType Minion type slug, e.g. "beast" or "murloc"
+      # @option search_options [String] :keyword Keyword slug, e.g. "battlecry"
+      # @option search_options [String] :textFilter A text used to filter cards. Requires the :locale option
+      # @option search_options [String] :gameMode Game mode, e.g. "constructed" (default) or "battlegrounds"
+      # @option search_options [Integer] :page Page number
+      # @option search_options [Integer] :pageSize Results per page. Capped to the maximum allowed by the API
+      # @option search_options [String] :sort The field used to sort the results: manaCost (default), attack, health or name
+      # @option search_options [String] :order Sort order: "asc" (default) or "desc"
+      # @param validate_fields [Boolean] Raise ArgumentError when any search option is not in {VALID_SEARCH_OPTIONS}
       # @!macro request_options
-      # @param validate_fields [Boolean] If set to true, raises ArgumentError when any search
-      #   option is invalid
-      #
       # @!macro response
       def search(search_options = {}, validate_fields: false, **)
         validate_search_options search_options if validate_fields
@@ -79,17 +64,13 @@ module BlizzardApi
       end
 
       ##
-      # Returns the card with an ID or slug that matches the one you specify. For more information, see the Card Search Guide.
+      # Returns a card by its id or slug
       #
-      # @see https://develop.battle.net/documentation/hearthstone/guides/card-search
-      # @see https://develop.battle.net/documentation/hearthstone/guides/game-modes
-      #
-      # @param id_or_slug [String] Card ID or slug
-      # @param game_mode [String] A recognized game mode (for example, battlegrounds or constructed).
-      #   The default value is constructed. See the Game Modes Guide for more information.
+      # @param id_or_slug [Integer, String] Card id or slug
+      # @param game_mode [String] Game mode, e.g. "constructed" (default) or "battlegrounds"
       # @!macro request_options
-      #
       # @!macro response
+      # @see https://community.developer.battle.net/documentation/hearthstone/guides/game-modes
       def get(id_or_slug, game_mode = 'constructed', **) = super(id_or_slug, gameMode: game_mode, **)
 
       protected

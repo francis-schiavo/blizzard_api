@@ -2,8 +2,13 @@
 
 module BlizzardApi
   module Hearthstone
-    # Generic endpoint to support most data requests with minor configurations
+    ##
+    # Base class for Hearthstone endpoints. Subclasses implement #endpoint_setup.
+    #
+    # Blizzard labels these "Game Data APIs", but they are served from the community base URL.
     class GenericDataEndpoint < Hearthstone::Request
+      ##
+      # @!macro init_options
       def initialize(**)
         super
         endpoint_setup
@@ -11,28 +16,26 @@ module BlizzardApi
       end
 
       ##
-      # Using :community base_url as that's where Blizzard's endpoint resides
-      # Also in the game_data folder as they have labeled it "Hearthstone Game Data APIs"
-
-      ##
-      # Get information about the resource
+      # Fetch all resources of this endpoint
       #
       # @!macro request_options
-      #
       # @!macro response
       def search(**) = api_request("#{base_url(:community)}/#{@endpoint}/", **default_options, **)
 
       ##
-      # Fetch all possible data for one of items listed by the {#index} using its *id*
+      # Fetch a single resource
       #
-      # @param [Integer|String] id One of the IDs returned by the {#index}
+      # @param id [Integer, String] Resource id or slug
       # @!macro request_options
-      #
       # @!macro response
       def get(id, **) = api_request("#{base_url(:community)}/#{@endpoint}/#{id}", **default_options, **)
 
       protected
 
+      ##
+      # Sets @endpoint and @ttl
+      #
+      # @abstract
       def endpoint_setup = raise NotImplementedError
 
       def default_options = { ttl: @ttl }

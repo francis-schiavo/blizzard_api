@@ -1,16 +1,11 @@
 # frozen_string_literal: true
 
-##
-# @!macro [new] sc2_regions
-#   @param {Symbol} region_id One of the valid Starcraft II regions *:US*, *:EU*, *:KO*, and *:TW*
-#   @note This gem do not support nor will support China endpoints
-
 module BlizzardApi
   module Starcraft
     ##
-    # Starcraft requests
+    # Base class for Starcraft II endpoints
     class Request < BlizzardApi::Request
-      # Possible regions for the SC II API (Except China)
+      # Starcraft II region IDs by region symbol (China is not supported)
       SC_REGION = { US: 1, EU: 2, KO: 3, TW: 3 }.freeze
 
       ##
@@ -23,7 +18,9 @@ module BlizzardApi
       private
 
       ##
-      # Helper method to find a region_id by its symbol
+      # @param region_arg [Symbol, Integer] A {SC_REGION} key or a numeric region id
+      # @return [Integer] Numeric region id
+      # @raise [ArgumentError] When the region is unknown
       def resolve_region(region_arg)
         case region_arg
         in Integer then region_arg

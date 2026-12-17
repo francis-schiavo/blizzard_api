@@ -3,15 +3,15 @@
 module BlizzardApi
   module Hearthstone
     ##
-    # This class allows access to Hearthstone card data
+    # Hearthstone card backs
     #
-    # @see https://develop.battle.net/documentation/api-reference/hearthstone-game-data-api
-    # @see https://develop.battle.net/documentation/hearthstone/guides/card-backs
+    # @example
+    #   BlizzardApi::Hearthstone.back
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Hearthstone.card
+    # @see https://community.developer.battle.net/documentation/hearthstone/game-data-apis
+    # @see https://community.developer.battle.net/documentation/hearthstone/guides/card-backs
     class Back < Hearthstone::GenericDataEndpoint
-      # Valid options for card search
+      # Valid options for card back search
       VALID_SEARCH_OPTIONS = %i[
         cardBackCategory
         textFilter
@@ -20,21 +20,15 @@ module BlizzardApi
       ].freeze
 
       ##
-      # Returns an up-to-date list of all card backs matching the search criteria. For more information about the
-      #   search parameters, see the Card Backs Guide.
+      # Returns all card backs matching the search criteria
       #
-      # @param search_options [Hash] Search options accepted by the endpoint
-      #   @option search_options [String] :cardBackCategory A category of the card back. The category must match a valid category.
-      #   @option search_options [String] :textFilter A text string used to filter cards.
-      #     You must include a locale along with the textFilter parameter.
-      #   @option search_options [String] :sort The field used to sort the results. Valid value include name.
-      #     Results are sorted by date (desc) by default.
-      #   @option search_options [String] :order The order in which to sort the results.
-      #     Valid values are asc or desc. The default value is asc.
+      # @param search_options [Hash] Search options accepted by the endpoint. See {VALID_SEARCH_OPTIONS}
+      # @option search_options [String] :cardBackCategory A valid card back category
+      # @option search_options [String] :textFilter A text used to filter card backs. Requires the :locale option
+      # @option search_options [String] :sort The field used to sort the results, e.g. "name". Defaults to date (desc)
+      # @option search_options [String] :order Sort order: "asc" (default) or "desc"
+      # @param validate_fields [Boolean] Raise ArgumentError when any search option is not in {VALID_SEARCH_OPTIONS}
       # @!macro request_options
-      # @param validate_fields [Boolean] If set to true, raises ArgumentError when any search
-      #   option is invalid
-      #
       # @!macro response
       def search(search_options = {}, validate_fields: false, **)
         validate_search_options search_options if validate_fields

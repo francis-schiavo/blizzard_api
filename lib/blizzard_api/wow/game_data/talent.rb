@@ -3,12 +3,12 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft talent data
+    # World of Warcraft talents, talent trees and PvP talents
     #
-    # @see https://develop.battle.net/documentation/world-of-warcraft/game-data-apis
+    # @example
+    #   BlizzardApi::Wow.talent
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.talent
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class Talent < Wow::GenericDataEndpoint
       setup 'talent', :static, CACHE_TRIMESTER
 
@@ -16,19 +16,15 @@ module BlizzardApi
       # Fetch talent trees
       #
       # @!macro request_options
-      #
       # @!macro response
       def talent_trees(**) = api_request("#{base_url(:game_data)}/talent-tree/index", **default_options, **)
 
       ##
       # Fetch a talent tree
       #
-      # @param talent_tree_id [Integer] talent tree id
-      #
-      # @param spec_id [Integer] playable specialization id
-      #
+      # @param talent_tree_id [Integer] Talent tree id
+      # @param spec_id [Integer] Playable specialization id
       # @!macro request_options
-      #
       # @!macro response
       def talent_tree(talent_tree_id, spec_id, **)
         api_request("#{base_url(:game_data)}/talent-tree/#{talent_tree_id}/playable-specialization/#{spec_id}",
@@ -36,32 +32,27 @@ module BlizzardApi
       end
 
       ##
-      # Fetch a talent tree node
+      # Fetch the nodes of a talent tree
       #
-      # @param talent_tree_id [Integer] talent tree id
-      #
+      # @param talent_tree_id [Integer] Talent tree id
       # @!macro request_options
-      #
       # @!macro response
       def talent_tree_nodes(talent_tree_id, **)
         api_request("#{base_url(:game_data)}/talent-tree/#{talent_tree_id}", **default_options, **)
       end
 
       ##
-      # Fetch pvp talents
+      # Fetch PvP talents
       #
       # @!macro request_options
-      #
       # @!macro response
       def pvp_talents(**) = api_request("#{base_url(:game_data)}/pvp-talent/index", **default_options, **)
 
       ##
-      # Fetch a pvp talent
+      # Fetch a PvP talent
       #
-      # @param id [Integer] Pvp talent id
-      #
+      # @param id [Integer] PvP talent id
       # @!macro request_options
-      #
       # @!macro response
       def pvp_talent(id, **) = api_request("#{base_url(:game_data)}/pvp-talent/#{id}", **default_options, **)
     end

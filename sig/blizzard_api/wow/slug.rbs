@@ -1,6 +1,5 @@
 module BlizzardApi
   module Wow
-    # Support for slugs
     module Slug
       def string_to_slug: (String string) -> String
     end

@@ -3,28 +3,27 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft item data
+    # World of Warcraft item appearances, appearance sets and appearance slots
     #
-    # @see https://develop.battle.net/documentation/world-of-warcraft/game-data-apis
+    # @example
+    #   BlizzardApi::Wow.item_appearance
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.item_appearance
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class ItemAppearance < Wow::GenericDataEndpoint
       include BlizzardApi::Wow::Searchable
 
       setup 'item-appearance', :static, CACHE_TRIMESTER
 
       ##
-      # This method overrides the inherited default behavior to prevent high server load and fetch time
+      # Not supported by this endpoint. Use {#search} instead.
       #
-      # @!macro response
+      # @raise [ApiException] Always
       def index = raise BlizzardApi::ApiException, 'This endpoint does not have an index method'
 
       ##
       # Return a list of item appearance sets
       #
       # @!macro request_options
-      #
       # @!macro response
       def sets(**) = api_request("#{endpoint_uri}/set/index", **default_options, **)
 
@@ -33,7 +32,6 @@ module BlizzardApi
       #
       # @param id [Integer] Item appearance set id
       # @!macro request_options
-      #
       # @!macro response
       def set(id, **) = api_request("#{endpoint_uri}/set/#{id}", **default_options, **)
 
@@ -41,7 +39,6 @@ module BlizzardApi
       # Return a list of item appearance slots
       #
       # @!macro request_options
-      #
       # @!macro response
       def slots(**) = api_request("#{endpoint_uri}/slot/index", **default_options, **)
 
@@ -50,7 +47,6 @@ module BlizzardApi
       #
       # @param type [Integer] Item appearance slot type
       # @!macro request_options
-      #
       # @!macro response
       def slot(type, **) = api_request("#{endpoint_uri}/slot/#{type}", **default_options, **)
     end

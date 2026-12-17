@@ -3,31 +3,28 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft playable classes
+    # World of Warcraft playable classes
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.playable_class
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.playable_class
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class PlayableClass < Wow::GenericDataEndpoint
       setup 'playable-class', :static, CACHE_TRIMESTER
 
       ##
       # Returns the PvP talent slots data of a specific class
       #
-      # @param id [Integer] Class id to fetch talent data. One of the IDs returned by the {index} method
+      # @param id [Integer] Playable class id
       # @!macro request_options
-      #
       # @!macro response
       def talent_slots(id, **) = api_request("#{endpoint_uri}/#{id}/pvp-talent-slots", **default_options, **)
 
       ##
-      # Fetch media for one of the playable classes listed by the {#index} using its *id*
+      # Fetch media for a playable class
       #
       # @param id [Integer] Playable class id
-      #
       # @!macro request_options
-      #
       # @!macro response
       def media(id, **) = api_request("#{base_url(:media)}/playable-class/#{id}", **default_options, **)
     end

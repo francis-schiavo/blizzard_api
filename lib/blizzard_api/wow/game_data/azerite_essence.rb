@@ -3,24 +3,22 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft azerite essences
+    # World of Warcraft azerite essences
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.azerite_essence
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.azerite_essence
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class AzeriteEssence < Wow::GenericDataEndpoint
       include BlizzardApi::Wow::Searchable
 
       setup 'azerite-essence', :static, CACHE_TRIMESTER
 
       ##
-      # Fetch media for one of the azerite essences listed by the {#index} using its *id*
+      # Fetch media for an azerite essence
       #
       # @param id [Integer] Azerite essence id
-      #
       # @!macro request_options
-      #
       # @!macro response
       def media(id, **) = api_request("#{base_url(:media)}/azerite-essence/#{id}", **default_options, **)
     end

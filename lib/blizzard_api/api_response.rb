@@ -2,7 +2,7 @@
 
 module BlizzardApi
   ##
-  # Simple replacement for the http response object for cached data
+  # Stands in for the HTTP response in :extended mode when the data was served from the cache
   #
   # @!attribute [r] body
   #   @return [String] Raw response body
@@ -10,13 +10,10 @@ module BlizzardApi
 
   # Methods are added by reopening the class (rather than in a Data.define block) so type checkers see them
   class ApiResponse
-    ##
-    # Cached responses are always successful
-    # @return [Integer]
+    # @return [Integer] Always 200, as only successful responses are cached
     def code = 200
 
-    ##
-    # @return [Boolean]
+    # @return [Boolean] Always true
     def cached? = true
   end
 end

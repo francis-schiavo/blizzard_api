@@ -1,5 +1,26 @@
 Please view this file on the master branch, otherwise it may be outdated
 
+**Version 5.1.0**
+
+New World of Warcraft endpoints:
+
+* Housing: `Wow.decor`, `Wow.fixture`, `Wow.fixture_hook` and `Wow.room` (index, get and search) and
+  `Wow.neighborhood_map` (index, get and `#neighborhood`).
+* `Wow::Journal#instance_media`.
+* `Wow::AccountProfile#decor`, `Wow::CharacterProfile#decor` and `Wow::CharacterProfile#house`.
+
+New Hearthstone endpoint:
+
+* `Hearthstone::Deck#by_cards` finds a deck by its list of cards.
+
+Fixes:
+
+* `Wow::CharacterProfile#transmogs` called a path that no longer exists (404). It now uses `collections/transmogs`.
+* `Wow::AccountProfile#heirloom` called `collections/heirloom` instead of `collections/heirlooms`. Renamed to
+  `#heirlooms`; `#heirloom` remains as an alias.
+* `Starcraft::Legacy#ladders` called `/ladder` instead of `/ladders`.
+* `Hearthstone::Deck#get` sends the deck code as the documented `code` query parameter.
+
 **Version 5.0.0**
 
 **Warning**: This version requires Ruby 4.0 or newer. Stay on 4.x if you need to support older Rubies.

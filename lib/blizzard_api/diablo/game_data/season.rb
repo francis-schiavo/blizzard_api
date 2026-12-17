@@ -3,12 +3,12 @@
 module BlizzardApi
   module Diablo
     ##
-    # This class allows access to Diablo III season data
+    # Diablo III seasons and season leaderboards
     #
-    # @see https://develop.battle.net/documentation/api-reference/diablo-3-game-data-api
+    # @example
+    #   BlizzardApi::Diablo.season
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Diablo.season
+    # @see https://community.developer.battle.net/documentation/diablo-3/game-data-apis
     class Season < Diablo::GenericDataEndpoint
       protected
 

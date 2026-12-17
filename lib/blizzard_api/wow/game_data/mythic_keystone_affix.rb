@@ -3,22 +3,20 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft mythic keystone affixes
+    # World of Warcraft mythic keystone affixes
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.mythic_keystone_affix
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.mythic_keystone_affix
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class MythicKeystoneAffix < Wow::GenericDataEndpoint
       setup 'keystone-affix', :static, CACHE_TRIMESTER
 
       ##
-      # Fetch media for one of the affixes listed by the {#index} using its *id*
+      # Fetch media for a keystone affix
       #
       # @param id [Integer] Keystone affix id
-      #
       # @!macro request_options
-      #
       # @!macro response
       def media(id, **) = api_request("#{base_url(:media)}/keystone-affix/#{id}", **default_options, **)
     end

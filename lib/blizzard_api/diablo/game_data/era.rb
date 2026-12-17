@@ -3,12 +3,12 @@
 module BlizzardApi
   module Diablo
     ##
-    # This class allows access to Diablo III era data
+    # Diablo III eras and era leaderboards
     #
-    # @see https://develop.battle.net/documentation/api-reference/diablo-3-game-data-api
+    # @example
+    #   BlizzardApi::Diablo.era
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Diablo.era
+    # @see https://community.developer.battle.net/documentation/diablo-3/game-data-apis
     class Era < Diablo::GenericDataEndpoint
       protected
 

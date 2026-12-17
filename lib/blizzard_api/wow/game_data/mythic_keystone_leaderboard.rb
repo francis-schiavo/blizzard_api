@@ -3,30 +3,28 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft mythic raid leaderboard
+    # World of Warcraft mythic keystone leaderboards
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.mythic_keystone_leaderboard
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.mythic_keystone_leaderboard
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class MythicKeystoneLeaderboard < Wow::Request
       ##
       # Fetch mythic keystone leaderboards for the specified realm
       #
-      # @param connected_realm_id [Integer] One of the IDs returned by the {ConnectedRealm#index}
-      #
+      # @param connected_realm_id [Integer] Connected realm id, see {ConnectedRealm}
       # @!macro request_options
-      #
       # @!macro response
       def index(connected_realm_id, **options) = api_request "#{endpoint_uri(connected_realm_id)}/index", **default_options(options)
 
       ##
       # Fetch mythic keystone leaderboard for the specified realm, dungeon and period
       #
-      # @param connected_realm_id [Integer] One of the IDs returned by the {ConnectedRealm#index}
-      #
+      # @param connected_realm_id [Integer] Connected realm id, see {ConnectedRealm}
+      # @param dungeon_id [Integer] Dungeon id, see {MythicKeystone#dungeons}
+      # @param period [Integer] Period id, see {MythicKeystone#periods}
       # @!macro request_options
-      #
       # @!macro response
       def get(connected_realm_id, dungeon_id, period, **options)
         api_request "#{endpoint_uri(connected_realm_id)}/#{dungeon_id}/period/#{period}", **default_options(options)

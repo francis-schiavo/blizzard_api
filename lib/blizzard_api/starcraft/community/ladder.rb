@@ -3,28 +3,30 @@
 module BlizzardApi
   module Starcraft
     ##
-    # This class allows access to Starcraft II ladder data
+    # Starcraft II grandmaster ladder and ladder seasons
     #
-    # @see https://develop.battle.net/documentation/api-reference/starcraft-2-game-data-api
+    # @example
+    #   BlizzardApi::Starcraft.ladder
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Starcraft.ladder
+    # @see https://community.developer.battle.net/documentation/starcraft-2/community-apis
     class Ladder < Starcraft::Request
       ##
-      # Grandmaster endpoint
+      # Return the grandmaster leaderboard of a region
       #
       # @!macro sc2_regions
       # @!macro request_options
+      # @!macro response
       def grandmaster(region_id, **)
         reg = resolve_region(region_id)
         api_request("#{base_url(:community)}/ladder/grandmaster/#{reg}", ttl: CACHE_DAY, **)
       end
 
       ##
-      # Season endpoint
+      # Return the current ladder season of a region
       #
       # @!macro sc2_regions
       # @!macro request_options
+      # @!macro response
       def season(region_id, **)
         reg = resolve_region(region_id)
         api_request("#{base_url(:community)}/ladder/season/#{reg}", ttl: CACHE_DAY, **)

@@ -1,6 +1,5 @@
 module BlizzardApi
   module Hearthstone
-    # Generic endpoint for Hearthstone game data
     class GenericDataEndpoint < Hearthstone::Request
       @endpoint: String
 
@@ -8,10 +7,8 @@ module BlizzardApi
 
       def initialize: (?region: String?, ?mode: mode?, **untyped) -> void
 
-      # Search for data
       def search: (**untyped) -> response
 
-      # Fetch data for the given id or slug
       def get: ((Integer | String) id, **untyped) -> response
 
       private

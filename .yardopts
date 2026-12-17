@@ -1,0 +1,7 @@
+--no-private
+lib/blizzard_api.rb
+lib/**/*.rb
+-
+README.md
+CHANGELOG.md
+LICENSE.txt

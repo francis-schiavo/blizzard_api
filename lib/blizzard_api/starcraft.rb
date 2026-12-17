@@ -1,13 +1,11 @@
 # frozen_string_literal: true
 
-##
-# @!macro [new] init_options
-#   @param options [Hash] Initialization options
-#     @option options [String] :region API region
-#     @option options [Symbol] :model API mode (:regular, :extended)
-
 module BlizzardApi
-  # Starcraft II related classes
+  ##
+  # Starcraft II APIs. Each method returns a client for a group of endpoints
+  #
+  # @example
+  #   BlizzardApi::Starcraft.ladder.grandmaster(:US)
   module Starcraft
     require_relative 'starcraft/request'
 
@@ -16,7 +14,7 @@ module BlizzardApi
 
     ##
     # @!macro init_options
-    # @return {League}
+    # @return [League]
     def self.league(**) = League.new(**)
 
     # Starcraft community api
@@ -27,21 +25,22 @@ module BlizzardApi
 
     ##
     # @!macro init_options
-    # @return {Profile}
+    # @return [Profile]
     def self.profile(**) = Profile.new(**)
 
     ##
     # @!macro init_options
-    # @return {Ladder}
+    # @return [Ladder]
     def self.ladder(**) = Ladder.new(**)
 
     ##
     # @!macro init_options
-    # @return {Account}
+    # @return [Account]
     def self.account(**) = Account.new(**)
 
     ##
-    # @return {Legacy}
+    # @!macro init_options
+    # @return [Legacy]
     def self.legacy(**) = Legacy.new(**)
   end
 end

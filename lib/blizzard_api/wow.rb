@@ -1,13 +1,11 @@
 # frozen_string_literal: true
 
-##
-# @!macro [new] init_options
-#   @param options [Hash] Initialization options
-#     @option options [String] :region API region
-#     @option options [Symbol] :model API mode (:regular, :extended)
-
 module BlizzardApi
-  # World of Warcraft related classes
+  ##
+  # World of Warcraft APIs. Each method returns a client for a group of endpoints
+  #
+  # @example
+  #   BlizzardApi::Wow.achievement.get(6)
   module Wow
     require_relative 'wow/request'
     require_relative 'wow/game_data/generic_data_endpoint'
@@ -22,6 +20,9 @@ module BlizzardApi
     require_relative 'wow/game_data/connected_realm'
     require_relative 'wow/game_data/covenant'
     require_relative 'wow/game_data/creature'
+    require_relative 'wow/game_data/decor'
+    require_relative 'wow/game_data/fixture'
+    require_relative 'wow/game_data/fixture_hook'
     require_relative 'wow/game_data/guild_crest'
     require_relative 'wow/game_data/heirloom'
     require_relative 'wow/game_data/item'
@@ -34,6 +35,7 @@ module BlizzardApi
     require_relative 'wow/game_data/mythic_keystone'
     require_relative 'wow/game_data/mythic_raid_leaderboard'
     require_relative 'wow/game_data/mythic_keystone_leaderboard'
+    require_relative 'wow/game_data/neighborhood_map'
     require_relative 'wow/game_data/pet'
     require_relative 'wow/game_data/playable_class'
     require_relative 'wow/game_data/playable_race'
@@ -47,6 +49,7 @@ module BlizzardApi
     require_relative 'wow/game_data/realm'
     require_relative 'wow/game_data/region'
     require_relative 'wow/game_data/reputation'
+    require_relative 'wow/game_data/room'
     require_relative 'wow/game_data/spell'
     require_relative 'wow/game_data/talent'
     require_relative 'wow/game_data/tech_talent'
@@ -56,187 +59,212 @@ module BlizzardApi
 
     ##
     # @!macro init_options
-    # @return {Achievement}
+    # @return [Achievement]
     def self.achievement(**) = Achievement.new(**)
 
     ##
     # @!macro init_options
-    # @return {Auction}
+    # @return [Auction]
     def self.auction(**) = Auction.new(**)
 
     ##
     # @!macro init_options
-    # @return {AzeriteEssence}
+    # @return [AzeriteEssence]
     def self.azerite_essence(**) = AzeriteEssence.new(**)
 
     ##
     # @!macro init_options
-    # @return {ConnectedRealm}
+    # @return [ConnectedRealm]
     def self.connected_realm(**) = ConnectedRealm.new(**)
 
     ##
     # @!macro init_options
-    # @return {Covenant}
+    # @return [Covenant]
     def self.covenant(**) = Covenant.new(**)
 
     ##
     # @!macro init_options
-    # @return {Creature}
+    # @return [Creature]
     def self.creature(**) = Creature.new(**)
 
     ##
     # @!macro init_options
-    # @return {GuildCrest}
+    # @return [Decor]
+    def self.decor(**) = Decor.new(**)
+
+    ##
+    # @!macro init_options
+    # @return [Fixture]
+    def self.fixture(**) = Fixture.new(**)
+
+    ##
+    # @!macro init_options
+    # @return [FixtureHook]
+    def self.fixture_hook(**) = FixtureHook.new(**)
+
+    ##
+    # @!macro init_options
+    # @return [GuildCrest]
     def self.guild_crest(**) = GuildCrest.new(**)
 
     ##
     # @!macro init_options
-    # @return {Heirloom}
+    # @return [Heirloom]
     def self.heirloom(**) = Heirloom.new(**)
 
     ##
     # @!macro init_options
-    # @return {Item}
+    # @return [Item]
     def self.item(**) = Item.new(**)
 
     ##
     # @!macro init_options
-    # @return {Item}
+    # @return [Item]
     def self.item_appearance(**) = ItemAppearance.new(**)
 
     ##
     # @!macro init_options
-    # @return {Journal}
+    # @return [Journal]
     def self.journal(**) = Journal.new(**)
 
     ##
     # @!macro init_options
-    # @return {Media}
+    # @return [Media]
     def self.media(**) = Media.new(**)
 
     ##
     # @!macro init_options
-    # @return {ModifiedCrafting}
+    # @return [ModifiedCrafting]
     def self.modified_crafting(**) = ModifiedCrafting.new(**)
 
     ##
     # @!macro init_options
-    # @return {Mount}
+    # @return [Mount]
     def self.mount(**) = Mount.new(**)
 
     ##
     # @!macro init_options
-    # @return {MythicKeystoneAffix}
+    # @return [MythicKeystoneAffix]
     def self.mythic_keystone_affix(**) = MythicKeystoneAffix.new(**)
 
     ##
     # @!macro init_options
-    # @return {MythicKeystone}
+    # @return [MythicKeystone]
     def self.mythic_keystone(**) = MythicKeystone.new(**)
 
     ##
     # @!macro init_options
-    # @return {MythicRaidLeaderboard}
+    # @return [MythicRaidLeaderboard]
     def self.mythic_raid_leaderboard(**) = MythicRaidLeaderboard.new(**)
 
     ##
     # @!macro init_options
-    # @return {MythicKeystoneLeaderboard}
+    # @return [MythicKeystoneLeaderboard]
     def self.mythic_keystone_leaderboard(**) = MythicKeystoneLeaderboard.new(**)
 
     ##
     # @!macro init_options
-    # @return {Pet}
+    # @return [NeighborhoodMap]
+    def self.neighborhood_map(**) = NeighborhoodMap.new(**)
+
+    ##
+    # @!macro init_options
+    # @return [Pet]
     def self.pet(**) = Pet.new(**)
 
     ##
     # @!macro init_options
-    # @return {PlayableClass}
+    # @return [PlayableClass]
     def self.playable_class(**) = PlayableClass.new(**)
 
     ##
     # @!macro init_options
-    # @return {Race}
+    # @return [Race]
     def self.playable_race(**) = PlayableRace.new(**)
 
     ##
     # @!macro init_options
-    # @return {PlayableSpecialization}
+    # @return [PlayableSpecialization]
     def self.playable_specialization(**) = PlayableSpecialization.new(**)
 
     ##
     # @!macro init_options
-    # @return {PowerType}
+    # @return [PowerType]
     def self.power_type(**) = PowerType.new(**)
 
     ##
     # @!macro init_options
-    # @return {Profession}
+    # @return [Profession]
     def self.profession(**) = Profession.new(**)
 
     ##
     # @!macro init_options
-    # @return {PvpRegion}
+    # @return [PvpRegion]
     def self.pvp_region(**) = PvpRegion.new(**)
 
     ##
     # @!macro init_options
-    # @return {PvpSeason}
+    # @return [PvpSeason]
     def self.pvp_season(**) = PvpSeason.new(**)
 
     ##
     # @!macro init_options
-    # @return {PvpTier}
+    # @return [PvpTier]
     def self.pvp_tier(**) = PvpTier.new(**)
 
     ##
     # @!macro init_options
-    # @return {Quest}
+    # @return [Quest]
     def self.quest(**) = Quest.new(**)
 
     ##
     # @!macro init_options
-    # @return {Realm}
+    # @return [Realm]
     def self.realm(**) = Realm.new(**)
 
     ##
     # @!macro init_options
-    # @return {Region}
+    # @return [Region]
     def self.region(**) = Region.new(**)
 
     ##
     # @!macro init_options
-    # @return {Reputation}
+    # @return [Reputation]
     def self.reputation(**) = Reputation.new(**)
 
     ##
     # @!macro init_options
-    # @return {Spell}
+    # @return [Room]
+    def self.room(**) = Room.new(**)
+
+    ##
+    # @!macro init_options
+    # @return [Spell]
     def self.spell(**) = Spell.new(**)
 
     ##
     # @!macro init_options
-    # @return {Talent}
+    # @return [Talent]
     def self.talent(**) = Talent.new(**)
 
     ##
     # @!macro init_options
-    # @return {TechTalent}
+    # @return [TechTalent]
     def self.tech_talent(**) = TechTalent.new(**)
 
     ##
     # @!macro init_options
-    # @return {Title}
+    # @return [Title]
     def self.title(**) = Title.new(**)
 
     ##
     # @!macro init_options
-    # @return {Toy}
+    # @return [Toy]
     def self.toy(**) = Toy.new(**)
 
     ##
     # @!macro init_options
-    # @return {WowToken}
+    # @return [WowToken]
     def self.wow_token(**) = WowToken.new(**)
 
     require_relative 'wow/profile/account_profile'
@@ -244,20 +272,20 @@ module BlizzardApi
     require_relative 'wow/profile/character_profile'
 
     ##
-    # @param token [String] A token obtained using the authorization_code flow
+    # @param token [String] A user token obtained using the authorization code flow
     # @!macro init_options
-    #
-    # @return {Profile}
+    # @return [AccountProfile]
+    # @see https://community.developer.battle.net/documentation/guides/using-oauth/authorization-code-flow
     def self.profile(token, **) = AccountProfile.new(token, **)
 
     ##
     # @!macro init_options
-    # @return {Guild}
+    # @return [Guild]
     def self.guild(**) = Guild.new(**)
 
     ##
     # @!macro init_options
-    # @return {CharacterProfile}
+    # @return [CharacterProfile]
     def self.character_profile(**) = CharacterProfile.new(**)
   end
 end

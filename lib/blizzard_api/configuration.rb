@@ -1,64 +1,47 @@
 # frozen_string_literal: true
 
 module BlizzardApi
-  # Global configurations
+  ##
+  # Global settings, available as module methods of {BlizzardApi}
   module Configuration
-    ##
-    # @!attribute app_id
-    #   Application ID.
-    #   @see https://develop.battle.net/access/clients
-    #   @return [String] Application ID
+    # @return [String] Application client ID
+    # @see https://develop.battle.net/access/clients
     attr_accessor :app_id
 
-    ##
-    # @!attribute app_secret
-    #   Application secret.
-    #   @see https://develop.battle.net/access/clients
-    #   @return [String] Application secret
+    # @return [String] Application client secret
+    # @see https://develop.battle.net/access/clients
     attr_accessor :app_secret
 
-    ##
-    # @!attribute region
-    #   Default region.
-    #   @return [String] Default region
+    # @return [String] Default region, e.g. "us" or "eu"
     attr_accessor :region
 
-    ##
-    # @!attribute mode
-    #   Api response mode :regular or :extended.
-    #   @return [Symbol] Default API response mode
+    # @return [Symbol] Default response mode. :regular (default) returns only the parsed body and raises
+    #   {ApiException} on errors; :extended returns the HTTP response alongside the parsed body
     attr_accessor :mode
 
-    ##
-    # @!attribute redis_url
-    #  Redis connection string. Overrides redis_host, redis_port and redis_database.
-    # @see https://redis.io/
+    # @return [String, nil] Redis connection URL. Responses are cached only when this is set
     attr_accessor :redis_url
 
-    ##
-    # @!attribute cache_access_token
-    #   If set to true and cache is enabled the current access token will be cached and recovered from Redis
-    #   @return [Boolean] Access token.
+    # @return [Boolean] Whether to also store the access token in Redis so other processes can reuse it
     attr_accessor :cache_access_token
 
     ##
-    # This method return the singleton instance of the configuration module. Use this to initialize the default values
-    # and options.
+    # Sets the configuration values
     #
-    # @yield self
+    # @yieldparam config [Configuration] The {BlizzardApi} module itself
     #
     # @example
-    # BlizzardApi.configure do |config|
-    #   config.app_id = ENV['BNET_APPLICATION_ID']
-    #   config.app_secret = ENV['BNET_APPLICATION_SECRET']
-    #   config.region = 'us'
-    #   config.redis_url = 'redis://localhost:6379/0'
-    #   config.cache_access_token = true
-    # end
+    #   BlizzardApi.configure do |config|
+    #     config.app_id = ENV['BNET_APPLICATION_ID']
+    #     config.app_secret = ENV['BNET_APPLICATION_SECRET']
+    #     config.region = 'us'
+    #     config.redis_url = 'redis://localhost:6379/0'
+    #     config.cache_access_token = true
+    #   end
     def configure = yield self
 
     ##
-    # Initializes some default values for the main module
+    # Sets the default mode on the extending module
     def self.extended(base) = base.mode = :regular
 
     ##

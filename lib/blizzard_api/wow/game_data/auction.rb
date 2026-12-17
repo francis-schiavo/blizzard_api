@@ -3,19 +3,18 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft auctions
+    # World of Warcraft auction houses and commodities
     #
-    # @see https://develop.battle.net/documentation/world-of-warcraft/game-data-apis
+    # @example
+    #   BlizzardApi::Wow.auction
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.auction
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class Auction < Wow::Request
       ##
-      # Return all auction houses for the specified connected realm. Classic only.
+      # Return all auction houses for the specified connected realm. Classic only
       #
       # @param connected_realm_id [Integer] A valid connected realm id
       # @!macro request_options
-      #
       # @!macro response
       def index(connected_realm_id, **options)
         opts = { ttl: CACHE_HOUR, namespace: :dynamic, **options }
@@ -26,9 +25,8 @@ module BlizzardApi
       # Return all active auctions for the specified connected realm
       #
       # @param connected_realm_id [Integer] A valid connected realm id
+      # @param auction_house_id [Integer, nil] Auction house id from {#index}. Classic only
       # @!macro request_options
-      # @option options [Boolean] :classic1x If set to true, this method will call the classic era version
-      #
       # @!macro response
       def get(connected_realm_id, auction_house_id = nil, **)
         url = "#{base_url(:game_data)}/connected-realm/#{connected_realm_id}/auctions"
@@ -37,6 +35,11 @@ module BlizzardApi
         api_request(url, ttl: CACHE_HOUR, namespace: :dynamic, **)
       end
 
+      ##
+      # Return all active commodity auctions for the region
+      #
+      # @!macro request_options
+      # @!macro response
       def commodities(**options)
         opts = { ttl: CACHE_HOUR, namespace: :dynamic, **options }
 

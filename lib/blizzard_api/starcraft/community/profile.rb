@@ -3,30 +3,32 @@
 module BlizzardApi
   module Starcraft
     ##
-    # This class allows access to Starcraft II profile data
+    # Starcraft II profiles
     #
-    # @see https://develop.battle.net/documentation/api-reference/starcraft-2-game-data-api
+    # @example
+    #   BlizzardApi::Starcraft.profile
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Starcraft.profile
+    # @see https://community.developer.battle.net/documentation/starcraft-2/community-apis
     class Profile < Starcraft::Request
       ##
-      # Static profile data
+      # Return static profile data (achievements, categories, criteria and rewards) of a region
       #
       # @!macro sc2_regions
       # @!macro request_options
+      # @!macro response
       def static(region_id, **)
         reg = resolve_region(region_id)
         api_request("#{base_url(:community)}/static/profile/#{reg}", ttl: CACHE_DAY, **)
       end
 
       ##
-      # Metadata
+      # Return a profile metadata
       #
       # @!macro sc2_regions
-      # @param [Integer] realm_id Realm ID
-      # @param [Integer] profile_id Profile ID
+      # @param realm_id [Integer] Realm ID
+      # @param profile_id [Integer] Profile ID
       # @!macro request_options
+      # @!macro response
       def metadata(region_id, realm_id, profile_id, **options)
         reg = resolve_region(region_id)
         opts = { ttl: CACHE_DAY, **options }
@@ -34,12 +36,13 @@ module BlizzardApi
       end
 
       ##
-      # Profile data
+      # Return a profile
       #
       # @!macro sc2_regions
-      # @param [Integer] realm_id Realm ID
-      # @param [Integer] profile_id Profile ID
+      # @param realm_id [Integer] Realm ID
+      # @param profile_id [Integer] Profile ID
       # @!macro request_options
+      # @!macro response
       def profile(region_id, realm_id, profile_id, **options)
         reg = resolve_region(region_id)
         opts = { ttl: CACHE_DAY, **options }
@@ -47,12 +50,13 @@ module BlizzardApi
       end
 
       ##
-      # Ladder summary
+      # Return a profile ladder summary
       #
       # @!macro sc2_regions
-      # @param [Integer] realm_id Realm ID
-      # @param [Integer] profile_id Profile ID
+      # @param realm_id [Integer] Realm ID
+      # @param profile_id [Integer] Profile ID
       # @!macro request_options
+      # @!macro response
       def ladder_summary(region_id, realm_id, profile_id, **options)
         reg = resolve_region(region_id)
         opts = { ttl: CACHE_DAY, **options }
@@ -60,12 +64,14 @@ module BlizzardApi
       end
 
       ##
-      # Ladder data
+      # Return a profile ladder
       #
       # @!macro sc2_regions
-      # @param [Integer] realm_id Realm ID
-      # @param [Integer] profile_id Profile ID
+      # @param realm_id [Integer] Realm ID
+      # @param profile_id [Integer] Profile ID
+      # @param ladder_id [Integer] Ladder ID
       # @!macro request_options
+      # @!macro response
       def ladder(region_id, realm_id, profile_id, ladder_id, **options)
         reg = resolve_region(region_id)
         opts = { ttl: CACHE_DAY, **options }

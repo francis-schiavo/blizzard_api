@@ -1,13 +1,11 @@
 # frozen_string_literal: true
 
-##
-# @!macro [new] init_options
-#   @param options [Hash] Initialization options
-#     @option options [String] :region API region
-#     @option options [Symbol] :model API mode (:regular, :extended)
-
 module BlizzardApi
-  # Hearthstone related classes
+  ##
+  # Hearthstone APIs. Each method returns a client for a group of endpoints
+  #
+  # @example
+  #   BlizzardApi::Hearthstone.metadata.get('sets')
   module Hearthstone
     require_relative 'hearthstone/request'
     require_relative 'hearthstone/game_data/generic_data_endpoint'
@@ -20,22 +18,22 @@ module BlizzardApi
 
     ##
     # @!macro init_options
-    # @return {Card}
+    # @return [Card]
     def self.card(**) = Card.new(**)
 
     ##
     # @!macro init_options
-    # @return {Back}
+    # @return [Back]
     def self.back(**) = Back.new(**)
 
     ##
     # @!macro init_options
-    # @return {Deck}
+    # @return [Deck]
     def self.deck(**) = Deck.new(**)
 
     ##
     # @!macro init_options
-    # @return {Metadata}
+    # @return [Metadata]
     def self.metadata(**) = Metadata.new(**)
   end
 end

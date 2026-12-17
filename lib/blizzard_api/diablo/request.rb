@@ -2,7 +2,8 @@
 
 module BlizzardApi
   module Diablo
-    # Diablo III requests
+    ##
+    # Base class for Diablo III endpoints
     class Request < BlizzardApi::Request
       ##
       # @!macro init_options

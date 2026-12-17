@@ -3,18 +3,19 @@
 module BlizzardApi
   module Starcraft
     ##
-    # This class allows access to Starcraft II league data
+    # Starcraft II player accounts
     #
-    # @see https://develop.battle.net/documentation/api-reference/starcraft-2-game-data-api
+    # @example
+    #   BlizzardApi::Starcraft.account
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Starcraft.account
+    # @see https://community.developer.battle.net/documentation/starcraft-2/community-apis
     class Account < Starcraft::Request
       ##
-      # Returns information about a player account
+      # Return the profiles of a Battle.net account
       #
-      # @param [Integer] account_id Account ID
+      # @param account_id [Integer] Account ID
       # @!macro request_options
+      # @!macro response
       def player(account_id, **) = api_request("#{base_url(:community)}/player/#{account_id}", ttl: CACHE_DAY, **)
     end
   end

@@ -2,7 +2,8 @@
 
 module BlizzardApi
   module Hearthstone
-    # Hearthstone requests
+    ##
+    # Base class for Hearthstone endpoints
     class Request < BlizzardApi::Request
       ##
       # @!macro init_options

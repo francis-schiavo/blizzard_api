@@ -3,14 +3,19 @@
 module BlizzardApi
   module Wow
     ##
-    # Added search support to an endpoint
+    # Adds a search method to an endpoint
     module Searchable
       ##
       # Fetch data based on search criteria
       #
-      # @param page [Integer] Page o return
-      # @param page_size [Integer] Amount of items per page
+      # @example
+      #   BlizzardApi::Wow.realm.search do |search|
+      #     search.where('name.en_US', %w[Azralon Nemesis]).order_by('id')
+      #   end
       #
+      # @param page [Integer] Page to return
+      # @param page_size [Integer] Amount of items per page
+      # @yieldparam search [SearchComposer] Add search criteria to it
       # @!macro request_options
       # @!macro response
       def search(page = 1, page_size = 100, **)

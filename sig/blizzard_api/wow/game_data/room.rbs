@@ -1,0 +1,7 @@
+module BlizzardApi
+  module Wow
+    class Room < Wow::GenericDataEndpoint
+      include BlizzardApi::Wow::Searchable
+    end
+  end
+end

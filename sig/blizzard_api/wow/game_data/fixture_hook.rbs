@@ -1,0 +1,7 @@
+module BlizzardApi
+  module Wow
+    class FixtureHook < Wow::GenericDataEndpoint
+      include BlizzardApi::Wow::Searchable
+    end
+  end
+end

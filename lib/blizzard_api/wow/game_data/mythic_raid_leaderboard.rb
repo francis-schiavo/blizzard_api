@@ -3,21 +3,19 @@
 module BlizzardApi
   module Wow
     ##
-    # This class allows access to World of Warcraft mythic raid leaderboard
+    # World of Warcraft mythic raid (Hall of Fame) leaderboards
     #
-    # @see https://develop.battle.net/documentation/api-reference/world-of-warcraft-game-data-api
+    # @example
+    #   BlizzardApi::Wow.mythic_raid_leaderboard
     #
-    # You can get an instance of this class using the default region as follows:
-    #   api_instance = BlizzardApi::Wow.mythic_raid_leaderboard
+    # @see https://community.developer.battle.net/documentation/world-of-warcraft/game-data-apis
     class MythicRaidLeaderboard < Wow::Request
       ##
       # Fetch leaderboard data for given raid and faction
       #
-      # @param raid [String] Raid slug
-      # @param faction [String] Faction slug
-      #
+      # @param raid [String] Raid slug, e.g. "uldir"
+      # @param faction [String] Faction slug: "alliance" or "horde"
       # @!macro request_options
-      #
       # @!macro response
       def get(raid, faction, **options)
         opts = { namespace: :dynamic, ttl: CACHE_DAY, **options }
